@@ -1,0 +1,9 @@
+{
+  "rpcUrl": "https://api.steemit.com",
+  "authors": [
+    "author_name1",
+    "author_name2"
+  ],
+  "outputDir": "posts",
+  "maxPostsPerAuthor": 100
+}
