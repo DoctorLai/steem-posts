@@ -21,7 +21,9 @@ A rewrite of the project as a sync service plus a static site generator.
   full history; later runs are incremental with a look-back window, and a full
   re-sync runs periodically (`sync.fullSyncIntervalDays`). Requests fail over
   across RPC nodes with retries and timeouts, interrupted full syncs are
-  redone, and files are only rewritten when they change.
+  redone, items that hivemind lists with stale metadata (for example a reply
+  reported with depth 0) are re-read from the chain, and files are only
+  rewritten when they change.
 - **Static site** (`npm run build`): `/@<account>/posts` and
   `/@<account>/comments` with pagination, one page per post/comment, and a
   landing page listing all archived accounts. Bodies are rendered like Steemit
@@ -63,12 +65,6 @@ A rewrite of the project as a sync service plus a static site generator.
 
 - The SQL index (`posts/index.sql`), the PM2 configuration and the
   `maxPostsPerAuthor` limit of 1.0.0.
-
-### Fixed
-
-- Comments that hivemind lists with stale metadata (for example a reply
-  reported with depth 0 and no parent) are now re-read from the chain instead
-  of being skipped.
 
 ## [1.0.0] - 2026-04-04
 

@@ -68,15 +68,16 @@ export function incrementalCutoff(items, lookbackDays) {
 /**
  * Syncs one content type of one account into `<accountDir>/<type>/`.
  *
- * @returns {Promise<{stats: object, state: object}>}
+ * @returns {Promise<{stats: object, state?: object}>} `state` is only set when
+ *   a full sync finished.
  */
 async function syncType({
   client,
   account,
   type,
   accountDir,
-  state,
-  force,
+  mode,
+  reason,
   options,
   logger,
   now,
@@ -92,11 +93,6 @@ async function syncType({
     });
   }
 
-  const { mode, reason } = chooseMode(state, {
-    force,
-    fullSyncIntervalDays: options.fullSyncIntervalDays,
-    now,
-  });
   const cutoff =
     mode === 'incremental'
       ? incrementalCutoff(local.values(), options.lookbackDays)
@@ -148,7 +144,7 @@ async function syncType({
     }
   }
 
-  if (mode !== 'full') return { stats, state };
+  if (mode !== 'full') return { stats };
   for (const permlink of local.keys()) if (!seen.has(permlink)) stats.missing++;
   if (stats.missing) {
     logger.warn(
@@ -166,7 +162,8 @@ async function syncType({
  *
  * Writes items to `<dataDir>/<account>/<type>/YYYY/MM/<slug>.md` and profile
  * plus sync state to `<dataDir>/<account>/account.json`. State is saved after
- * each content type, so an interrupted run keeps completed work.
+ * each content type, so an interrupted run keeps completed work, and a full
+ * sync is marked as unfinished before it starts, so an interrupted one is redone.
  *
  * @param {object} params
  * @param {string} params.account
@@ -201,19 +198,31 @@ export async function syncAccount({
 
   const result = { account, types: {} };
   for (const type of options.types) {
-    const { stats, state } = await syncType({
+    const state = previous.sync?.[type];
+    const { mode, reason } = chooseMode(state, {
+      force,
+      fullSyncIntervalDays: options.fullSyncIntervalDays,
+      now,
+    });
+    if (mode === 'full' && state?.complete) {
+      // Without this, a forced full sync that fails part-way would leave the
+      // recent `lastFullSync` in place and the next run would be incremental.
+      next.sync[type] = { ...state, complete: false };
+      await writeJsonIfChanged(stateFile, next);
+    }
+    const { stats, state: finished } = await syncType({
       client,
       account,
       type,
       accountDir,
-      state: previous.sync?.[type],
-      force,
+      mode,
+      reason,
       options,
       logger,
       now,
     });
     result.types[type] = stats;
-    if (state) next.sync[type] = state;
+    if (finished) next.sync[type] = finished;
     await writeJsonIfChanged(stateFile, next);
   }
   return result;

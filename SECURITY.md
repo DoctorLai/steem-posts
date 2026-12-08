@@ -49,6 +49,10 @@ steem-posts has two parts, and the most relevant classes of issues are:
   (e.g. path traversal through permlinks, which are mapped to safe file names)
   are in scope.
 
-The GitHub Actions workflows run with the minimum permissions they need
-(`contents: write` only for the sync commit, `pages: write`/`id-token: write`
-only for deployment). Dependencies are kept up to date by Dependabot.
+The GitHub Actions workflows request only the permissions they need:
+`ci.yaml` only reads the repository, `coverage.yaml` can also comment on pull
+requests, `sync.yaml` and `languages.yaml` have `contents: write` to commit
+synced data and to publish the badge to the `badges` branch, and `deploy.yaml`
+(also called by `sync.yaml`) has the `pages: write` and `id-token: write`
+permissions that GitHub Pages deployments require. Dependencies are kept up to
+date by Dependabot.

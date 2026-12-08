@@ -222,6 +222,31 @@ test('an interrupted first sync keeps partial data and is redone in full next ti
   );
 });
 
+test('an interrupted full sync is redone next time, even right after a completed one', async () => {
+  const chain = setup();
+  const dataDir = await tempDir('sync');
+  const stateFile = path.join(dataDir, 'alice', 'account.json');
+  await run(chain, dataDir);
+
+  const original = chain.handle;
+  let listCalls = 0;
+  chain.handle = (method, params) => {
+    if (method.endsWith('author_before_date') && ++listCalls === 2)
+      throw new Error('node went away');
+    return original(method, params);
+  };
+  await assert.rejects(run(chain, dataDir, { force: true }), /node went away/);
+  assert.equal((await readJson(stateFile)).sync.posts.complete, false);
+
+  chain.handle = original;
+  const retry = await run(chain, dataDir);
+  assert.deepEqual(
+    [retry.types.posts.mode, retry.types.comments.mode],
+    ['full', 'incremental']
+  );
+  assert.equal((await readJson(stateFile)).sync.posts.complete, true);
+});
+
 test('periodic full syncs follow fullSyncIntervalDays', async () => {
   const chain = setup();
   const dataDir = await tempDir('sync');
