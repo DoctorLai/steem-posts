@@ -1,0 +1,73 @@
+---
+type: post
+author: justyy
+permlink: get-a-vps-server-at-vpsserver-as-the-development-machine-cloud-desktop
+title: Get a VPS Server at VPSServer as the Development Machine (Cloud Desktop)
+category: witness-category
+tags: [witness-category, sct, whalepower, dev, vps, upmefund, blog, palnet]
+created: '2021-05-12T18:15:39Z'
+updated: '2021-05-12T18:15:39Z'
+url: /witness-category/@justyy/get-a-vps-server-at-vpsserver-as-the-development-machine-cloud-desktop
+app: steemit/0.2
+format: markdown
+image: https://cdn.steemitimages.com/DQmUBf2HnViV5Z2SBDeahRbVdqhLoCWckmXgYBgKP3kzFw1/image.png
+children: 0
+votes: 147
+payout: 38.107
+---
+
+Development on Cloud Desktop (VPS) is a trend - and it has several advantages:
+
+1. you can get higher performance VPS at a cheap price
+2. you don't need to worry about data loss (most of time).
+3. you can work on it anytime anywhere as long as you have a internet connection. As your data is stored in a centeralised place.
+4. For windows programmers, sometimes it is easier to set up the development environment on Remote Linux Servers.
+
+I got a 3 Cores (2600MHz each), 4GB RAM, 100GB SSD on [VPSServers](https://justyy.com/out/vpss) at the cost of $20 each month
+![image.png](https://cdn.steemitimages.com/DQmUBf2HnViV5Z2SBDeahRbVdqhLoCWckmXgYBgKP3kzFw1/image.png)
+
+
+
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Thank you for reading ^^^^^^^^^^^^^^^
+---------------
+## NEW! [Following my Trail (Upvote or/and Downvote)](https://steemit.com/witness-category/@justyy/following-my-trail-upvote-or-and-downvote-by-authorizing-posting-key-to-me)
+
+
+
+
+Follow me for topics of *Algorithms, Blockchain and Cloud.*
+I am @justyy - a Steem Witness
+[https://steemyy.com](https://steemyy.com)
+
+#### My contributions
+- [Steem Blockchain Tools](https://steemyy.com)
+- *[Computing &amp; Technology](https://helloacm.com/)*
+- *[Download Youtube Video](https://weibomiaopai.com/download-video-parser.php)*
+- Find Cheap &amp; Bargin VPS: *[VPS Database](https://anothervps.com/vps-database/)*
+- [Online Software and Tools](https://steakovercooked.com/Software.Home)
+- [Online File/Video Merger](https://slowapi.com/merge-videos/)
+
+#### Delegation Service
+1. [Voting Algorithm Updated to Favor those High Delegations!](https://steemit.com/wherein/@justyy/voting-algorithm-updated-to-favor-those-high-delegations)
+
+- Delegate 1000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=1000)
+- Delegate 5000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=5000)
+- Delegate 10000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=10000)
+
+#### Support me
+If you like my work, please: 
+- [Buy Me a Coffee](https://justyy.com/out/buymeacoffee), Thanks!
+- [Become my Sponsor](https://github.com/sponsors/DoctorLai), Thanks!
+- Voting for me:
+https://steemit.com/~witnesses type in **justyy** and click ***VOTE***
+https://steemyy.com/images/vote-for-justyy.jpg
+
+
+1. Delegate SP: https://steemyy.com/sp-delegate-form/?delegatee=justyy
+2. Vote @justyy as Witness:  https://steemyy.com/witness-voting/?witness=justyy&amp;action=approve
+3. Set @justyy as Proxy: https://steemyy.com/witness-voting/?witness=justyy&amp;action=proxy
+Alternatively, you can vote witness or set proxy here: https://steemit.com/~witnesses
+
+
+-------------

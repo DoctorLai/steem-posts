@@ -1,0 +1,21 @@
+{
+  "account": "dailychina",
+  "created": "2017-12-30T00:25:06Z",
+  "profile": {
+    "name": "Daily China",
+    "about": "Daily Good Quality Posts in #CN selected+rewarded. #promo-cn \n中文区每日选出优秀的文章用于奖赏。中文区每日榜单 - @justyy 银行数据报表",
+    "location": "@justyy @dailystats",
+    "website": "https://justyy.com",
+    "profile_image": "https://helloacm.com/logo/dailychina.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

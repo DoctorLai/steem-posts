@@ -1,0 +1,35 @@
+---
+type: comment
+author: justyy
+permlink: re-gentlemanoi-bug-found-on-utopian-io-using-uc-browser-20180130t195926071z
+parent_author: gentlemanoi
+parent_permlink: bug-found-on-utopian-io-using-uc-browser
+root_author: gentlemanoi
+root_permlink: bug-found-on-utopian-io-using-uc-browser
+root_title: Bug found on Utopian.io using UC Browser
+depth: 1
+category: utopian-io
+tags: [utopian-io]
+created: '2018-01-30T19:59:30Z'
+updated: '2018-01-30T19:59:30Z'
+url: /utopian-io/@gentlemanoi/bug-found-on-utopian-io-using-uc-browser#@justyy/re-gentlemanoi-bug-found-on-utopian-io-using-uc-browser-20180130t195926071z
+app: utopian/1.0.0
+children: 0
+votes: 0
+payout: 0
+---
+
+Your contribution cannot be approved because it does not refer to or relate to an **open-source** repository. See [here](https://opensource.com/resources/what-open-source) for a definition of "open-source."
+
+Hello, thanks for your report, after some discussions, I am afraid that we have to reject all bug reports on UC browsers. The reasons are:
+
+1.  UC Browser is not open source, so the bug reporting on UC won't be much helpful.
+2. Utopian.io works fine on major browsers e.g. Chrome, Firefox, Microsoft Edge. and probably Utopian.io won't care much if site breaks on minor browsers e.g. UC in this case or IE6 ...
+3. Reporting bugs on UC browser is a bit similar to reporting bugs on IE6... 
+4. Many sites break on UC browsers because (taken from stackoverflow):
+> Opera mini and UC Browser have partial support for Javascript and it does not support 3d tranformation used for responsive menus e.g used by Foundation and Bootstrap frameworks Also they do not load gifs, you have to use svg images in place of that because both compress their assets before loading which make it much faster in compare to other browsers. 
+
+Thanks.
+
+You can contact us on [Discord](https://discord.gg/uTyJkNm).
+**[[utopian-moderator]](https://utopian.io/moderators)**

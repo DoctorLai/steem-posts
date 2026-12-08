@@ -1,0 +1,22 @@
+{
+  "account": "witnesstools",
+  "created": "2018-07-05T10:44:54Z",
+  "profile": {
+    "name": "Witness Tools",
+    "about": "Steem Blockchain Commands by Witnesses @justyy",
+    "location": "likerid:justyyuk",
+    "website": "https://steemyy.com/bots.php",
+    "profile_image": "https://ipfs.busy.org/ipfs/QmRuTLtozRpf5Tm7ZjWireBUE3DNatPMcZtva68v3VT2Fd",
+    "cover_image": "https://uploadbeta.com/_s/upload/2019/12/21/593edaae08e67c3ee3bec43876dd6af5.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

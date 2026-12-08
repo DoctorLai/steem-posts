@@ -1,0 +1,22 @@
+---
+type: comment
+author: justyy
+permlink: re-wozsoftware-re-justyy-code-review-reinventing-the-wheel-20170820t075258497z
+parent_author: woz.software
+parent_permlink: re-justyy-code-review-reinventing-the-wheel-20170820t060146147z
+root_author: justyy
+root_permlink: code-review-reinventing-the-wheel
+root_title: '[Code Review] - Reinventing the Wheel 代码审核之 重新造轮子'
+depth: 2
+category: cn
+tags: [cn]
+created: '2017-08-20T07:53:00Z'
+updated: '2017-08-20T07:53:00Z'
+url: /cn/@justyy/code-review-reinventing-the-wheel#@justyy/re-wozsoftware-re-justyy-code-review-reinventing-the-wheel-20170820t075258497z
+app: steemit/0.1
+children: 2
+votes: 1
+payout: 0
+---
+
+mutation is bad... that is why people love Functional Programming.

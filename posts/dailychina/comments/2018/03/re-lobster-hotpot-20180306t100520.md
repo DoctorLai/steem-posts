@@ -1,0 +1,22 @@
+---
+type: comment
+author: dailychina
+permlink: re-lobster-hotpot-20180306t100520
+parent_author: wilkinshui
+parent_permlink: lobster-hotpot
+root_author: wilkinshui
+root_permlink: lobster-hotpot
+root_title: Lobster hotpot
+depth: 1
+category: cn
+created: '2018-03-06T10:05:21Z'
+updated: '2018-03-06T10:05:21Z'
+url: /cn/@wilkinshui/lobster-hotpot#@dailychina/re-lobster-hotpot-20180306t100520
+children: 0
+votes: 3
+payout: 0.023
+---
+
+恭喜你！您的这篇文章入选 @justyy 今日榜单 [【优秀被错过的文章】](https://steemit.com/cn/@justyy/--daily-cn-updates-cncnpower-downyy2018-03-06), 请继续努力！若您不喜欢，请回复 STOP，谢谢。
+
+Congratulations! This post has been selected by @justyy as today's [【Good Posts You May Miss】](https://steemit.com/cn/@justyy/--daily-cn-updates-cncnpower-downyy2018-03-06), Steem On！ Reply STOP if don't want to see this. Thanks.

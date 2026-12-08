@@ -1,0 +1,21 @@
+{
+  "account": "steem2bts",
+  "created": "2023-07-04T10:54:21Z",
+  "profile": {
+    "name": "Steem/SBD To BTS",
+    "about": "Swap Steem To BTS (BitShares). Send STEEM/SBD to @steem2bts with MEMO your BitShares address. Min 2 STEEM or 1 SBD or Equivalent 10 BTS. By Top Witness @justyy",
+    "location": "TRON",
+    "website": "https://steemyy.com/steem2bts.php",
+    "profile_image": "https://helloacm.com/wp-content/uploads/2017/10/whale-300x200.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

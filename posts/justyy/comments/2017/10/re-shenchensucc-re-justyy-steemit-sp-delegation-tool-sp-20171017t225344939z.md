@@ -1,0 +1,22 @@
+---
+type: comment
+author: justyy
+permlink: re-shenchensucc-re-justyy-steemit-sp-delegation-tool-sp-20171017t225344939z
+parent_author: shenchensucc
+parent_permlink: re-justyy-steemit-sp-delegation-tool-sp-20171017t223723291z
+root_author: justyy
+root_permlink: steemit-sp-delegation-tool-sp
+root_title: SteemIt SP Delegation Tool 简易SP代理工具
+depth: 2
+category: cn
+tags: [cn]
+created: '2017-10-17T22:53:45Z'
+updated: '2017-10-17T22:53:45Z'
+url: /cn/@justyy/steemit-sp-delegation-tool-sp#@justyy/re-shenchensucc-re-justyy-steemit-sp-delegation-tool-sp-20171017t225344939z
+app: steemit/0.1
+children: 0
+votes: 0
+payout: 0
+---
+
+为STEEM CN社区添砖加瓦！

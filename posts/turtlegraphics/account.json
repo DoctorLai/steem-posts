@@ -1,0 +1,21 @@
+{
+  "account": "turtlegraphics",
+  "created": "2018-05-08T17:48:42Z",
+  "profile": {
+    "name": "turtlegraphics",
+    "about": "Turtle Graphics (Logo Programming)",
+    "location": "@justyy",
+    "website": "https://helloacm.com/teach-your-kids-programming-the-first-logo-interpreter-turtle-graphics-in-chrom",
+    "profile_image": "https://steemitimages.com/DQmRamCV1GXdVK1YkNgQUwPwXkS1HU9L1KUJdxRUQM5um2r/76b985318d5da02c5df7fb639a30f3f8.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

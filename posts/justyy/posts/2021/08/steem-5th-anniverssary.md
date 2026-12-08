@@ -1,0 +1,74 @@
+---
+type: post
+author: justyy
+permlink: steem-5th-anniverssary
+title: STEEM 5th anniverssary
+category: steem
+tags: [steem, sct, blog, whalepower, steemit, upfundme, zzan, palnet]
+created: '2021-08-20T19:01:51Z'
+updated: '2021-08-20T19:01:51Z'
+url: /steem/@justyy/steem-5th-anniverssary
+app: steemit/0.2
+format: markdown
+image: https://cdn.steemitimages.com/DQmSQdsj2NqccPxdoQww3bcEyL8eMUtbE1byeEUsUq1FNzY/image.png
+children: 3
+votes: 127
+payout: 37.246
+---
+
+![image.png](https://cdn.steemitimages.com/DQmSQdsj2NqccPxdoQww3bcEyL8eMUtbE1byeEUsUq1FNzY/image.png)
+
+Block Number: 4253590
+https://steemyy.com/block.php?b=4253590
+
+# 5 Years!
+![image.png](https://cdn.steemitimages.com/DQmTTBHuhVJREYgpdAANwtmEzNKsaknLYQT35WUd9k4tinE/image.png)
+
+So many things happening in the last 5 years.!
+Looking forward to next few years!
+
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Thank you for reading ^^^^^^^^^^^^^^^
+---------------
+## NEW! [Following my Trail (Upvote or/and Downvote)](https://steemit.com/witness-category/@justyy/following-my-trail-upvote-or-and-downvote-by-authorizing-posting-key-to-me)
+
+
+Follow me for topics of *Algorithms, Blockchain and Cloud.*
+I am @justyy - a Steem Witness
+[https://steemyy.com](https://steemyy.com)
+
+#### My contributions
+- [Video Downloader](https://weibomiaopai.com/download-video-parser.php)
+- [Steem Blockchain Tools](https://steemyy.com)
+- [Free Cryptos API](https://steemit.com/witness-category/@justyy/serverless-api-to-query-the-cryptos-and-fiat)
+- [VPS Database](https://anothervps.com/vps-database/)
+- [Computing Technology Blog](https://helloacm.com)
+- [A few useless tools](https://helloacm.com/tools/)
+- [And some other online software/tools](https://steakovercooked.com/Software.Home)
+- [Merge Files/Videos](https://slowapi.com/merge-videos/)
+- [LOGO Turtle Programming Chrome Extension](https://chrome.google.com/webstore/detail/logo-turtle-graphics/dcoeaobaokbccdcnadncifmconllpihp)
+- [Teaching Kids Programming - Youtube Channel](https://www.youtube.com/channel/UCK2ugmUOoYne1qQfSAph4nQ?view_as=subscriber) and [All Contents](https://github.com/DoctorLai/Teaching-Kids-Programming/blob/main/README.md)
+
+#### Delegation Service
+[Important Update of Delegation Service!](https://steemit.com/witness-category/@justyy/important-update-of-delegation-service)
+
+- Delegate 1000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=1000)
+- Delegate 5000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=5000)
+- Delegate 10000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=10000)
+
+#### Support me
+If you like my work, please: 
+- [Buy Me a Coffee](https://justyy.com/out/buymeacoffee), Thanks!
+- [Become my Sponsor](https://github.com/sponsors/DoctorLai), Thanks!
+- Voting for me:
+https://steemit.com/~witnesses type in **justyy** and click ***VOTE***
+https://steemyy.com/images/vote-for-justyy.jpg
+
+
+1. Delegate SP: https://steemyy.com/sp-delegate-form/?delegatee=justyy
+2. Vote @justyy as Witness:  https://steemyy.com/witness-voting/?witness=justyy&amp;action=approve
+3. Set @justyy as Proxy: https://steemyy.com/witness-voting/?witness=justyy&amp;action=proxy
+Alternatively, you can vote witness or set proxy here: https://steemit.com/~witnesses
+
+
+-------------

@@ -1,0 +1,22 @@
+---
+type: comment
+author: justyy
+permlink: re-laodr-re-laodr-laodr-tea-house-171216-20171216t225401513z
+parent_author: laodr
+parent_permlink: re-laodr-laodr-tea-house-171216-20171216t073111374z
+root_author: laodr
+root_permlink: laodr-tea-house-171216
+root_title: 🍵 老道茶館 🍵－請上坐，喝杯茶，說點事；今日話題－熱門幣 🍵  LAODR Tea House  🍵  171216
+depth: 2
+category: laodr-teahouse
+tags: [laodr-teahouse]
+created: '2017-12-16T22:54:00Z'
+updated: '2017-12-16T22:54:00Z'
+url: /laodr-teahouse/@laodr/laodr-tea-house-171216#@justyy/re-laodr-re-laodr-laodr-tea-house-171216-20171216t225401513z
+app: steemit/0.1
+children: 0
+votes: 1
+payout: 0.134
+---
+
+举手到 🙋

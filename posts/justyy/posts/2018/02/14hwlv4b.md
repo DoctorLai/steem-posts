@@ -1,0 +1,35 @@
+---
+type: post
+author: justyy
+permlink: 14hwlv4b
+title: Happy Birthday to Ryan! 弟弟4岁啦！(视频+照片)
+category: cn
+tags: [cn, cn-reader, birthday, life, dtube]
+created: '2018-02-10T20:25:06Z'
+updated: '2018-02-11T18:57:09Z'
+url: /cn/@justyy/14hwlv4b
+app: steemit/0.1
+format: markdown
+image: https://ipfs.io/ipfs/QmQWFtku47CvyxHEBbhTYq8Nibkp3fLCh2zKFDRuB3xffT
+children: 15
+votes: 104
+payout: 15.422
+---
+
+和孩子们一起唱生日歌。吹蜡烛都把口水吹到蛋糕上啦！
+
+<center><a href='https://d.tube/#!/v/justyy/14hwlv4b'><img src='https://ipfs.io/ipfs/QmQWFtku47CvyxHEBbhTYq8Nibkp3fLCh2zKFDRuB3xffT'></a></center><hr>
+
+<hr><a href='https://d.tube/#!/v/justyy/14hwlv4b'> ▶️ DTube</a><br /><a href='https://ipfs.io/ipfs/QmdqDaknrXpaZK61yZQsBcJ4FKqm5kkULQXQVobHbJwMWa'> ▶️ IPFS</a>
+
+定作了一个孩子最喜欢的 Octanaunt 蛋糕，40英镑。
+![](https://steemitimages.com/DQmPVT6ypR8eULoTGdtRPAV7YhijjatB9VUJHyoo34GhJVF/image.png)
+![](https://steemitimages.com/DQmbZivovp8cwsDwXQH17FCLejSqfZX4Lu1oykTpyTsQMQz/image.png)
+![](https://steemitimages.com/DQmSTrkEkQbCYCg8hkUKussBJPsTowPzGhUcNmckDABJ5rN/image.png)
+![2018-02-09 18.54.29.jpg](https://steemitimages.com/DQmZF8n3r2HqCPsru2ghfKTD9vxKNACeyeFgJSWXQpcx3wS/2018-02-09%2018.54.29.jpg)
+![2018-02-09 19.00.04.jpg](https://steemitimages.com/DQmUbsiPamEhc68VYZAAvLYigD6h7mNgNaAGvDcitEWQqyk/2018-02-09%2019.00.04.jpg)
+![2018-02-09 19.02.19.jpg](https://steemitimages.com/DQmYfck16brivg1WeQnbduhE68DsUxwSgxUCEWohrp6GtDW/2018-02-09%2019.02.19.jpg)
+写有RYAN的名字。
+![2018-02-09 18.51.09.jpg](https://steemitimages.com/DQmUxcksox3GYJ8yqojUDXu7BLc2QCyc2kNTs9csiq9RDb5/2018-02-09%2018.51.09.jpg)
+
+同步到我的博客: [https://justyy.com/archives/6010](https://justyy.com/archives/6010)

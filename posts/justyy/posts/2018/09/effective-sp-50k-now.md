@@ -1,0 +1,45 @@
+---
+type: post
+author: justyy
+permlink: effective-sp-50k-now
+title: Effective SP 50K Now!
+category: busy
+tags: [busy, witness-category, steem, steemit, cn]
+created: '2018-09-16T09:10:30Z'
+updated: '2018-09-16T09:11:30Z'
+url: /busy/@justyy/effective-sp-50k-now
+app: steemit/0.1
+format: markdown
+image: https://ipfs.busy.org/ipfs/QmYyfiTjJT9BqN3q1rNpffPkdfYBtcNVG7nw6P6F6V5uAK
+children: 13
+votes: 99
+payout: 6.224
+---
+
+Power Up 7 STEEM after @ety001 delegates to make a whole of 50K ESP.
+![image.png](https://ipfs.busy.org/ipfs/QmYyfiTjJT9BqN3q1rNpffPkdfYBtcNVG7nw6P6F6V5uAK)
+
+## With power comes great responsibility. I'll keep working hard:  promote steem in Chinese community and make more [great tools](https://helloacm.com/tools/steemit/).
+
+![image.png](https://ipfs.busy.org/ipfs/QmVVqcLS3gakWUHL3u2knkcKc9dtc1DjLYPVqTaVpSNq7L)
+
+# Your Vote is much appreciated, and every vote counts.
+## Support me and my work as a witness - [witness thread](https://steemit.com/witness-category/@justyy/justyy-just-another-witness) by 
+1. voting me [here](https://steemconnect.com/sign/account_witness_vote?approve=1&witness=justyy), or
+2. voting me as [a witness proxy](https://v2.steemconnect.com/sign/account-witness-proxy?proxy=justyy&approve=1) - let @justyy represent you.
+
+Thank you! **Some of My Contributions: [SteemIt Tutorials, Robots, Tools and APIs](https://helloacm.com/tools/steemit/)**
+
+# 中文: 总算 超过5万 ESP了, 记录一下!
+
+## 支持我的工作 支持我成为 [见证人](https://steemit.com/cn/@justyy/5h6gyv-cn) 
+1. [请在 这里 投我一票](https://steemconnect.com/sign/account_witness_vote?approve=1&witness=justyy), 或者
+2. 设置我 [为见证人代理 Witness Proxy](https://v2.steemconnect.com/sign/account-witness-proxy?proxy=justyy&approve=1).
+
+谢谢您！ 我的贡献：[SteemIt 工具、API接口、机器人和教程](https://helloacm.com/tools/steemit-tools/)
+
+## 股东工具
+1. 成为股东：[代理5 SP 即可 （退出股东 输入 0即可）](https://helloacm.com/tools/steemit/delegate-form/?delegatee=justyy)
+2. [查询当前股东](https://helloacm.com/tools/steemit/list-of-delegators/?id=justyy)
+
+请注意：每次代理都是以最后一次输入的SP数量为标准，比如已经代理10 SP，想多代理5 SP则需要输入 最后的数字 15 SP（而不是 5！）

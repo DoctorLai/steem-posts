@@ -1,0 +1,21 @@
+{
+  "account": "dailyfortune",
+  "created": "2017-08-22T22:13:51Z",
+  "profile": {
+    "name": "DailyFortune",
+    "about": "Thank you for your care & support. It is time to suspend this account and farewell!",
+    "location": "big big fortune",
+    "website": "https://rot47.net",
+    "profile_image": "https://justyy.com/jpg/adage.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}
