@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+_site/
+coverage/
+.eslintcache
+*.tmp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

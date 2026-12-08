@@ -1,0 +1,114 @@
+# Fetches new and edited posts/comments from the Steem blockchain, commits them
+# to the repository and redeploys the site.
+#
+# Accounts come from config.json ("accounts"), overridden by the optional
+# repository variable STEEM_ACCOUNTS (Settings → Secrets and variables →
+# Actions → Variables), or by the "accounts" input of a manual run.
+name: Sync Steem posts
+
+on:
+  schedule:
+    # Daily at 03:17 UTC. Change the cron expression to sync more or less often,
+    # e.g. '0 */6 * * *' for every 6 hours or '17 3 * * 1' for weekly (Mondays).
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      accounts:
+        description: Accounts to sync, comma or space separated (empty = config.json / STEEM_ACCOUNTS)
+        type: string
+        default: ''
+      full:
+        description: Re-fetch the complete history instead of only recent items
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steem-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+      custom-token: ${{ steps.commit.outputs.custom-token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Optional: a token allowed to push to a protected main branch
+          # (see "Protected main branch" in the README). Defaults to GITHUB_TOKEN.
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Sync posts and comments
+        id: sync
+        # Keep going so that accounts which did sync are still committed.
+        continue-on-error: true
+        env:
+          STEEM_ACCOUNTS: ${{ inputs.accounts || vars.STEEM_ACCOUNTS }}
+          STEEM_NODES: ${{ vars.STEEM_NODES }}
+          FULL_SYNC: ${{ inputs.full }}
+        run: |
+          if [ "$FULL_SYNC" = "true" ]; then
+            npm run sync -- --full
+          else
+            npm run sync
+          fi
+
+      - name: Commit and push changes
+        id: commit
+        env:
+          SUMMARY: ${{ steps.sync.outputs.summary }}
+          CUSTOM_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
+        run: |
+          echo "custom-token=${CUSTOM_TOKEN}" >> "$GITHUB_OUTPUT"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit --quiet --message "sync: ${SUMMARY:-update Steem archive}"
+          pushed=false
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
+            echo "Push rejected (attempt ${attempt}); rebasing onto the latest ${GITHUB_REF_NAME}."
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          if [ "$pushed" != true ]; then echo "::error::Could not push the sync commit."; exit 1; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Report sync errors
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::Syncing failed for at least one account; see the 'Sync posts and comments' step log."
+          exit 1
+
+  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy here.
+  # (A push made with SYNC_TOKEN triggers deploy.yaml by itself.)
+  deploy:
+    name: Deploy
+    needs: sync
+    if: ${{ !cancelled() && needs.sync.outputs.changed == 'true' && needs.sync.outputs.custom-token != 'true' }}
+    uses: ./.github/workflows/deploy.yaml
+    with:
+      ref: ${{ needs.sync.outputs.sha }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

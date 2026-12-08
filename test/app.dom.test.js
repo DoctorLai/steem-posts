@@ -1,0 +1,275 @@
+// @vitest-environment jsdom
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { beforeAll, test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
+import { applyMessages, init } from '../src/site/assets/app.js';
+import { loadConfig } from '../src/config.js';
+import { buildSite } from '../src/site/build.js';
+import { syncAccount } from '../src/sync.js';
+import {
+  chainDate,
+  createChain,
+  makeAccount,
+  makePost,
+} from './helpers/steem.js';
+
+const ORIGIN = 'https://example.test/repo/';
+let outDir;
+
+beforeAll(async () => {
+  const root = await tempDir('dom');
+  await fs.writeFile(
+    path.join(root, 'config.json'),
+    JSON.stringify({ accounts: ['alice'], site: { pageSize: 2 } })
+  );
+  const { config } = await loadConfig({ cwd: root, env: {} });
+  const posts = [];
+  for (let i = 5; i >= 1; i--) {
+    posts.push(
+      makePost({
+        permlink: `p${i}`,
+        created: chainDate(i * 60),
+        tags: ['blog', i % 2 ? 'odd' : 'even'],
+      })
+    );
+  }
+  posts[0].title = '<img src=x onerror=alert(1)> Newest';
+  const chain = createChain({
+    alice: { account: makeAccount('alice'), posts, comments: [] },
+  });
+  await syncAccount({
+    account: 'alice',
+    dataDir: config.dataDir,
+    client: chain.client,
+    options: {
+      types: ['posts', 'comments'],
+      lookbackDays: 7,
+      fullSyncIntervalDays: 0,
+      batchSize: 100,
+    },
+  });
+  await buildSite({
+    config,
+    threads: 1,
+    version: { date: '2020-01-31', sha: 'abc1234def', shortSha: 'abc1234' },
+  });
+  outDir = config.site.outDir;
+});
+
+async function page(relative, query = '') {
+  const html = await fs.readFile(
+    path.join(outDir, relative, 'index.html'),
+    'utf8'
+  );
+  return {
+    doc: new DOMParser().parseFromString(html, 'text/html'),
+    location: { href: `${ORIGIN}${relative}${query}` },
+  };
+}
+
+function memoryStorage(initial = {}) {
+  const data = new Map(Object.entries(initial));
+  return {
+    data,
+    getItem: (key) => (data.has(key) ? data.get(key) : null),
+    setItem: (key, value) => data.set(key, String(value)),
+  };
+}
+
+/** Serves JSON files from the built site and records requested paths. */
+function siteFetch(requests = []) {
+  return async (url) => {
+    const relative = new URL(url).href.slice(ORIGIN.length);
+    requests.push(relative);
+    return JSON.parse(await fs.readFile(path.join(outDir, relative), 'utf8'));
+  };
+}
+
+const deps = (overrides) => ({
+  storage: memoryStorage(),
+  fetchJson: siteFetch(),
+  preferred: ['en-US'],
+  langBase: new URL('lang/', ORIGIN),
+  ...overrides,
+});
+
+const text = (doc, selector) => doc.querySelector(selector).textContent;
+
+test('applies the saved language and stores new choices under prefixed keys', async () => {
+  const { doc, location } = await page('@alice/posts/page/2/');
+  const storage = memoryStorage({ 'steem-posts:lang': 'zh-CN' });
+  const { language } = init({ doc, location, ...deps({ storage }) });
+  await language.ready;
+
+  assert.equal(doc.documentElement.lang, 'zh-CN');
+  assert.equal(text(doc, '.tabs [data-i18n="posts"]'), '文章');
+  assert.equal(text(doc, '[data-i18n="pageOf"]'), '第 2 页，共 3 页');
+  assert.equal(text(doc, '[data-i18n="version"]'), '版本：');
+  assert.equal(
+    doc.querySelector('.search-input').getAttribute('placeholder'),
+    '按标题或标签搜索文章…'
+  );
+  assert.equal(text(doc, 'option[value="dark"]'), '深色');
+  assert.equal(doc.querySelector('[data-lang-select]').value, 'zh-CN');
+
+  const select = doc.querySelector('[data-lang-select]');
+  select.value = 'ar';
+  select.dispatchEvent(new Event('change'));
+  assert.equal(storage.data.get('steem-posts:lang'), 'ar');
+  await language.setLanguage('ar');
+  assert.equal(doc.documentElement.lang, 'ar');
+  assert.equal(doc.documentElement.dir, 'rtl');
+  assert.equal(text(doc, '.tabs [data-i18n="posts"]'), 'المنشورات');
+  assert.deepEqual([...storage.data.keys()], ['steem-posts:lang']);
+});
+
+test('detects the browser language and skips work when it matches the page', async () => {
+  const { doc, location } = await page('@alice/posts/');
+  const requests = [];
+  const german = init({
+    doc,
+    location,
+    ...deps({ preferred: ['xx', 'de-DE'], fetchJson: siteFetch(requests) }),
+  });
+  await german.language.ready;
+  assert.equal(doc.documentElement.lang, 'de');
+  assert.equal(text(doc, '.tabs [data-i18n="posts"]'), 'Beiträge');
+  assert.deepEqual(requests, ['lang/de.json']);
+
+  const english = await page('@alice/posts/');
+  const none = [];
+  const result = init({
+    doc: english.doc,
+    location: english.location,
+    ...deps({ fetchJson: siteFetch(none) }),
+  });
+  await result.language.ready;
+  assert.equal(english.doc.documentElement.lang, 'en');
+  assert.deepEqual(none, []);
+});
+
+test('ignores stale or failed language responses', async () => {
+  const { doc, location } = await page('@alice/posts/');
+  const pending = new Map();
+  const fetchJson = (url) =>
+    new Promise((resolve, reject) =>
+      pending.set(url.href, { resolve, reject })
+    );
+  const { language } = init({ doc, location, ...deps({ fetchJson }) });
+
+  const slow = language.setLanguage('de');
+  const fast = language.setLanguage('fr');
+  const respond = async (code) =>
+    pending
+      .get(`${ORIGIN}lang/${code}.json`)
+      .resolve(
+        JSON.parse(
+          await fs.readFile(path.join(outDir, 'lang', `${code}.json`), 'utf8')
+        )
+      );
+  await respond('fr');
+  await fast;
+  await respond('de');
+  await slow;
+  assert.equal(doc.documentElement.lang, 'fr');
+  assert.equal(text(doc, '.tabs [data-i18n="posts"]'), 'Publications');
+
+  const failing = language.setLanguage('ja');
+  pending.get(`${ORIGIN}lang/ja.json`).reject(new Error('offline'));
+  await failing;
+  assert.equal(doc.documentElement.lang, 'fr');
+});
+
+test('remembers the theme under a prefixed key', async () => {
+  const { doc, location } = await page('@alice/posts/');
+  const storage = memoryStorage({ 'steem-posts:theme': 'dark' });
+  init({ doc, location, ...deps({ storage }) });
+  const select = doc.querySelector('[data-theme-select]');
+  assert.equal(select.value, 'dark');
+  assert.equal(doc.documentElement.getAttribute('data-theme'), 'dark');
+
+  select.value = 'auto';
+  select.dispatchEvent(new Event('change'));
+  assert.equal(doc.documentElement.hasAttribute('data-theme'), false);
+  assert.equal(storage.data.get('steem-posts:theme'), 'auto');
+
+  const other = await page('@alice/posts/');
+  init({
+    doc: other.doc,
+    location: other.location,
+    ...deps({ storage: memoryStorage({ 'steem-posts:theme': 'neon' }) }),
+  });
+  assert.equal(other.doc.querySelector('[data-theme-select]').value, 'auto');
+});
+
+test('searches posts, renders untrusted titles as text, and restores the listing', async () => {
+  const { doc, location } = await page('@alice/posts/page/2/');
+  const { search } = init({ doc, location, ...deps() });
+  const input = doc.querySelector('.search-input');
+  const output = doc.querySelector('[data-search-results]');
+  const listing = doc.querySelector('[data-listing]');
+
+  input.value = 'title p3';
+  await search.run();
+  assert.equal(output.hidden, false);
+  assert.equal(listing.hidden, true);
+  assert.equal(output.querySelector('.page-info').textContent, 'Results: 1');
+  const link = output.querySelector('a');
+  assert.equal(link.href, `${ORIGIN}@alice/p3/`);
+  assert.equal(link.textContent, 'Title p3');
+
+  input.value = 'newest';
+  await search.run();
+  assert.equal(output.querySelector('img'), null);
+  assert.equal(
+    output.querySelector('a').textContent,
+    '<img src=x onerror=alert(1)> Newest'
+  );
+
+  input.value = 'odd blog';
+  await search.run();
+  assert.equal(output.querySelectorAll('li').length, 3);
+
+  input.value = 'nothing-matches';
+  await search.run();
+  assert.equal(output.textContent, 'No matching posts.');
+
+  input.value = '';
+  await search.run();
+  assert.equal(output.hidden, true);
+  assert.equal(listing.hidden, false);
+});
+
+test('re-renders visible search results after a language switch', async () => {
+  const { doc, location } = await page('@alice/posts/');
+  const { search, language } = init({ doc, location, ...deps() });
+  doc.querySelector('.search-input').value = 'title p3';
+  await search.run();
+  const summary = () =>
+    doc.querySelector('[data-search-results] .page-info').textContent;
+  assert.equal(summary(), 'Results: 1');
+  await language.setLanguage('zh-CN');
+  assert.equal(summary(), '结果：1');
+});
+
+test('runs the search from a ?q= link', async () => {
+  const { doc, location } = await page('@alice/posts/', '?q=p4');
+  const { search } = init({ doc, location, ...deps() });
+  await search.ready;
+  assert.equal(doc.querySelector('.search-input').value, 'p4');
+  assert.equal(
+    doc.querySelector('[data-search-results] a').textContent,
+    'Title p4'
+  );
+});
+
+test('applyMessages tolerates malformed markup', () => {
+  const doc = new DOMParser().parseFromString(
+    '<p><span data-i18n="pageOf" data-i18n-args="{oops">x</span><span data-i18n="missing">keep</span><span data-number="abc">n</span></p>',
+    'text/html'
+  );
+  applyMessages(doc, { pageOf: 'Page {page}' }, 'en');
+  assert.equal(doc.body.textContent, 'Page {page}keepn');
+});

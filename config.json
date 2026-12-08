@@ -1,0 +1,30 @@
+{
+  "accounts": ["justyy"],
+  "dataDir": "posts",
+  "nodes": [
+    "https://api.steemit.com",
+    "https://api.justyy.com",
+    "https://steemd.steemworld.org",
+    "https://api.moecki.online",
+    "https://api.steem.fans"
+  ],
+  "sync": {
+    "types": ["posts", "comments"],
+    "lookbackDays": 7,
+    "fullSyncIntervalDays": 7,
+    "batchSize": 100,
+    "timeoutMs": 30000,
+    "retries": 3
+  },
+  "site": {
+    "title": "Steem Posts Archive",
+    "description": "Posts and comments archived from the Steem blockchain.",
+    "outDir": "_site",
+    "pageSize": 20,
+    "language": "en",
+    "baseUrl": "",
+    "frontend": "https://steemit.com",
+    "repoUrl": "",
+    "branch": "main"
+  }
+}
