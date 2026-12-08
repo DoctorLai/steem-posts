@@ -37,5 +37,7 @@
   "themeDark": "มืด",
   "searchPlaceholder": "ค้นหาโพสต์ตามชื่อหรือแท็ก…",
   "searchResults": "ผลลัพธ์: {count}",
-  "searchNone": "ไม่พบโพสต์ที่ตรงกัน"
+  "searchNone": "ไม่พบโพสต์ที่ตรงกัน",
+  "discussion": "การสนทนา",
+  "disqusNoscript": "โปรดเปิดใช้งาน JavaScript เพื่อดูความคิดเห็นจาก Disqus"
 }

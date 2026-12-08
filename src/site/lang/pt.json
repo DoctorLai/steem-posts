@@ -37,5 +37,7 @@
   "themeDark": "Escuro",
   "searchPlaceholder": "Pesquisar publicações por título ou tag…",
   "searchResults": "Resultados: {count}",
-  "searchNone": "Nenhuma publicação corresponde."
+  "searchNone": "Nenhuma publicação corresponde.",
+  "discussion": "Discussão",
+  "disqusNoscript": "Ative o JavaScript para ver os comentários do Disqus."
 }

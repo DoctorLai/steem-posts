@@ -37,5 +37,7 @@
   "themeDark": "داكن",
   "searchPlaceholder": "ابحث في المنشورات بالعنوان أو الوسم…",
   "searchResults": "النتائج: {count}",
-  "searchNone": "لا توجد منشورات مطابقة."
+  "searchNone": "لا توجد منشورات مطابقة.",
+  "discussion": "النقاش",
+  "disqusNoscript": "يُرجى تفعيل JavaScript لعرض التعليقات المقدَّمة من Disqus."
 }

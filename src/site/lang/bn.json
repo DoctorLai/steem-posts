@@ -37,5 +37,7 @@
   "themeDark": "গাঢ়",
   "searchPlaceholder": "শিরোনাম বা ট্যাগ দিয়ে পোস্ট খুঁজুন…",
   "searchResults": "ফলাফল: {count}",
-  "searchNone": "কোনো মিলে যাওয়া পোস্ট নেই।"
+  "searchNone": "কোনো মিলে যাওয়া পোস্ট নেই।",
+  "discussion": "আলোচনা",
+  "disqusNoscript": "Disqus-এর মন্তব্য দেখতে অনুগ্রহ করে JavaScript চালু করুন।"
 }

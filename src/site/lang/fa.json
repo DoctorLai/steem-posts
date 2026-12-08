@@ -37,5 +37,7 @@
   "themeDark": "تیره",
   "searchPlaceholder": "جست‌وجوی پست‌ها بر اساس عنوان یا برچسب…",
   "searchResults": "نتایج: {count}",
-  "searchNone": "پست منطبقی پیدا نشد."
+  "searchNone": "پست منطبقی پیدا نشد.",
+  "discussion": "گفت‌وگو",
+  "disqusNoscript": "برای دیدن نظرهای Disqus، لطفاً JavaScript را فعال کنید."
 }

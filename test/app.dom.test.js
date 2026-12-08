@@ -17,12 +17,14 @@ import {
 
 const ORIGIN = 'https://example.test/repo/';
 let outDir;
+// The same site with Disqus comments enabled.
+let disqusDir;
 
-beforeAll(async () => {
+async function buildFixtureSite(site = {}) {
   const root = await tempDir('dom');
   await fs.writeFile(
     path.join(root, 'config.json'),
-    JSON.stringify({ accounts: ['alice'], site: { pageSize: 2 } })
+    JSON.stringify({ accounts: ['alice'], site: { pageSize: 2, ...site } })
   );
   const { config } = await loadConfig({ cwd: root, env: {} });
   const posts = [];
@@ -55,12 +57,20 @@ beforeAll(async () => {
     threads: 1,
     version: { date: '2020-01-31', sha: 'abc1234def', shortSha: 'abc1234' },
   });
-  outDir = config.site.outDir;
+  return config.site.outDir;
+}
+
+beforeAll(async () => {
+  outDir = await buildFixtureSite();
+  disqusDir = await buildFixtureSite({
+    disqus: 'steem-posts',
+    baseUrl: ORIGIN,
+  });
 });
 
-async function page(relative, query = '') {
+async function page(relative, query = '', dir = outDir) {
   const html = await fs.readFile(
-    path.join(outDir, relative, 'index.html'),
+    path.join(dir, relative, 'index.html'),
     'utf8'
   );
   return {
@@ -272,4 +282,104 @@ test('applyMessages tolerates malformed markup', () => {
   );
   applyMessages(doc, { pageOf: 'Page {page}' }, 'en');
   assert.equal(doc.body.textContent, 'Page {page}keepn');
+});
+
+/** An IntersectionObserver stand-in whose intersections the test triggers. */
+function fakeIntersections() {
+  const observers = [];
+  class FakeIntersectionObserver {
+    constructor(callback, options) {
+      Object.assign(this, { callback, options, targets: [], active: true });
+      observers.push(this);
+    }
+    observe(target) {
+      this.targets.push(target);
+    }
+    disconnect() {
+      this.active = false;
+    }
+    fire(isIntersecting) {
+      this.callback(this.targets.map((target) => ({ target, isIntersecting })));
+    }
+  }
+  return { observers, IntersectionObserver: FakeIntersectionObserver };
+}
+
+const embedScripts = (doc) => [
+  ...doc.querySelectorAll('script[src$="disqus.com/embed.js"]'),
+];
+
+test('loads the Disqus thread once it scrolls into view', async () => {
+  const { doc, location } = await page('@alice/p5/', '', disqusDir);
+  const { observers, IntersectionObserver } = fakeIntersections();
+  const win = { IntersectionObserver };
+  const { comments } = init({ doc, location, win, ...deps() });
+
+  const [observer] = observers;
+  assert.deepEqual(observer.targets, [doc.getElementById('disqus_thread')]);
+  observer.fire(false);
+  assert.equal(comments.loaded, false);
+  assert.equal(embedScripts(doc).length, 0);
+
+  observer.fire(true);
+  assert.equal(observer.active, false);
+  const [script] = embedScripts(doc);
+  assert.equal(script.src, 'https://steem-posts.disqus.com/embed.js');
+  assert.match(script.getAttribute('data-timestamp'), /^\d+$/);
+  comments.load();
+  assert.equal(embedScripts(doc).length, 1);
+
+  const disqus = { page: {} };
+  win.disqus_config.call(disqus);
+  assert.deepEqual(disqus.page, {
+    url: `${ORIGIN}@alice/p5/`,
+    identifier: '@alice/p5',
+    title: '<img src=x onerror=alert(1)> Newest',
+  });
+});
+
+test('reloads a loaded Disqus thread when the colors change', async () => {
+  const { doc, location } = await page('@alice/p5/', '', disqusDir);
+  const { observers, IntersectionObserver } = fakeIntersections();
+  const resets = [];
+  const schemeListeners = [];
+  const win = {
+    IntersectionObserver,
+    DISQUS: { reset: (options) => resets.push(options) },
+    matchMedia: () => ({
+      addEventListener: (type, listener) => schemeListeners.push(listener),
+    }),
+  };
+  init({ doc, location, win, ...deps() });
+  const select = doc.querySelector('[data-theme-select]');
+  const pick = (theme) => {
+    select.value = theme;
+    select.dispatchEvent(new Event('change'));
+  };
+
+  pick('dark');
+  assert.equal(resets.length, 0, 'nothing to reload before Disqus loads');
+  observers[0].fire(true);
+  pick('light');
+  assert.equal(resets.length, 1);
+  assert.equal(resets[0].reload, true);
+  assert.equal(resets[0].config, win.disqus_config);
+
+  schemeListeners.forEach((listener) => listener());
+  assert.equal(resets.length, 1, 'an explicit theme ignores the OS setting');
+  pick('auto');
+  schemeListeners.forEach((listener) => listener());
+  assert.equal(resets.length, 3);
+});
+
+test('keeps Disqus comment counts when the language changes', async () => {
+  const { doc, location } = await page('@alice/posts/', '', disqusDir);
+  const { language, comments } = init({ doc, location, ...deps() });
+  assert.equal(comments, null);
+  const [counted, pending] = doc.querySelectorAll('a.disqus-count');
+  // What Disqus' count.js does with each link.
+  counted.innerHTML = '3 Comments';
+  await language.setLanguage('zh-CN');
+  assert.equal(counted.textContent, '3 Comments');
+  assert.equal(pending.textContent, '讨论');
 });

@@ -37,5 +37,7 @@
   "themeDark": "Ciemny",
   "searchPlaceholder": "Szukaj postów po tytule lub tagu…",
   "searchResults": "Wyniki: {count}",
-  "searchNone": "Brak pasujących postów."
+  "searchNone": "Brak pasujących postów.",
+  "discussion": "Dyskusja",
+  "disqusNoscript": "Włącz JavaScript, aby zobaczyć komentarze Disqus."
 }

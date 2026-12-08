@@ -275,6 +275,10 @@ export async function buildSite({
     ...config.site,
     baseUrl: String(baseUrl ?? '').replace(/\/+$/, ''),
   };
+  if (site.disqus && !site.baseUrl)
+    logger.info(
+      'Disqus comments are left out because the public site URL is unknown (set "site.baseUrl" or pass --base-url)'
+    );
   const resolvedOut = path.resolve(outDir);
   await prepareOutDir(resolvedOut, config);
 
@@ -347,6 +351,9 @@ export async function buildSite({
     messages: loadMessages(site.language),
     languages: LANGUAGES,
     feeds: Boolean(site.baseUrl),
+    // Disqus needs the public URL of each page; without it a preview build
+    // would register threads under the preview address.
+    disqus: site.baseUrl ? site.disqus : '',
     localItemPath,
   };
   const ctxFor = (pagePath, root = rootFor(pagePath)) => ({

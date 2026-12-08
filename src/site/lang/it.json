@@ -37,5 +37,7 @@
   "themeDark": "Scuro",
   "searchPlaceholder": "Cerca post per titolo o tag…",
   "searchResults": "Risultati: {count}",
-  "searchNone": "Nessun post corrispondente."
+  "searchNone": "Nessun post corrispondente.",
+  "discussion": "Discussione",
+  "disqusNoscript": "Attiva JavaScript per vedere i commenti di Disqus."
 }

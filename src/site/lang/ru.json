@@ -37,5 +37,7 @@
   "themeDark": "Тёмная",
   "searchPlaceholder": "Поиск постов по названию или тегу…",
   "searchResults": "Результаты: {count}",
-  "searchNone": "Подходящих постов нет."
+  "searchNone": "Подходящих постов нет.",
+  "discussion": "Обсуждение",
+  "disqusNoscript": "Включите JavaScript, чтобы увидеть комментарии Disqus."
 }

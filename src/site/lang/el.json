@@ -37,5 +37,7 @@
   "themeDark": "Σκοτεινό",
   "searchPlaceholder": "Αναζήτηση αναρτήσεων με τίτλο ή ετικέτα…",
   "searchResults": "Αποτελέσματα: {count}",
-  "searchNone": "Δεν βρέθηκαν αντίστοιχες αναρτήσεις."
+  "searchNone": "Δεν βρέθηκαν αντίστοιχες αναρτήσεις.",
+  "discussion": "Συζήτηση",
+  "disqusNoscript": "Ενεργοποιήστε τη JavaScript για να δείτε τα σχόλια του Disqus."
 }

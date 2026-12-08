@@ -12,7 +12,7 @@
 ![Version](https://img.shields.io/github/package-json/v/DoctorLai/steem-posts)
 ![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fsteem-posts%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=node.js&logoColor=white&color=5FA04E)
 [![i18n: 25 languages](https://img.shields.io/badge/i18n-25_languages-blue)](./src/site/lang)
-[![Privacy: no tracking](https://img.shields.io/badge/privacy-no_tracking-success)](./PRIVACY.md)
+[![Privacy policy](https://img.shields.io/badge/privacy-policy-blue)](./PRIVACY.md)
 
 <!-- Project activity -->
 
@@ -56,11 +56,14 @@ GitHub Pages — updated automatically every day.
 - **🌗 Light / dark / auto theme** that remembers your choice (links turn yellow
   in dark mode).
 - **📡 Atom feed** per account and a `sitemap.xml`.
+- **💬 Comments with Disqus** on every post and comment page, plus comment
+  counts on the listings (optional, `site.disqus`).
 - **🏷️ Version in the footer** — `Version: 2026-12-08 (7712d43)`: the date and
   commit of the deployed build.
 - **🤖 Fully automated** — GitHub Actions test every change, sync daily
   (configurable), commit the new data and redeploy the site.
-- **🔒 Privacy-friendly** — no cookies, no analytics, no tracking.
+- **🔒 Privacy-friendly** — no analytics or tracking of its own; Disqus
+  comments load only when you scroll to them (see [PRIVACY.md](PRIVACY.md)).
 
 ```text
  Steem RPC nodes ──npm run sync──▶ posts/<account>/{posts,comments}/YYYY/MM/<permlink>.md
@@ -235,11 +238,19 @@ configuration.
   [Adding a Translation](CONTRIBUTING.md#adding-a-translation).
 - **Search** runs in the browser over a small index of the account's posts
   (`/@<account>/search.json`), loaded on first use.
+- **Comments** come from [Disqus](https://disqus.com/) when `site.disqus` is
+  set to your Disqus shortname (this archive uses `steem-posts`). Every post
+  and comment page gets its own thread, identified by `@<author>/<permlink>`,
+  which loads when it scrolls into view and follows the light/dark theme;
+  listing pages show each item's comment count. Threads need the public URL,
+  so they are only added when it is known (`site.baseUrl` or `--base-url`,
+  which the deploy workflow sets) — `npm run preview` shows them only with
+  `npm run build -- --base-url <public URL>`.
 - **Preferences** (language, theme) are stored in `localStorage` under the
   `steem-posts:` prefix — see [PRIVACY.md](PRIVACY.md).
 - All links are relative, so the site works under any base path. `--base-url`
-  (set automatically on GitHub Pages) adds canonical links, feeds and
-  `sitemap.xml`.
+  (set automatically on GitHub Pages) adds canonical links, feeds,
+  `sitemap.xml` and the Disqus threads.
 - Pages work without JavaScript; the language, theme and search controls
   appear when it is available.
 - Rendering uses all CPU cores (up to 8): ~16,000 items build in well under a
@@ -304,6 +315,7 @@ All keys of [`config.json`](config.json) are optional.
 | `site.frontend`                   | `"https://steemit.com"` | Front-end used for external links (`@mentions`, `#tags`, "View on …").                             |
 | `site.repoUrl`                    | auto on GitHub Actions  | Repository URL for "Markdown source" and version links.                                            |
 | `site.branch`                     | `"main"`                | Branch used in "Markdown source" links.                                                            |
+| `site.disqus`                     | `""`                    | Disqus shortname for comments (e.g. `"steem-posts"`); empty turns comments off.                    |
 
 Environment variables: `STEEM_ACCOUNTS`, `STEEM_NODES`, `STEEM_POSTS_CONFIG`
 (config path).

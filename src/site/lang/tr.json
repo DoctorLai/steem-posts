@@ -37,5 +37,7 @@
   "themeDark": "Koyu",
   "searchPlaceholder": "Gönderileri başlığa veya etikete göre ara…",
   "searchResults": "Sonuçlar: {count}",
-  "searchNone": "Eşleşen gönderi yok."
+  "searchNone": "Eşleşen gönderi yok.",
+  "discussion": "Tartışma",
+  "disqusNoscript": "Disqus yorumlarını görmek için lütfen JavaScript'i etkinleştirin."
 }

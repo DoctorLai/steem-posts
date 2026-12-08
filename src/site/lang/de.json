@@ -37,5 +37,7 @@
   "themeDark": "Dunkel",
   "searchPlaceholder": "Beiträge nach Titel oder Tag durchsuchen…",
   "searchResults": "Ergebnisse: {count}",
-  "searchNone": "Keine passenden Beiträge."
+  "searchNone": "Keine passenden Beiträge.",
+  "discussion": "Diskussion",
+  "disqusNoscript": "Bitte aktivieren Sie JavaScript, um die Kommentare von Disqus zu sehen."
 }

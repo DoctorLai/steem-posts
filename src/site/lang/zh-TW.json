@@ -37,5 +37,7 @@
   "themeDark": "深色",
   "searchPlaceholder": "依標題或標籤搜尋文章…",
   "searchResults": "結果：{count}",
-  "searchNone": "沒有符合的文章。"
+  "searchNone": "沒有符合的文章。",
+  "discussion": "討論",
+  "disqusNoscript": "請啟用 JavaScript 以檢視由 Disqus 提供的留言。"
 }

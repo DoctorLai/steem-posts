@@ -3,7 +3,8 @@
  * JavaScript; this module adds:
  *   - a language switcher (25 languages, browser-language detection, RTL),
  *   - a light / dark / auto theme switcher,
- *   - instant search over an account's posts (with `?q=` deep links).
+ *   - instant search over an account's posts (with `?q=` deep links),
+ *   - the Disqus comment thread, loaded when it scrolls into view.
  * Preferences are stored in localStorage under keys prefixed with
  * `steem-posts:` so they never collide with other apps on the same origin.
  */
@@ -181,7 +182,7 @@ export function applyTheme(doc, theme) {
   }
 }
 
-function initTheme(doc, storage) {
+function initTheme(doc, storage, { win, onChange = () => {} } = {}) {
   const select = doc.querySelector('[data-theme-select]');
   if (!select) return;
   const saved = readSetting(storage, 'theme');
@@ -191,7 +192,77 @@ function initTheme(doc, storage) {
   select.addEventListener('change', () => {
     writeSetting(storage, 'theme', select.value);
     applyTheme(doc, select.value);
+    onChange();
   });
+  // In "auto" mode the colors follow the operating system's setting.
+  win
+    ?.matchMedia?.('(prefers-color-scheme: dark)')
+    ?.addEventListener?.('change', () => {
+      if (select.value === 'auto') onChange();
+    });
+}
+
+/** Disqus shortnames are host names: `<shortname>.disqus.com`. */
+const DISQUS_SHORTNAME = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+// Start loading the comments shortly before they scroll into view.
+const DISQUS_ROOT_MARGIN = '600px 0px';
+
+/**
+ * Loads the Disqus thread of a post or comment page when it is about to
+ * scroll into view (immediately where IntersectionObserver is unavailable).
+ * The thread's URL, identifier and title come from data attributes that the
+ * site generator writes on `#disqus_thread`.
+ *
+ * @returns {{load: () => void, readonly loaded: boolean, refresh: () => void} | null}
+ */
+function initComments(doc, { win }) {
+  const thread = doc.getElementById('disqus_thread');
+  const shortname = thread?.dataset.disqus ?? '';
+  if (!thread || !DISQUS_SHORTNAME.test(shortname)) return null;
+  const { disqusUrl, disqusIdentifier, disqusTitle } = thread.dataset;
+  // Disqus calls this with `this` bound to its configuration object.
+  const config = function () {
+    this.page.url = disqusUrl;
+    this.page.identifier = disqusIdentifier;
+    this.page.title = disqusTitle;
+  };
+  win.disqus_config = config;
+
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const script = doc.createElement('script');
+    script.src = `https://${shortname}.disqus.com/embed.js`;
+    script.setAttribute('data-timestamp', String(Date.now()));
+    script.async = true;
+    (doc.head || doc.body).appendChild(script);
+  };
+  if (typeof win.IntersectionObserver === 'function') {
+    const observer = new win.IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        load();
+      },
+      { rootMargin: DISQUS_ROOT_MARGIN }
+    );
+    observer.observe(thread);
+  } else {
+    load();
+  }
+  return {
+    load,
+    get loaded() {
+      return loaded;
+    },
+    // Disqus picks light or dark text when it loads; reload it so that it
+    // stays readable after the theme changes.
+    refresh() {
+      if (loaded && typeof win.DISQUS?.reset === 'function')
+        win.DISQUS.reset({ reload: true, config });
+    },
+  };
 }
 
 function initLanguage(
@@ -338,10 +409,11 @@ function browserStorage() {
 /**
  * Wires up the page. Dependencies are injectable for tests.
  *
- * @returns {{language: {ready: Promise<void>}, search: {ready: Promise<void>, run: () => Promise<void>} | null}}
+ * @returns {{language: {ready: Promise<void>}, search: {ready: Promise<void>, run: () => Promise<void>} | null, comments: {load: () => void, readonly loaded: boolean, refresh: () => void} | null}}
  */
 export function init({
   doc = document,
+  win = window,
   storage = browserStorage(),
   fetchJson = fetchJsonDefault,
   preferred = navigator.languages?.length
@@ -350,7 +422,8 @@ export function init({
   location = window.location,
   langBase = new URL('../lang/', import.meta.url),
 } = {}) {
-  initTheme(doc, storage);
+  const comments = initComments(doc, { win });
+  initTheme(doc, storage, { win, onChange: () => comments?.refresh() });
   const search = initSearch(doc, { fetchJson, location });
   const language = initLanguage(doc, {
     storage,
@@ -360,7 +433,7 @@ export function init({
     // Re-render visible search results in the new language.
     onChange: () => search?.run(),
   });
-  return { language, search };
+  return { language, search, comments };
 }
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {

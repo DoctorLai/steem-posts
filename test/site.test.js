@@ -4,6 +4,7 @@ import path from 'node:path';
 import { test } from 'vitest';
 import { tempDir } from './helpers/tmp.js';
 import { loadConfig } from '../src/config.js';
+import { createLogger } from '../src/log.js';
 import { buildSite, rootFor } from '../src/site/build.js';
 import { pageNumbers } from '../src/site/templates.js';
 import { syncAccount } from '../src/sync.js';
@@ -269,6 +270,55 @@ test('emits canonical links and a sitemap when the public URL is known', async (
     await read(config, '404.html'),
     /href="\/repo\/assets\/style.css/
   );
+});
+
+test('adds Disqus threads and comment counts once the public URL is known', async () => {
+  const { config } = await fixture({ site: { disqus: 'steem-posts' } });
+  const notes = [];
+  await buildSite({
+    config,
+    now: NOW,
+    threads: 1,
+    logger: createLogger({ write: (line) => notes.push(line) }),
+  });
+  assert.ok(notes.some((line) => /Disqus comments are left out/.test(line)));
+  for (const page of ['@alice/p5/', '@alice/posts/', '@alice/comments/'])
+    assert.doesNotMatch(await read(config, `${page}index.html`), /disqus/i);
+
+  await buildSite({
+    config,
+    now: NOW,
+    threads: 1,
+    baseUrl: 'https://user.github.io/repo',
+  });
+  const post = await read(config, '@alice/p5/index.html');
+  assert.match(
+    post,
+    /<div id="disqus_thread" data-disqus="steem-posts" data-disqus-url="https:\/\/user.github.io\/repo\/@alice\/p5\/" data-disqus-identifier="@alice\/p5" data-disqus-title="Newest &lt;script&gt;alert\(1\)&lt;\/script&gt; &amp; &quot;quoted&quot;"><\/div>\n<noscript><p>Please enable JavaScript to view the comments powered by Disqus.<\/p><\/noscript>/
+  );
+  assert.match(
+    await read(config, '@alice/re-bob/index.html'),
+    /data-disqus-url="https:\/\/user.github.io\/repo\/@alice\/re-bob\/" data-disqus-identifier="@alice\/re-bob" data-disqus-title="Re: Bob&#39;s post"/
+  );
+  assert.doesNotMatch(post, /count\.js/);
+
+  for (const [listing, first] of [
+    ['posts', 'p5'],
+    ['comments', 're-own'],
+  ]) {
+    const html = await read(config, `@alice/${listing}/index.html`);
+    assert.match(
+      html,
+      new RegExp(
+        `<a class="disqus-count" href="../../@alice/${first}/#disqus_thread" data-disqus-identifier="@alice/${first}"><span data-i18n="discussion">Discussion</span></a>`
+      )
+    );
+    assert.match(
+      html,
+      /<script id="dsq-count-scr" src="https:\/\/steem-posts.disqus.com\/count.js" async><\/script>\n<\/body>/
+    );
+  }
+  assert.doesNotMatch(await read(config, 'index.html'), /disqus/i);
 });
 
 test('shows every synced account folder, even when it is not configured', async () => {
