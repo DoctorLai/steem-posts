@@ -1,0 +1,21 @@
+{
+  "account": "steem2sol",
+  "created": "2023-08-23T20:05:33Z",
+  "profile": {
+    "name": "Steem/SBD to SOL",
+    "about": "Swap Steem To SOL (Solana). Send STEEM/SBD to @steem2sol with MEMO your SOL address. At least 2 STEEM or 1 SBD. By Top Witness @justyy",
+    "location": "Solana",
+    "website": "https://steemyy.com/steem2sol.php",
+    "profile_image": "https://helloacm.com/wp-content/uploads/2017/10/whale-300x200.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

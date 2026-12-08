@@ -1,0 +1,148 @@
+---
+type: post
+author: dailystats
+permlink: daily-top-delegations-2019-07-15
+title: Daily Top Delegations (2019-07-15)
+category: stats
+tags: [stats, delegation, steemit-stats, sct, steem]
+created: '2019-07-15T18:02:51Z'
+updated: '2019-07-15T18:02:51Z'
+url: /stats/@dailystats/daily-top-delegations-2019-07-15
+children: 0
+votes: 49
+payout: 0.435
+---
+
+
+Report Generation Datetime: 2019-07-15 18:06:01 (UTC)
+*[Last Daily Report](https://steemit.com/stats/@dailystats/daily-top-delegations2019-07-14)*
+## @arcange [SteemSQL.com](https://steemsql.com)
+- Block Number: 34690220
+- Sync Time: 2019-07-15 18:06:06 (UTC)
+- Delay: 55 sec
+
+![](https://helloacm.com/images/rich.png)
+*[Image Credit](https://helloacm.com/images/rich.png)*
+# Top 10 Delegations in Last 24 Hours 
+| | Delegator| Delegatee| Vests| SP| UTC|
+|:--|:--|:--|:--|:--|:--|
+| 1 | [@kjbflower](https://steemit.com/@kjbflower) | [@tipu](https://steemit.com/@tipu) | 260371408.7 | 131006.5 | 2019-07-14 21:42:33 | 
+| 2 | [@eventguy](https://steemit.com/@eventguy) | [@tipu](https://steemit.com/@tipu) | 259376837.5 | 130506.1 | 2019-07-14 21:32:27 | 
+| 3 | [@michealb](https://steemit.com/@michealb) | [@toejam](https://steemit.com/@toejam) | 79500956.7 | 40001.1 | 2019-07-15 05:10:18 | 
+| 4 | [@ohanahealing](https://steemit.com/@ohanahealing) | [@rawutah](https://steemit.com/@rawutah) | 49686514.7 | 24999.9 | 2019-07-15 17:51:30 | 
+| 5 | [@d8aco](https://steemit.com/@d8aco) | [@tipu](https://steemit.com/@tipu) | 43725501.4 | 22000.6 | 2019-07-15 05:23:57 | 
+| 6 | [@fw206](https://steemit.com/@fw206) | [@tipu](https://steemit.com/@tipu) | 39749631.0 | 20000.1 | 2019-07-15 13:39:48 | 
+| 7 | [@fulltimegeek](https://steemit.com/@fulltimegeek) | [@votovzla](https://steemit.com/@votovzla) | 35774785.2 | 18000.2 | 2019-07-15 12:21:03 | 
+| 8 | [@broncnutz](https://steemit.com/@broncnutz) | [@tipu](https://steemit.com/@tipu) | 34352381.9 | 17284.5 | 2019-07-15 04:57:18 | 
+| 9 | [@miguel-angel](https://steemit.com/@miguel-angel) | [@boomerang](https://steemit.com/@boomerang) | 31544424.6 | 15871.7 | 2019-07-14 19:55:03 | 
+| 10 | [@bji1203](https://steemit.com/@bji1203) | [@steemmonsters](https://steemit.com/@steemmonsters) | 29812545.9 | 15000.3 | 2019-07-15 09:20:15 | 
+
+# Top 30 Delegations in Last 7 Days 
+| | Delegator| Delegatee| Vests| SP| UTC|
+|:--|:--|:--|:--|:--|:--|
+| 1 | [@smooth.witness](https://steemit.com/@smooth.witness) | [@ocdb](https://steemit.com/@ocdb) | 280000000.0 | 140882.7 | 2019-07-11 02:50:30 | 
+| 2 | [@kjbflower](https://steemit.com/@kjbflower) | [@tipu](https://steemit.com/@tipu) | 260371408.7 | 131006.5 | 2019-07-14 21:42:33 | 
+| 3 | [@eventguy](https://steemit.com/@eventguy) | [@tipu](https://steemit.com/@tipu) | 259376837.5 | 130506.1 | 2019-07-14 21:32:27 | 
+| 4 | [@adsactly](https://steemit.com/@adsactly) | [@adsup](https://steemit.com/@adsup) | 198768131.2 | 100010.7 | 2019-07-13 21:35:45 | 
+| 5 | [@cjsdns](https://steemit.com/@cjsdns) | [@smartsteem](https://steemit.com/@smartsteem) | 159019463.2 | 80011.0 | 2019-07-13 09:07:27 | 
+| 6 | [@competeapp](https://steemit.com/@competeapp) | [@steemmonsters](https://steemit.com/@steemmonsters) | 158024177.6 | 79510.3 | 2019-07-13 12:43:24 | 
+| 7 | [@vingroup](https://steemit.com/@vingroup) | [@therising](https://steemit.com/@therising) | 104019310.6 | 52337.6 | 2019-07-09 04:54:33 | 
+| 8 | [@jamesbrown](https://steemit.com/@jamesbrown) | [@smartsteem](https://steemit.com/@smartsteem) | 99407483.1 | 50017.1 | 2019-07-09 22:25:36 | 
+| 9 | [@x30](https://steemit.com/@x30) | [@boomerang](https://steemit.com/@boomerang) | 81201281.2 | 40856.6 | 2019-07-12 20:23:57 | 
+| 10 | [@oldtimer](https://steemit.com/@oldtimer) | [@roadofrich](https://steemit.com/@roadofrich) | 79637544.3 | 40069.8 | 2019-07-11 06:30:33 | 
+| 11 | [@michealb](https://steemit.com/@michealb) | [@toejam](https://steemit.com/@toejam) | 79500956.7 | 40001.1 | 2019-07-15 05:10:18 | 
+| 12 | [@spower](https://steemit.com/@spower) | [@tipu](https://steemit.com/@tipu) | 60198116.7 | 30288.8 | 2019-07-10 19:30:48 | 
+| 13 | [@sonki999](https://steemit.com/@sonki999) | [@minigame](https://steemit.com/@minigame) | 49695967.2 | 25004.6 | 2019-07-12 13:55:42 | 
+| 14 | [@ohanahealing](https://steemit.com/@ohanahealing) | [@rawutah](https://steemit.com/@rawutah) | 49686514.7 | 24999.9 | 2019-07-15 17:51:30 | 
+| 15 | [@dodoim](https://steemit.com/@dodoim) | [@smartsteem](https://steemit.com/@smartsteem) | 47705823.3 | 24003.3 | 2019-07-13 09:15:18 | 
+| 16 | [@d8aco](https://steemit.com/@d8aco) | [@tipu](https://steemit.com/@tipu) | 43725501.4 | 22000.6 | 2019-07-15 05:23:57 | 
+| 17 | [@neoxian](https://steemit.com/@neoxian) | [@neoxiancityvb](https://steemit.com/@neoxiancityvb) | 39760896.6 | 20005.8 | 2019-07-10 19:51:42 | 
+| 18 | [@fw206](https://steemit.com/@fw206) | [@tipu](https://steemit.com/@tipu) | 39749631.0 | 20000.1 | 2019-07-15 13:39:48 | 
+| 19 | [@devrim](https://steemit.com/@devrim) | [@smartsteem](https://steemit.com/@smartsteem) | 38810996.5 | 19527.8 | 2019-07-11 12:37:21 | 
+| 20 | [@koreaculture](https://steemit.com/@koreaculture) | [@tipu](https://steemit.com/@tipu) | 37018785.3 | 18626.1 | 2019-07-13 15:03:54 | 
+| 21 | [@spiderwhale](https://steemit.com/@spiderwhale) | [@waphilip](https://steemit.com/@waphilip) | 36575240.9 | 18402.9 | 2019-07-13 00:48:12 | 
+| 22 | [@fulltimegeek](https://steemit.com/@fulltimegeek) | [@votovzla](https://steemit.com/@votovzla) | 35774785.2 | 18000.2 | 2019-07-15 12:21:03 | 
+| 23 | [@broncnutz](https://steemit.com/@broncnutz) | [@tipu](https://steemit.com/@tipu) | 34352381.9 | 17284.5 | 2019-07-15 04:57:18 | 
+| 24 | [@theycallmedan](https://steemit.com/@theycallmedan) | [@steem.ninja](https://steemit.com/@steem.ninja) | 33798291.5 | 17005.7 | 2019-07-10 01:27:21 | 
+| 25 | [@miguel-angel](https://steemit.com/@miguel-angel) | [@boomerang](https://steemit.com/@boomerang) | 31544424.6 | 15871.7 | 2019-07-14 19:55:03 | 
+| 26 | [@cektop](https://steemit.com/@cektop) | [@therising](https://steemit.com/@therising) | 29851224.4 | 15019.7 | 2019-07-13 19:15:54 | 
+| 27 | [@bji1203](https://steemit.com/@bji1203) | [@steemmonsters](https://steemit.com/@steemmonsters) | 29812545.9 | 15000.3 | 2019-07-15 09:20:15 | 
+| 28 | [@steemaction](https://steemit.com/@steemaction) | [@minnowvotes](https://steemit.com/@minnowvotes) | 27947717.8 | 14062.0 | 2019-07-12 11:35:36 | 
+| 29 | [@ttg](https://steemit.com/@ttg) | [@steemmonsters](https://steemit.com/@steemmonsters) | 27833458.1 | 14004.5 | 2019-07-10 17:03:09 | 
+| 30 | [@dreamya](https://steemit.com/@dreamya) | [@smartsteem](https://steemit.com/@smartsteem) | 27635847.1 | 13905.0 | 2019-07-09 14:04:33 | 
+
+# Top 50 Delegations in Last 30 Days 
+| | Delegator| Delegatee| Vests| SP| UTC|
+|:--|:--|:--|:--|:--|:--|
+| 1 | [@riverhead](https://steemit.com/@riverhead) | [@kpine](https://steemit.com/@kpine) | 1591071991.4 | 800551.8 | 2019-07-04 01:10:18 | 
+| 2 | [@self-power.com](https://steemit.com/@self-power.com) | [@therising](https://steemit.com/@therising) | 710474542.4 | 357477.0 | 2019-06-29 12:17:45 | 
+| 3 | [@created](https://steemit.com/@created) | [@steemyoda](https://steemit.com/@steemyoda) | 623121908.3 | 313525.3 | 2019-06-22 09:59:09 | 
+| 4 | [@sct.bank](https://steemit.com/@sct.bank) | [@sct.voter](https://steemit.com/@sct.voter) | 596830269.3 | 300296.6 | 2019-06-28 22:44:03 | 
+| 5 | [@joceo000](https://steemit.com/@joceo000) | [@upmewhale](https://steemit.com/@upmewhale) | 423939431.0 | 213306.2 | 2019-06-21 05:41:33 | 
+| 6 | [@richwings](https://steemit.com/@richwings) | [@sct.voter](https://steemit.com/@sct.voter) | 397954210.0 | 200231.7 | 2019-06-26 11:04:57 | 
+| 7 | [@smooth.witness](https://steemit.com/@smooth.witness) | [@ocdb](https://steemit.com/@ocdb) | 280000000.0 | 140882.7 | 2019-07-11 02:50:30 | 
+| 8 | [@kjbflower](https://steemit.com/@kjbflower) | [@tipu](https://steemit.com/@tipu) | 260371408.7 | 131006.5 | 2019-07-14 21:42:33 | 
+| 9 | [@eventguy](https://steemit.com/@eventguy) | [@tipu](https://steemit.com/@tipu) | 259376837.5 | 130506.1 | 2019-07-14 21:32:27 | 
+| 10 | [@bramd](https://steemit.com/@bramd) | [@virus707](https://steemit.com/@virus707) | 258636862.3 | 130133.8 | 2019-06-28 06:05:15 | 
+| 11 | [@virus707](https://steemit.com/@virus707) | [@triplea.bot](https://steemit.com/@triplea.bot) | 198974254.0 | 100114.4 | 2019-06-26 06:40:06 | 
+| 12 | [@adsactly](https://steemit.com/@adsactly) | [@adsup](https://steemit.com/@adsup) | 198768131.2 | 100010.7 | 2019-07-13 21:35:45 | 
+| 13 | [@cjsdns](https://steemit.com/@cjsdns) | [@smartsteem](https://steemit.com/@smartsteem) | 159019463.2 | 80011.0 | 2019-07-13 09:07:27 | 
+| 14 | [@competeapp](https://steemit.com/@competeapp) | [@steemmonsters](https://steemit.com/@steemmonsters) | 158024177.6 | 79510.3 | 2019-07-13 12:43:24 | 
+| 15 | [@steemex](https://steemit.com/@steemex) | [@sct.voter](https://steemit.com/@sct.voter) | 157482999.6 | 79238.0 | 2019-07-06 23:25:33 | 
+| 16 | [@francium](https://steemit.com/@francium) | [@sct.voter](https://steemit.com/@sct.voter) | 156001199.0 | 78492.4 | 2019-07-03 02:43:24 | 
+| 17 | [@fucktime](https://steemit.com/@fucktime) | [@ctime](https://steemit.com/@ctime) | 131254228.0 | 66040.9 | 2019-07-05 05:45:12 | 
+| 18 | [@zinasura](https://steemit.com/@zinasura) | [@triplea.bot](https://steemit.com/@triplea.bot) | 119340916.3 | 60046.7 | 2019-07-02 13:02:00 | 
+| 19 | [@bencana0523](https://steemit.com/@bencana0523) | [@sct.voter](https://steemit.com/@sct.voter) | 115318117.7 | 58022.6 | 2019-07-02 09:33:39 | 
+| 20 | [@vingroup](https://steemit.com/@vingroup) | [@therising](https://steemit.com/@therising) | 104019310.6 | 52337.6 | 2019-07-09 04:54:33 | 
+| 21 | [@ppomppu](https://steemit.com/@ppomppu) | [@smartsteem](https://steemit.com/@smartsteem) | 103752125.3 | 52203.1 | 2019-07-08 13:09:24 | 
+| 22 | [@cryptoctopus](https://steemit.com/@cryptoctopus) | [@steemmonsters](https://steemit.com/@steemmonsters) | 99800000.0 | 50214.6 | 2019-06-20 12:05:15 | 
+| 23 | [@patipati](https://steemit.com/@patipati) | [@elur](https://steemit.com/@elur) | 99415981.4 | 50021.4 | 2019-07-08 11:39:27 | 
+| 24 | [@jamesbrown](https://steemit.com/@jamesbrown) | [@smartsteem](https://steemit.com/@smartsteem) | 99407483.1 | 50017.1 | 2019-07-09 22:25:36 | 
+| 25 | [@corn113](https://steemit.com/@corn113) | [@sct.voter](https://steemit.com/@sct.voter) | 97721776.1 | 49169.0 | 2019-07-08 12:19:27 | 
+| 26 | [@bistonic](https://steemit.com/@bistonic) | [@ocdb](https://steemit.com/@ocdb) | 89566594.2 | 45065.7 | 2019-06-20 20:46:54 | 
+| 27 | [@x30](https://steemit.com/@x30) | [@boomerang](https://steemit.com/@boomerang) | 81201281.2 | 40856.6 | 2019-07-12 20:23:57 | 
+| 28 | [@triplej](https://steemit.com/@triplej) | [@tipu](https://steemit.com/@tipu) | 80825836.0 | 40667.7 | 2019-06-17 06:23:30 | 
+| 29 | [@oldtimer](https://steemit.com/@oldtimer) | [@roadofrich](https://steemit.com/@roadofrich) | 79637544.3 | 40069.8 | 2019-07-11 06:30:33 | 
+| 30 | [@michealb](https://steemit.com/@michealb) | [@toejam](https://steemit.com/@toejam) | 79500956.7 | 40001.1 | 2019-07-15 05:10:18 | 
+| 31 | [@inchonbitcoin](https://steemit.com/@inchonbitcoin) | [@smartsteem](https://steemit.com/@smartsteem) | 70519468.2 | 35482.0 | 2019-07-08 13:11:03 | 
+| 32 | [@upmewhale](https://steemit.com/@upmewhale) | [@alishannoor](https://steemit.com/@alishannoor) | 65925555.6 | 33170.6 | 2019-07-06 10:16:15 | 
+| 33 | [@equinor](https://steemit.com/@equinor) | [@brandonfrye](https://steemit.com/@brandonfrye) | 65185190.5 | 32798.1 | 2019-06-21 13:08:09 | 
+| 34 | [@spower](https://steemit.com/@spower) | [@tipu](https://steemit.com/@tipu) | 60198116.7 | 30288.8 | 2019-07-10 19:30:48 | 
+| 35 | [@reflektor](https://steemit.com/@reflektor) | [@sultan-aceh](https://steemit.com/@sultan-aceh) | 59716911.3 | 30046.7 | 2019-06-19 04:21:39 | 
+| 36 | [@mexbit](https://steemit.com/@mexbit) | [@boomerang](https://steemit.com/@boomerang) | 57163816.3 | 28762.1 | 2019-07-01 01:31:27 | 
+| 37 | [@alex90342fastn1](https://steemit.com/@alex90342fastn1) | [@postpromoter](https://steemit.com/@postpromoter) | 52000000.0 | 26163.9 | 2019-07-07 17:05:21 | 
+| 38 | [@jjerryhan](https://steemit.com/@jjerryhan) | [@upyourpost](https://steemit.com/@upyourpost) | 51740160.4 | 26033.2 | 2019-06-24 00:02:51 | 
+| 39 | [@oliverschmid](https://steemit.com/@oliverschmid) | [@ocdb](https://steemit.com/@ocdb) | 51732255.1 | 26029.2 | 2019-06-26 15:03:42 | 
+| 40 | [@steem-eng](https://steemit.com/@steem-eng) | [@sct.voter](https://steemit.com/@sct.voter) | 49745714.0 | 25029.7 | 2019-06-25 12:48:21 | 
+| 41 | [@sonki999](https://steemit.com/@sonki999) | [@minigame](https://steemit.com/@minigame) | 49695967.2 | 25004.6 | 2019-07-12 13:55:42 | 
+| 42 | [@ohanahealing](https://steemit.com/@ohanahealing) | [@rawutah](https://steemit.com/@rawutah) | 49686514.7 | 24999.9 | 2019-07-15 17:51:30 | 
+| 43 | [@sandisk](https://steemit.com/@sandisk) | [@sct.voter](https://steemit.com/@sct.voter) | 49441064.2 | 24876.4 | 2019-07-02 12:08:03 | 
+| 44 | [@dodoim](https://steemit.com/@dodoim) | [@smartsteem](https://steemit.com/@smartsteem) | 47705823.3 | 24003.3 | 2019-07-13 09:15:18 | 
+| 45 | [@elysiian](https://steemit.com/@elysiian) | [@tipu](https://steemit.com/@tipu) | 45791018.5 | 23039.9 | 2019-06-17 18:02:33 | 
+| 46 | [@bobbylee](https://steemit.com/@bobbylee) | [@spydo](https://steemit.com/@spydo) | 45756037.3 | 23022.3 | 2019-06-29 07:15:15 | 
+| 47 | [@d8aco](https://steemit.com/@d8aco) | [@tipu](https://steemit.com/@tipu) | 43725501.4 | 22000.6 | 2019-07-15 05:23:57 | 
+| 48 | [@gallop](https://steemit.com/@gallop) | [@sct.voter](https://steemit.com/@sct.voter) | 41120996.8 | 20690.1 | 2019-07-02 12:05:06 | 
+| 49 | [@wony](https://steemit.com/@wony) | [@virus707](https://steemit.com/@virus707) | 40450204.4 | 20352.6 | 2019-06-28 05:58:30 | 
+| 50 | [@steemik](https://steemit.com/@steemik) | [@smartsteem](https://steemit.com/@smartsteem) | 40100748.5 | 20176.8 | 2019-06-23 02:11:21 | 
+
+![](https://justyy.com/gif/steemit.gif)
+
+We have been generating this report for: 614 days.
+
+# Your Vote is much appreciated, and every vote counts.
+Check out [My Witness Page](https://steemyy.com/witness-data/justyy)
+
+## Support me and my work as a witness - [witness thread](https://steemit.com/witness-category/@justyy/justyy-just-another-witness) and [One Year Witnessversary - A Great Start!](https://steemit.com/witness-category/@justyy/one-year-winessversary-a-great-start) by 
+1. voting me [here](https://steemconnect.com/sign/account_witness_vote?approve=1&witness=justyy), or
+2. voting me as [a witness proxy](https://v2.steemconnect.com/sign/account-witness-proxy?proxy=justyy&approve=1) - let @justyy represent you.
+
+### Some of my contributions: 
+1. [SteemIt Tools, Bots, APIs and Tutorial](https://steemyy.com)
+2. [SteemTools Chrome Extension](https://chrome.google.com/webstore/detail/steem-tools/emjfpeecopppojbhkigjjmcahbfahhbn)
+3. [VPS Database](https://anothervps.com/vps-database/)
+4. [Video Downloader](https://weibomiaopai.com/download-video-parser.php)
+5. [Cryptocurrency Discord Bot](https://discordapp.com/api/oauth2/authorize?client_id=417847038697406467&permissions=522304&scope=bot)
+6. [SteemIt Discord Bot](https://discordapp.com/oauth2/authorize?client_id=418196534660694037&permissions=522304&scope=bot)
+
+Join cnsteem Discord channel: https://discord.gg/SnNaaYS
+

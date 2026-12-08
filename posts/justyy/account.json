@@ -1,0 +1,22 @@
+{
+  "account": "justyy",
+  "created": "2016-08-20T18:36:21Z",
+  "profile": {
+    "name": "justyy",
+    "about": "The Top Steem Witness (author of https://SteemYY.com) - Algorithms, Blockchain & Cloud - 见证人/币圈老韭/银行行长(代理得点赞)/微信群主ACM-er拉群 + 公众号 justyyuk",
+    "location": "#4253590",
+    "website": "https://SteemYY.com",
+    "profile_image": "https://cdn.steemitimages.com/DQmbDHDTeg9NHq4r2EM4BcJEXACVJtwotkHGLQStC2Seby1/13.gif",
+    "cover_image": "https://uploadbeta.com/_s/upload/2019/12/21/593edaae08e67c3ee3bec43876dd6af5.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+---
+type: post
+author: justyy
+permlink: c-three-ways-to-iterate-the-list-array-vector-in-reverse-order
+title: 'C++: Three Ways to Iterate the List/Array/Vector in Reverse Order'
+category: programming
+tags: [programming, blog, sct, whalepower, upfundme, zzan, palnet, tutorial]
+created: '2021-07-17T10:40:27Z'
+updated: '2021-07-17T10:40:27Z'
+url: /programming/@justyy/c-three-ways-to-iterate-the-list-array-vector-in-reverse-order
+app: steemit/0.2
+format: markdown
+image: https://steemyy.com/images/vote-for-justyy.jpg
+children: 1
+votes: 101
+payout: 29.269
+---
+
+Given a list/array/vector in C++, we can iterate the elements in the reversed order using the following approaches:
+
+<h3>Traditional Way, Iterate by Index</h3>
+We can iterate by index, the only pitfall is that the .size() is size_t which is usually unsigned integer, thus we need to static_cast it into int before we subtract one.
+
+```
+#include <vector>
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    vector<int> data({1, 2, 3, 4, 5});
+    for (int i = static_cast<int>(data.size()) - 1; i >= 0; -- i) {
+        cout << data[i] << endl;
+    }
+    return 0;
+}
+```
+
+<h3>STL: the rbegin and rend</h3>
+We can use the <a href="https://helloacm.com/how-does-c-stl-min_element-max_element-minmax_element-work-for-duplicate-items/" title="How Does C++ STL min_element, max_element, minmax_element work for Duplicate Items?">STL iterators</a> to iterate from rbegin (reversed begin) to rend (reversed end):
+
+```
+#include <vector>
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    vector<int> data({1, 2, 3, 4, 5});
+    for (auto it = rbegin(data); it != rend(data); it ++) {
+        cout << *it << endl;
+    }
+    return 0;
+}
+```
+
+<h3>Iterate using the reverse_iterator</h3>
+Another STL approach is to use the reverse_iterator and then moving the iterator one by one until it reaches rend. Please note that the iterator needs to be plus one.
+
+```
+#include <vector>
+#include <iostream>
+using namespace std;
+ 
+int main() {
+    vector<int> data({1, 2, 3, 4, 5});
+    vector<int>::reverse_iterator pt = rbegin(data);
+    while (pt != rend(data)) {
+        cout << *pt << endl;
+        pt ++;
+    }
+    return 0;
+}
+```
+
+--EOF (<a title='The Ultimate Computing & Technology Blog' href='https://helloacm.com'>The Ultimate Computing & Technology Blog</a>) -- 
+
+Reposted to [Blog](https://helloacm.com/c-three-ways-to-iterate-the-list-array-vector-in-reverse-order/)
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Thank you for reading ^^^^^^^^^^^^^^^
+---------------
+## NEW! [Following my Trail (Upvote or/and Downvote)](https://steemit.com/witness-category/@justyy/following-my-trail-upvote-or-and-downvote-by-authorizing-posting-key-to-me)
+
+
+Follow me for topics of *Algorithms, Blockchain and Cloud.*
+I am @justyy - a Steem Witness
+[https://steemyy.com](https://steemyy.com)
+
+#### My contributions
+- [Video Downloader](https://weibomiaopai.com/download-video-parser.php)
+- [Steem Blockchain Tools](https://steemyy.com)
+- [Free Cryptos API](https://steemit.com/witness-category/@justyy/serverless-api-to-query-the-cryptos-and-fiat)
+- [VPS Database](https://anothervps.com/vps-database/)
+- [Computing Technology Blog](https://helloacm.com)
+- [A few useless tools](https://helloacm.com/tools/)
+- [And some other online software/tools](https://steakovercooked.com/Software.Home)
+- [Merge Files/Videos](https://slowapi.com/merge-videos/)
+- [LOGO Turtle Programming Chrome Extension](https://chrome.google.com/webstore/detail/logo-turtle-graphics/dcoeaobaokbccdcnadncifmconllpihp)
+- [Teaching Kids Programming - Youtube Channel](https://www.youtube.com/channel/UCK2ugmUOoYne1qQfSAph4nQ?view_as=subscriber) and [All Contents](https://github.com/DoctorLai/Teaching-Kids-Programming/blob/main/README.md)
+
+#### Delegation Service
+[Important Update of Delegation Service!](https://steemit.com/witness-category/@justyy/important-update-of-delegation-service)
+
+- Delegate 1000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=1000)
+- Delegate 5000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=5000)
+- Delegate 10000 to justyy: [Link](https://steemyy.com/sp-delegate-form/?delegatee=justyy&amp;amount=10000)
+
+#### Support me
+If you like my work, please: 
+- [Buy Me a Coffee](https://justyy.com/out/buymeacoffee), Thanks!
+- [Become my Sponsor](https://github.com/sponsors/DoctorLai), Thanks!
+- Voting for me:
+https://steemit.com/~witnesses type in **justyy** and click ***VOTE***
+https://steemyy.com/images/vote-for-justyy.jpg
+
+
+1. Delegate SP: https://steemyy.com/sp-delegate-form/?delegatee=justyy
+2. Vote @justyy as Witness:  https://steemyy.com/witness-voting/?witness=justyy&amp;action=approve
+3. Set @justyy as Proxy: https://steemyy.com/witness-voting/?witness=justyy&amp;action=proxy
+Alternatively, you can vote witness or set proxy here: https://steemit.com/~witnesses
+
+
+-------------

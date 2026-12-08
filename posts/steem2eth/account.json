@@ -1,0 +1,21 @@
+{
+  "account": "steem2eth",
+  "created": "2023-04-18T08:22:54Z",
+  "profile": {
+    "name": "Steem/SBD To ETH",
+    "about": "Swap to ETH/Ethereum. Send STEEM/SBD to @steem2eth with MEMO your Ethereum address to receive the ETH. Min: 2 STEEM/1 SBD. By Top Witness @justyy",
+    "location": "ETH / Ethereum",
+    "website": "https://steemyy.com/steem2eth.php",
+    "profile_image": "https://justyy.com/png/whale.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

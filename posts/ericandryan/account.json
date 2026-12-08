@@ -1,0 +1,22 @@
+{
+  "account": "ericandryan",
+  "created": "2020-03-02T08:17:03Z",
+  "profile": {
+    "name": "Eric and Ryan",
+    "about": "Eric and Ryan",
+    "location": "likerid:ericandryan",
+    "website": "https://weibomiaopai.com",
+    "profile_image": "https://cdn.steemitimages.com/DQmQ79y7tjNDXVpHbQ96hNNthnydsWLb63zt3ciiPaTVEUd/ryan-drawing.jpg",
+    "cover_image": "https://cdn.steemitimages.com/DQmSdyDYdu88M8gCUmqiD7DwtDtXb1xExHSdmqNmZYNS5e2/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20200321113801.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

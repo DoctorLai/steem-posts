@@ -1,0 +1,21 @@
+---
+type: comment
+author: justyy
+permlink: sicpus
+parent_author: justyy
+parent_permlink: bristol-ballon-festival
+root_author: justyy
+root_permlink: bristol-ballon-festival
+root_title: Bristol Ballon Festival
+depth: 1
+category: blog
+created: '2024-08-17T07:23:15Z'
+updated: '2024-08-17T07:23:15Z'
+url: /blog/@justyy/bristol-ballon-festival#@justyy/sicpus
+app: steemit/0.2
+children: 1
+votes: 0
+payout: 0
+---
+
+!info

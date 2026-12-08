@@ -1,12 +1,31 @@
 {
-  "accounts": ["justyy"],
+  "accounts": [
+    "justyy",
+    "happyukgo",
+    "ericandryan",
+    "superbing",
+    "dailystats",
+    "dailychina",
+    "dailyfortune",
+    "turtlegraphics",
+    "steem2trx",
+    "steem2eth",
+    "steem2usdt",
+    "steem2bts",
+    "steem2sol",
+    "rentsp",
+    "ilovecoding",
+    "witnesstools",
+    "chromebook"
+  ],
   "dataDir": "posts",
   "nodes": [
     "https://api.steemit.com",
     "https://api.justyy.com",
-    "https://steemd.steemworld.org",
-    "https://api.moecki.online",
-    "https://api.steem.fans"
+    "https://api2.justyy.com",
+    "https://api3.justyy.com",
+    "https://steem.justyy.com",
+    "https://api.steemyy.com"
   ],
   "sync": {
     "types": ["posts", "comments"],

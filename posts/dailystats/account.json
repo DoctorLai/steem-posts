@@ -1,0 +1,20 @@
+{
+  "account": "dailystats",
+  "created": "2017-08-28T18:21:42Z",
+  "profile": {
+    "name": "DailyStats",
+    "about": "Most Useful and Indepth Daily Statistics",
+    "website": "https://AnotherVPS.com",
+    "profile_image": "https://helloacm.com/images/statistics.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

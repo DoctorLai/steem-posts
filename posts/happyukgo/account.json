@@ -1,0 +1,20 @@
+{
+  "account": "happyukgo",
+  "created": "2016-10-15T20:29:18Z",
+  "profile": {
+    "name": "HappyUKGo",
+    "location": "likerid:justyyuk",
+    "website": "https://happyukgo.com",
+    "profile_image": "https://steemitimages.com/DQmZ4n35NR4Ecu3uqzxdQAujXt6ALHmue5BEnMWXWpTENM8/2017-12-26%2012.19.04-1.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

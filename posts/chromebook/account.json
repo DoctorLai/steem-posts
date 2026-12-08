@@ -1,0 +1,15 @@
+{
+  "account": "chromebook",
+  "created": "2020-02-21T23:07:21Z",
+  "profile": {},
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

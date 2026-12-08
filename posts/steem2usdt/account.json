@@ -1,0 +1,21 @@
+{
+  "account": "steem2usdt",
+  "created": "2022-07-25T17:29:03Z",
+  "profile": {
+    "name": "Steem/SBD To USDT",
+    "about": "Swap to USDT Tether (TRC-20). Send STEEM/SBD to @steem2usdt with MEMO your TRON address to receive the USDT. Min: 2 STEEM/1 SBD/1 USDT. By Top Witness @justyy",
+    "location": "TRON",
+    "website": "https://steemyy.com/steem2usdt.php",
+    "profile_image": "https://justyy.com/png/whale.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

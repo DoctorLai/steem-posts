@@ -1,0 +1,30 @@
+---
+type: post
+author: justyy
+permlink: level-71-71
+title: Level 71 - 正式升入 71 级
+category: cn
+tags: [cn, cn-reader, busy, reputation, blog]
+created: '2018-06-08T09:03:36Z'
+updated: '2018-11-24T19:09:18Z'
+url: /cn/@justyy/level-71-71
+app: steemit/0.1
+format: markdown
+children: 17
+votes: 129
+payout: 6.69
+---
+
+XXX 原文: [https://justyy.com/archives/6345](https://justyy.com/archives/6345)
+
+----------------------------
+
+## 支持我的工作 支持我成为 [见证人](https://steemit.com/cn/@justyy/5h6gyv-cn) 
+1. [请在 这里 投我一票](https://steemconnect.com/sign/account_witness_vote?approve=1&witness=justyy), 或者
+2. 设置我 [为代理](https://v2.steemconnect.com/sign/account-witness-proxy?proxy=justyy&approve=1).
+
+谢谢您！ 我的贡献：[SteemIt 工具、API接口、机器人和教程](https://helloacm.com/tools/steemit-tools/)
+
+## 股东工具
+1. 成为股东：[代理5 SP 即可 （退出股东 输入 0即可）](https://helloacm.com/tools/steemit/delegate-form/?delegatee=justyy)
+2. [查询当前股东](https://helloacm.com/tools/steemit/list-of-delegators/?id=justyy)

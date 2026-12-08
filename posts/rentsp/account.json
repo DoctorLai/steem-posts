@@ -1,0 +1,21 @@
+{
+  "account": "rentsp",
+  "created": "2024-08-01T10:52:21Z",
+  "profile": {
+    "name": "Rent Steem Power",
+    "about": "SP Renting or Leasing Services by top witness @justyy (send STEEM/SBD to @rentsp with memo DAY or DAY ACCOUNT)",
+    "location": "@justyy",
+    "website": "https://steemyy.com/rent-sp.php",
+    "profile_image": "https://justyy.com/png/whale.png"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}

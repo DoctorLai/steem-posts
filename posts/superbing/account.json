@@ -1,0 +1,22 @@
+{
+  "account": "superbing",
+  "created": "2017-08-22T14:11:18Z",
+  "profile": {
+    "name": "superbing",
+    "about": "Daily Bing Wallpaper 每日BING壁纸",
+    "location": "Bing Bing Bing",
+    "website": "https://uploadbeta.com",
+    "profile_image": "https://justyy.com/png/bing.png",
+    "cover_image": "https://uploadbeta.com/_s/upload/2017/08/06/db754a164f8b8efdd336ae05d1da0b79.jpg"
+  },
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-08"
+    }
+  }
+}
