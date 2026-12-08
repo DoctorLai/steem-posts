@@ -25,7 +25,10 @@ export function isValidAccountName(name) {
  * @throws {Error} when the name is not a valid Steem account name.
  */
 export function normalizeAccount(input) {
-  const name = String(input ?? '').trim().replace(/^@/, '').toLowerCase();
+  const name = String(input ?? '')
+    .trim()
+    .replace(/^@/, '')
+    .toLowerCase();
   if (!isValidAccountName(name)) {
     throw new Error(`Invalid Steem account name: "${input}"`);
   }

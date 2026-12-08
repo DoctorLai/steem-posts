@@ -19,7 +19,8 @@ export function chainTime(value) {
   const text = String(value ?? '').trim();
   const hasZone = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(text);
   const date = new Date(hasZone ? text : `${text}Z`);
-  if (Number.isNaN(date.getTime())) throw new Error(`Invalid chain timestamp: "${value}"`);
+  if (Number.isNaN(date.getTime()))
+    throw new Error(`Invalid chain timestamp: "${value}"`);
   return isoSeconds(date);
 }
 
@@ -47,7 +48,9 @@ export function parseJsonMetadata(value) {
       return {};
     }
   }
-  return current && typeof current === 'object' && !Array.isArray(current) ? current : {};
+  return current && typeof current === 'object' && !Array.isArray(current)
+    ? current
+    : {};
 }
 
 /**
@@ -55,7 +58,11 @@ export function parseJsonMetadata(value) {
  * @returns {number}
  */
 export function parseAsset(value) {
-  const amount = Number.parseFloat(String(value ?? '').trim().split(/\s+/)[0]);
+  const amount = Number.parseFloat(
+    String(value ?? '')
+      .trim()
+      .split(/\s+/)[0]
+  );
   return Number.isFinite(amount) ? amount : 0;
 }
 
@@ -67,8 +74,12 @@ export function parseAsset(value) {
  * @returns {{category: string, author: string, permlink: string} | null} the root post.
  */
 export function parseContentUrl(url) {
-  const match = /^\/([^/#]*)\/@([^/#]+)\/([^#]+)(?:#.*)?$/.exec(String(url ?? ''));
-  return match ? { category: match[1], author: match[2], permlink: match[3] } : null;
+  const match = /^\/([^/#]*)\/@([^/#]+)\/([^#]+)(?:#.*)?$/.exec(
+    String(url ?? '')
+  );
+  return match
+    ? { category: match[1], author: match[2], permlink: match[3] }
+    : null;
 }
 
 function cleanString(value, maxLength) {
@@ -79,7 +90,11 @@ function cleanString(value, maxLength) {
 function normalizeTags(...sources) {
   const tags = [];
   for (const source of sources) {
-    const list = Array.isArray(source) ? source : typeof source === 'string' ? source.split(/[\s,]+/) : [];
+    const list = Array.isArray(source)
+      ? source
+      : typeof source === 'string'
+        ? source.split(/[\s,]+/)
+        : [];
     for (const tag of list) {
       if (typeof tag !== 'string') continue;
       const clean = tag.trim().replace(/^#+/, '').slice(0, 64);
@@ -93,14 +108,19 @@ function normalizeTags(...sources) {
 function normalizeApp(app) {
   if (typeof app === 'string') return cleanString(app, 64);
   if (app && typeof app === 'object' && typeof app.name === 'string') {
-    return cleanString(typeof app.version === 'string' ? `${app.name}/${app.version}` : app.name, 64);
+    return cleanString(
+      typeof app.version === 'string' ? `${app.name}/${app.version}` : app.name,
+      64
+    );
   }
   return '';
 }
 
 function firstImage(image) {
   const list = Array.isArray(image) ? image : [image];
-  const url = list.find((item) => typeof item === 'string' && /^https?:\/\/\S+$/i.test(item.trim()));
+  const url = list.find(
+    (item) => typeof item === 'string' && /^https?:\/\/\S+$/i.test(item.trim())
+  );
   return url ? url.trim().slice(0, 2048) : '';
 }
 
@@ -129,7 +149,11 @@ function compact(entries, keep = []) {
  * @returns {{meta: Record<string, any>, body: string}}
  */
 export function toRecord(raw, type) {
-  if (!raw || typeof raw.author !== 'string' || typeof raw.permlink !== 'string') {
+  if (
+    !raw ||
+    typeof raw.author !== 'string' ||
+    typeof raw.permlink !== 'string'
+  ) {
     throw new Error('Invalid discussion object: missing author/permlink');
   }
   const metadata = parseJsonMetadata(raw.json_metadata);
@@ -138,38 +162,55 @@ export function toRecord(raw, type) {
   const updated = updatedRaw ? chainTime(updatedRaw) : created;
   const category = cleanString(raw.category, 256);
   const payout = roundAmount(
-    parseAsset(raw.total_payout_value) + parseAsset(raw.curator_payout_value) + parseAsset(raw.pending_payout_value),
+    parseAsset(raw.total_payout_value) +
+      parseAsset(raw.curator_payout_value) +
+      parseAsset(raw.pending_payout_value)
   );
   const stats = [
-    ['children', Number.isFinite(Number(raw.children)) ? Number(raw.children) : 0],
+    [
+      'children',
+      Number.isFinite(Number(raw.children)) ? Number(raw.children) : 0,
+    ],
     ['votes', Array.isArray(raw.active_votes) ? raw.active_votes.length : 0],
     ['payout', payout],
   ];
   const body = typeof raw.body === 'string' ? raw.body : '';
 
   if (type === 'posts') {
-    const meta = compact([
-      ['type', 'post'],
-      ['author', raw.author],
-      ['permlink', raw.permlink],
-      ['title', typeof raw.title === 'string' ? raw.title : ''],
-      ['category', category],
-      ['tags', normalizeTags([category], metadata.tags)],
-      ['created', created],
-      ['updated', updated],
-      ['url', cleanString(raw.url, 1024) || `/${category}/@${raw.author}/${raw.permlink}`],
-      ['app', normalizeApp(metadata.app)],
-      ['format', cleanString(metadata.format, 32)],
-      ['image', firstImage(metadata.image)],
-      ...stats,
-    ], ['title']);
+    const meta = compact(
+      [
+        ['type', 'post'],
+        ['author', raw.author],
+        ['permlink', raw.permlink],
+        ['title', typeof raw.title === 'string' ? raw.title : ''],
+        ['category', category],
+        ['tags', normalizeTags([category], metadata.tags)],
+        ['created', created],
+        ['updated', updated],
+        [
+          'url',
+          cleanString(raw.url, 1024) ||
+            `/${category}/@${raw.author}/${raw.permlink}`,
+        ],
+        ['app', normalizeApp(metadata.app)],
+        ['format', cleanString(metadata.format, 32)],
+        ['image', firstImage(metadata.image)],
+        ...stats,
+      ],
+      ['title']
+    );
     return { meta, body };
   }
 
   if (type === 'comments') {
     const depth = Number(raw.depth) || 1;
     let root = parseContentUrl(raw.url);
-    if (!root && depth === 1) root = { category, author: raw.parent_author, permlink: raw.parent_permlink };
+    if (!root && depth === 1)
+      root = {
+        category,
+        author: raw.parent_author,
+        permlink: raw.parent_permlink,
+      };
     const meta = compact([
       ['type', 'comment'],
       ['author', raw.author],
@@ -206,8 +247,14 @@ export function toRecord(raw, type) {
 export function extractProfile(account) {
   const posting = parseJsonMetadata(account?.posting_json_metadata).profile;
   const legacy = parseJsonMetadata(account?.json_metadata).profile;
-  const source = posting && typeof posting === 'object' && Object.keys(posting).length ? posting : legacy || {};
-  const url = (value) => (typeof value === 'string' && /^https?:\/\/\S+$/i.test(value.trim()) ? value.trim().slice(0, 2048) : '');
+  const source =
+    posting && typeof posting === 'object' && Object.keys(posting).length
+      ? posting
+      : legacy || {};
+  const url = (value) =>
+    typeof value === 'string' && /^https?:\/\/\S+$/i.test(value.trim())
+      ? value.trim().slice(0, 2048)
+      : '';
   const profile = compact([
     ['name', cleanString(source.name, 64)],
     ['about', cleanString(source.about, 512)],

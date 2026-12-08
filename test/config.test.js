@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { ConfigError, DEFAULT_NODES, loadConfig } from '../src/config.js';
 
 async function tempDir() {
@@ -25,12 +25,21 @@ test('applies file < environment < overrides precedence and resolves paths again
   const file = path.join(dir, 'custom.json');
   await fs.writeFile(
     file,
-    JSON.stringify({ accounts: ['alice'], dataDir: 'data', nodes: ['https://a.example/'], sync: { lookbackDays: 3 }, site: { pageSize: 5 } }),
+    JSON.stringify({
+      accounts: ['alice'],
+      dataDir: 'data',
+      nodes: ['https://a.example/'],
+      sync: { lookbackDays: 3 },
+      site: { pageSize: 5 },
+    })
   );
   const { config } = await loadConfig({
     configPath: file,
     cwd: os.tmpdir(),
-    env: { STEEM_ACCOUNTS: 'bob, carol', STEEM_NODES: 'https://b.example https://c.example' },
+    env: {
+      STEEM_ACCOUNTS: 'bob, carol',
+      STEEM_NODES: 'https://b.example https://c.example',
+    },
     overrides: { sync: { types: ['comments'] } },
   });
   assert.deepEqual(config.accounts, ['bob', 'carol']);
@@ -40,31 +49,68 @@ test('applies file < environment < overrides precedence and resolves paths again
   assert.deepEqual(config.sync.types, ['comments']);
   assert.equal(config.site.pageSize, 5);
 
-  const overridden = await loadConfig({ configPath: file, env: { STEEM_ACCOUNTS: 'bob' }, overrides: { accounts: ['dave'] } });
+  const overridden = await loadConfig({
+    configPath: file,
+    env: { STEEM_ACCOUNTS: 'bob' },
+    overrides: { accounts: ['dave'] },
+  });
   assert.deepEqual(overridden.config.accounts, ['dave']);
 });
 
 test('derives the repository URL from GitHub Actions environment variables', async () => {
-  const { config } = await loadConfig({ cwd: await tempDir(), env: { GITHUB_REPOSITORY: 'owner/repo', GITHUB_SERVER_URL: 'https://github.com' } });
+  const { config } = await loadConfig({
+    cwd: await tempDir(),
+    env: {
+      GITHUB_REPOSITORY: 'owner/repo',
+      GITHUB_SERVER_URL: 'https://github.com',
+    },
+  });
   assert.equal(config.site.repoUrl, 'https://github.com/owner/repo');
 });
 
 test('reports invalid values and unknown keys clearly', async () => {
   const dir = await tempDir();
   const file = path.join(dir, 'config.json');
-  const write = (value) => fs.writeFile(file, typeof value === 'string' ? value : JSON.stringify(value));
+  const write = (value) =>
+    fs.writeFile(
+      file,
+      typeof value === 'string' ? value : JSON.stringify(value)
+    );
 
   await write('{ not json');
-  await assert.rejects(loadConfig({ cwd: dir, env: {} }), (error) => error instanceof ConfigError && /Invalid JSON/.test(error.message));
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    (error) =>
+      error instanceof ConfigError && /Invalid JSON/.test(error.message)
+  );
   await write({ accounts: ['Bad Name!'] });
-  await assert.rejects(loadConfig({ cwd: dir, env: {} }), /Invalid Steem account name/);
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    /Invalid Steem account name/
+  );
   await write({ nodes: ['ftp://x'] });
-  await assert.rejects(loadConfig({ cwd: dir, env: {} }), /Invalid RPC node URL/);
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    /Invalid RPC node URL/
+  );
   await write({ sync: { types: ['votes'] } });
   await assert.rejects(loadConfig({ cwd: dir, env: {} }), /sync\.types/);
   await write({ sync: { batchSize: 500 } });
   await assert.rejects(loadConfig({ cwd: dir, env: {} }), /sync\.batchSize/);
-  await assert.rejects(loadConfig({ configPath: path.join(dir, 'missing.json'), env: {} }), /Cannot read config file/);
+  await write({ site: { language: 'klingon' } });
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    /"site\.language" must be one of en, zh-CN, zh-TW/
+  );
+  await write({ site: { language: 'zh-TW' } });
+  assert.equal(
+    (await loadConfig({ cwd: dir, env: {} })).config.site.language,
+    'zh-TW'
+  );
+  await assert.rejects(
+    loadConfig({ configPath: path.join(dir, 'missing.json'), env: {} }),
+    /Cannot read config file/
+  );
 
   await write({ acounts: ['typo'], site: { titel: 'x' } });
   const { warnings } = await loadConfig({ cwd: dir, env: {} });

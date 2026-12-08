@@ -9,14 +9,27 @@ export function chainDate(minutes) {
 }
 
 /** A condenser-API-like root post. */
-export function makePost({ author = 'alice', permlink, created = '2020-01-01T00:00:00', title = `Title ${permlink}`, body = `Body of ${permlink}`, category = 'blog', tags = ['blog', 'test'], ...rest }) {
+export function makePost({
+  author = 'alice',
+  permlink,
+  created = '2020-01-01T00:00:00',
+  title = `Title ${permlink}`,
+  body = `Body of ${permlink}`,
+  category = 'blog',
+  tags = ['blog', 'test'],
+  ...rest
+}) {
   return {
     author,
     permlink,
     category,
     title,
     body,
-    json_metadata: JSON.stringify({ tags, app: 'steemit/0.2', format: 'markdown' }),
+    json_metadata: JSON.stringify({
+      tags,
+      app: 'steemit/0.2',
+      format: 'markdown',
+    }),
     created,
     last_update: created,
     depth: 0,
@@ -34,7 +47,20 @@ export function makePost({ author = 'alice', permlink, created = '2020-01-01T00:
 }
 
 /** A condenser-API-like comment replying to `parent`. */
-export function makeComment({ author = 'alice', permlink, created = '2020-01-01T00:00:00', body = `Comment ${permlink}`, parentAuthor = 'bob', parentPermlink = 'bob-post', rootAuthor = parentAuthor, rootPermlink = parentPermlink, rootTitle = 'Root title', category = 'blog', depth = 1, ...rest }) {
+export function makeComment({
+  author = 'alice',
+  permlink,
+  created = '2020-01-01T00:00:00',
+  body = `Comment ${permlink}`,
+  parentAuthor = 'bob',
+  parentPermlink = 'bob-post',
+  rootAuthor = parentAuthor,
+  rootPermlink = parentPermlink,
+  rootTitle = 'Root title',
+  category = 'blog',
+  depth = 1,
+  ...rest
+}) {
   return {
     author,
     permlink,
@@ -63,7 +89,9 @@ export function makeAccount(name, profile = {}) {
     name,
     created: '2018-01-01T00:00:00',
     json_metadata: '',
-    posting_json_metadata: JSON.stringify({ profile: { name: name.toUpperCase(), about: `About ${name}`, ...profile } }),
+    posting_json_metadata: JSON.stringify({
+      profile: { name: name.toUpperCase(), about: `About ${name}`, ...profile },
+    }),
   };
 }
 
@@ -75,7 +103,8 @@ class RpcFailure extends Error {
 }
 
 function page(list, start, limit) {
-  if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new RpcFailure(-32602, 'Invalid parameters');
+  if (!Number.isInteger(limit) || limit < 1 || limit > 100)
+    throw new RpcFailure(-32602, 'Invalid parameters');
   if (!start) return list.slice(0, limit);
   const index = list.findIndex((item) => item.permlink === start);
   return index < 0 ? [] : list.slice(index, index + limit);
@@ -90,11 +119,15 @@ function page(list, start, limit) {
 export function createChain(accounts = {}) {
   const chain = {
     accounts,
+    /** Authoritative `author/permlink` → object overrides for get_content. */
+    contents: new Map(),
     calls: [],
     handle(method, params) {
       chain.calls.push({ method, params });
       if (method === 'condenser_api.get_accounts') {
-        return params[0].map((name) => chain.accounts[name]?.account).filter(Boolean);
+        return params[0]
+          .map((name) => chain.accounts[name]?.account)
+          .filter(Boolean);
       }
       if (method === 'condenser_api.get_discussions_by_author_before_date') {
         const [author, start, , limit] = params;
@@ -103,6 +136,17 @@ export function createChain(accounts = {}) {
       if (method === 'condenser_api.get_discussions_by_comments') {
         const [{ start_author: author, start_permlink: start, limit }] = params;
         return page(chain.accounts[author]?.comments ?? [], start, limit);
+      }
+      if (method === 'condenser_api.get_content') {
+        const [author, permlink] = params;
+        const key = `${author}/${permlink}`;
+        if (chain.contents.has(key)) return chain.contents.get(key);
+        const { posts = [], comments = [] } = chain.accounts[author] ?? {};
+        const found = [...posts, ...comments].find(
+          (item) => item.permlink === permlink
+        );
+        // Like steemd, a missing item is an empty discussion object.
+        return found ?? { author: '', permlink: '', depth: 0 };
       }
       throw new RpcFailure(-32601, `Method not found: ${method}`);
     },
@@ -136,11 +180,21 @@ export async function serveChain(chain, { failures } = {}) {
       let payload;
       try {
         if (injected?.error) throw new RpcFailure(-32000, injected.error);
-        payload = { jsonrpc: '2.0', id: request.id, result: chain.handle(request.method, request.params) };
+        payload = {
+          jsonrpc: '2.0',
+          id: request.id,
+          result: chain.handle(request.method, request.params),
+        };
       } catch (error) {
-        payload = { jsonrpc: '2.0', id: request.id, error: { code: error.code ?? -32603, message: error.message } };
+        payload = {
+          jsonrpc: '2.0',
+          id: request.id,
+          error: { code: error.code ?? -32603, message: error.message },
+        };
       }
-      res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(payload));
+      res
+        .writeHead(200, { 'content-type': 'application/json' })
+        .end(JSON.stringify(payload));
     });
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));

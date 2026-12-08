@@ -12,6 +12,40 @@ export function defaultThreads() {
 }
 
 /**
+ * Creates a function that renders a batch of bodies. Used on the main thread
+ * and inside render workers, so both paths produce identical output.
+ *
+ * @param {object} options
+ * @param {string} options.frontend Steem front-end base URL.
+ * @param {string[]} options.accounts archived accounts (for local links).
+ * @param {Array<[string, string]>} options.slugs `author/permlink` → slug entries.
+ * @param {number} options.textLimit plain-text length limit.
+ * @param {string} [options.rootToken] placeholder expected by the caller; each
+ *   thread has its own random `ROOT_TOKEN`, so worker output is rewritten to it.
+ * @returns {(bodies: string[]) => Array<{html: string, text: string, images: string[]}>}
+ */
+export function createChunkRenderer({
+  frontend,
+  accounts,
+  slugs,
+  textLimit,
+  rootToken = ROOT_TOKEN,
+}) {
+  const resolveLocal = createLinkResolver({
+    frontend,
+    accounts: new Set(accounts),
+    items: new Map(slugs),
+  });
+  return (bodies) =>
+    bodies.map((body) => {
+      const result = renderBody(body, { frontend, resolveLocal, textLimit });
+      if (rootToken !== ROOT_TOKEN)
+        result.html = result.html.replaceAll(ROOT_TOKEN, rootToken);
+      return result;
+    });
+}
+
+/**
  * Renders many bodies, in parallel worker threads when that pays off.
  * Results are identical to calling `renderBody` sequentially.
  *
@@ -24,16 +58,26 @@ export function defaultThreads() {
  * @param {number} [options.threads] worker count; 1 renders on the main thread.
  * @returns {Promise<Array<{html: string, text: string, images: string[]}>>}
  */
-export async function renderBodies(bodies, { frontend, accounts, slugs, textLimit, threads = defaultThreads() }) {
+export async function renderBodies(
+  bodies,
+  { frontend, accounts, slugs, textLimit, threads = defaultThreads() }
+) {
   if (threads <= 1 || bodies.length < CHUNK_SIZE * 2) {
-    const resolveLocal = createLinkResolver({ frontend, accounts: new Set(accounts), items: new Map(slugs) });
-    return bodies.map((body) => renderBody(body, { frontend, resolveLocal, textLimit }));
+    return createChunkRenderer({ frontend, accounts, slugs, textLimit })(
+      bodies
+    );
   }
 
   const results = new Array(bodies.length);
   let next = 0;
   const workers = [];
-  const workerData = { frontend, accounts, slugs, textLimit, rootToken: ROOT_TOKEN };
+  const workerData = {
+    frontend,
+    accounts,
+    slugs,
+    textLimit,
+    rootToken: ROOT_TOKEN,
+  };
   const run = () =>
     new Promise((resolve, reject) => {
       const worker = new Worker(WORKER_URL, { workerData });
@@ -49,12 +93,19 @@ export async function renderBodies(bodies, { frontend, accounts, slugs, textLimi
         dispatch();
       });
       worker.once('error', reject);
-      worker.once('exit', (code) => reject(new Error(`Render worker exited unexpectedly (code ${code})`)));
+      worker.once('exit', (code) =>
+        reject(new Error(`Render worker exited unexpectedly (code ${code})`))
+      );
       dispatch();
     });
 
   try {
-    await Promise.all(Array.from({ length: Math.min(threads, Math.ceil(bodies.length / CHUNK_SIZE)) }, run));
+    await Promise.all(
+      Array.from(
+        { length: Math.min(threads, Math.ceil(bodies.length / CHUNK_SIZE)) },
+        run
+      )
+    );
   } finally {
     await Promise.all(workers.map((worker) => worker.terminate()));
   }

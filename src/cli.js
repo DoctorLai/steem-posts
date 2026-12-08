@@ -97,7 +97,7 @@ function appendGithubFile(file, text) {
 async function commandSync({ config, logger, values, env, fetchImpl }) {
   if (config.accounts.length === 0) {
     throw new UsageError(
-      'No accounts to sync. Add them to "accounts" in config.json, set STEEM_ACCOUNTS, or pass them: npm run sync -- justyy',
+      'No accounts to sync. Add them to "accounts" in config.json, set STEEM_ACCOUNTS, or pass them: npm run sync -- justyy'
     );
   }
   const client = createRpcClient({
@@ -107,7 +107,9 @@ async function commandSync({ config, logger, values, env, fetchImpl }) {
     logger,
     ...(fetchImpl ? { fetchImpl } : {}),
   });
-  logger.info(`Syncing ${config.accounts.map((a) => `@${a}`).join(', ')} (${config.sync.types.join(' + ')}) into ${config.dataDir}`);
+  logger.info(
+    `Syncing ${config.accounts.map((a) => `@${a}`).join(', ')} (${config.sync.types.join(' + ')}) into ${config.dataDir}`
+  );
   const results = await syncAccounts({
     accounts: config.accounts,
     dataDir: config.dataDir,
@@ -119,23 +121,36 @@ async function commandSync({ config, logger, values, env, fetchImpl }) {
   const summary = formatSummary(results);
   logger.info(`\n${summary}\n`);
   appendGithubFile(env.GITHUB_STEP_SUMMARY, `## Steem sync\n\n${summary}\n`);
-  appendGithubFile(env.GITHUB_OUTPUT, `summary=${summaryLine(results).replace(/[\r\n]+/g, ' ')}\n`);
+  appendGithubFile(
+    env.GITHUB_OUTPUT,
+    `summary=${summaryLine(results).replace(/[\r\n]+/g, ' ')}\n`
+  );
   return results.some((result) => result.error) ? 1 : 0;
 }
 
 async function commandBuild({ config, logger, values }) {
-  const result = await buildSite({ config, baseUrl: values['base-url'] ?? config.site.baseUrl, logger });
-  if (result.accounts === 0) logger.warn(`No synced accounts found in ${config.dataDir}; the site only has a landing page.`);
+  const result = await buildSite({
+    config,
+    baseUrl: values['base-url'] ?? config.site.baseUrl,
+    logger,
+  });
+  if (result.accounts === 0)
+    logger.warn(
+      `No synced accounts found in ${config.dataDir}; the site only has a landing page.`
+    );
   return 0;
 }
 
 async function commandServe({ config, logger, values }) {
   const dir = config.site.outDir;
   if (!fs.existsSync(path.join(dir, 'index.html'))) {
-    throw new UsageError(`Nothing to serve in ${dir}. Run "npm run build" first.`);
+    throw new UsageError(
+      `Nothing to serve in ${dir}. Run "npm run build" first.`
+    );
   }
   const port = Number(values.port ?? 8080);
-  if (!Number.isInteger(port) || port < 0 || port > 65535) throw new UsageError(`Invalid port: ${values.port}`);
+  if (!Number.isInteger(port) || port < 0 || port > 65535)
+    throw new UsageError(`Invalid port: ${values.port}`);
   const host = values.host ?? '127.0.0.1';
   const server = createStaticServer(dir);
   await new Promise((resolve, reject) => {
@@ -144,7 +159,9 @@ async function commandServe({ config, logger, values }) {
   });
   const address = server.address();
   const shownHost = host === '0.0.0.0' || host === '::' ? 'localhost' : host;
-  logger.info(`Serving ${dir} at http://${shownHost}:${address.port}/ (Ctrl+C to stop)`);
+  logger.info(
+    `Serving ${dir} at http://${shownHost}:${address.port}/ (Ctrl+C to stop)`
+  );
   return { code: 0, server };
 }
 
@@ -160,12 +177,28 @@ async function commandServe({ config, logger, values }) {
  * @param {typeof fetch} [io.fetchImpl] fetch override (tests).
  * @returns {Promise<{code: number, server?: import('node:http').Server}>}
  */
-export async function run(argv, { env = process.env, cwd = process.cwd(), write, print = (text) => process.stdout.write(text), fetchImpl } = {}) {
+export async function run(
+  argv,
+  {
+    env = process.env,
+    cwd = process.cwd(),
+    write,
+    print = (text) => process.stdout.write(text),
+    fetchImpl,
+  } = {}
+) {
   let parsed;
   try {
-    parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
+    parsed = parseArgs({
+      args: argv,
+      options: OPTIONS,
+      allowPositionals: true,
+      strict: true,
+    });
   } catch (error) {
-    (write ?? ((line) => process.stderr.write(`${line}\n`)))(`${error.message}\n\n${HELP}`);
+    (write ?? ((line) => process.stderr.write(`${line}\n`)))(
+      `${error.message}\n\n${HELP}`
+    );
     return { code: 2 };
   }
   const { values, positionals } = parsed;
@@ -175,10 +208,15 @@ export async function run(argv, { env = process.env, cwd = process.cwd(), write,
     return { code: values.help || command === 'help' ? 0 : 2 };
   }
 
-  const logger = createLogger({ level: values.quiet ? 'warn' : values.verbose ? 'debug' : 'info', ...(write ? { write } : {}) });
+  const logger = createLogger({
+    level: values.quiet ? 'warn' : values.verbose ? 'debug' : 'info',
+    ...(write ? { write } : {}),
+  });
   try {
-    if (!['sync', 'build', 'serve'].includes(command)) throw new UsageError(`Unknown command "${command}"`);
-    if (rest.length && command !== 'sync') throw new UsageError(`Unexpected argument(s): ${rest.join(' ')}`);
+    if (!['sync', 'build', 'serve'].includes(command))
+      throw new UsageError(`Unknown command "${command}"`);
+    if (rest.length && command !== 'sync')
+      throw new UsageError(`Unexpected argument(s): ${rest.join(' ')}`);
 
     const overrides = { sync: {}, site: {} };
     let accounts;
@@ -188,13 +226,20 @@ export async function run(argv, { env = process.env, cwd = process.cwd(), write,
       throw new UsageError(error.message);
     }
     if (accounts.length) overrides.accounts = accounts;
-    if (values['data-dir']) overrides.dataDir = path.resolve(cwd, values['data-dir']);
+    if (values['data-dir'])
+      overrides.dataDir = path.resolve(cwd, values['data-dir']);
     if (values.node) overrides.nodes = values.node;
     if (values.type) overrides.sync.types = values.type;
     if (values.out) overrides.site.outDir = path.resolve(cwd, values.out);
-    if (values['base-url'] !== undefined) overrides.site.baseUrl = values['base-url'];
+    if (values['base-url'] !== undefined)
+      overrides.site.baseUrl = values['base-url'];
 
-    const { config, warnings } = await loadConfig({ configPath: values.config, cwd, env, overrides });
+    const { config, warnings } = await loadConfig({
+      configPath: values.config,
+      cwd,
+      env,
+      overrides,
+    });
     for (const warning of warnings) logger.warn(warning);
 
     const context = { config, logger, values, env, fetchImpl };
@@ -204,13 +249,18 @@ export async function run(argv, { env = process.env, cwd = process.cwd(), write,
   } catch (error) {
     logger.error(error.message);
     if (values.verbose && error.stack) logger.debug(error.stack);
-    return { code: error instanceof UsageError || error instanceof ConfigError ? 2 : 1 };
+    return {
+      code: error instanceof UsageError || error instanceof ConfigError ? 2 : 1,
+    };
   }
 }
 
 const isMain = (() => {
   try {
-    return process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
+    return (
+      process.argv[1] &&
+      fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+    );
   } catch {
     return false;
   }

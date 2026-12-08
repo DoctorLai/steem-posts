@@ -62,7 +62,9 @@ export function createStaticServer(dir) {
       let info = await stat(file);
       if (info?.isDirectory()) {
         if (!pathname.endsWith('/')) {
-          res.writeHead(301, { location: `${url.pathname}/${url.search}` }).end();
+          res
+            .writeHead(301, { location: `${url.pathname}/${url.search}` })
+            .end();
           return;
         }
         file = path.join(target, 'index.html');
@@ -78,12 +80,15 @@ export function createStaticServer(dir) {
         file = path.join(root, '404.html');
         info = await stat(file);
         if (!info?.isFile()) {
-          res.writeHead(404, { 'content-type': TYPES['.txt'] }).end('Not found');
+          res
+            .writeHead(404, { 'content-type': TYPES['.txt'] })
+            .end('Not found');
           return;
         }
       }
       res.writeHead(status, {
-        'content-type': TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
+        'content-type':
+          TYPES[path.extname(file).toLowerCase()] ?? 'application/octet-stream',
         'content-length': info.size,
         'cache-control': 'no-cache',
       });
@@ -91,9 +96,12 @@ export function createStaticServer(dir) {
         res.end();
         return;
       }
-      createReadStream(file).on('error', () => res.destroy()).pipe(res);
+      createReadStream(file)
+        .on('error', () => res.destroy())
+        .pipe(res);
     } catch (error) {
-      if (!res.headersSent) res.writeHead(500).end(String(error?.message ?? error));
+      if (!res.headersSent)
+        res.writeHead(500).end(String(error?.message ?? error));
       else res.destroy();
     }
   });

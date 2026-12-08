@@ -13,7 +13,13 @@ export class SafeHtml {
   }
 }
 
-const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const ESCAPES = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
 
 /**
  * @param {unknown} value
@@ -48,6 +54,7 @@ function render(value) {
  */
 export function html(strings, ...values) {
   let out = strings[0];
-  for (let i = 0; i < values.length; i++) out += render(values[i]) + strings[i + 1];
+  for (let i = 0; i < values.length; i++)
+    out += render(values[i]) + strings[i + 1];
   return new SafeHtml(out);
 }

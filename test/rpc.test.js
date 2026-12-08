@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
-import { test } from 'node:test';
+import { test } from 'vitest';
 import { createRpcClient, RpcError } from '../src/steem/rpc.js';
 
 const noSleep = async () => {};
 
 function jsonResponse(body, status = 200) {
-  return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status });
+  return new Response(typeof body === 'string' ? body : JSON.stringify(body), {
+    status,
+  });
 }
 
 test('fails over to the next node on HTTP, JSON and JSON-RPC errors, then sticks to the healthy node', async () => {
@@ -15,7 +17,12 @@ test('fails over to the next node on HTTP, JSON and JSON-RPC errors, then sticks
     hits.push(url);
     if (url === 'https://a') return jsonResponse('bad gateway', 502);
     if (url === 'https://b') return jsonResponse('<html>not json</html>');
-    if (url === 'https://c') return jsonResponse({ jsonrpc: '2.0', id, error: { code: -32603, message: 'Internal Error' } });
+    if (url === 'https://c')
+      return jsonResponse({
+        jsonrpc: '2.0',
+        id,
+        error: { code: -32603, message: 'Internal Error' },
+      });
     return jsonResponse({ jsonrpc: '2.0', id, result: ['ok'] });
   };
   const delays = [];
@@ -43,10 +50,21 @@ test('times out slow nodes', async () => {
         init.signal.addEventListener('abort', () => reject(init.signal.reason));
         return;
       }
-      resolve(jsonResponse({ jsonrpc: '2.0', id: JSON.parse(init.body).id, result: 42 }));
+      resolve(
+        jsonResponse({
+          jsonrpc: '2.0',
+          id: JSON.parse(init.body).id,
+          result: 42,
+        })
+      );
     });
   try {
-    const client = createRpcClient({ nodes: ['https://slow', 'https://fast'], fetchImpl, sleep: noSleep, timeoutMs: 100 });
+    const client = createRpcClient({
+      nodes: ['https://slow', 'https://fast'],
+      fetchImpl,
+      sleep: noSleep,
+      timeoutMs: 100,
+    });
     assert.equal(await client.call('m'), 42);
   } finally {
     clearInterval(keepAlive);
@@ -59,12 +77,23 @@ test('gives up after trying every node plus the configured retries', async () =>
     attempts++;
     throw new TypeError('fetch failed');
   };
-  const client = createRpcClient({ nodes: ['https://a', 'https://b'], retries: 2, fetchImpl, sleep: noSleep });
-  await assert.rejects(client.call('condenser_api.get_accounts', [[]]), (error) => {
-    assert.ok(error instanceof RpcError);
-    assert.match(error.message, /condenser_api\.get_accounts failed after 4 attempt\(s\).*fetch failed/);
-    return true;
+  const client = createRpcClient({
+    nodes: ['https://a', 'https://b'],
+    retries: 2,
+    fetchImpl,
+    sleep: noSleep,
   });
+  await assert.rejects(
+    client.call('condenser_api.get_accounts', [[]]),
+    (error) => {
+      assert.ok(error instanceof RpcError);
+      assert.match(
+        error.message,
+        /condenser_api\.get_accounts failed after 4 attempt\(s\).*fetch failed/
+      );
+      return true;
+    }
+  );
   assert.equal(attempts, 4);
 });
 

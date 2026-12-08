@@ -8,7 +8,13 @@ import { isValidAccountName } from './accounts.js';
 export const ACCOUNT_FILE = 'account.json';
 
 const SAFE_SLUG = /^[a-z0-9][a-z0-9_.-]{0,149}$/;
-const WINDOWS_RESERVED = ['con', 'prn', 'aux', 'nul', ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => [`com${n}`, `lpt${n}`])];
+const WINDOWS_RESERVED = [
+  'con',
+  'prn',
+  'aux',
+  'nul',
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => [`com${n}`, `lpt${n}`]),
+];
 
 /**
  * Slugs that would collide with site routes (`/@account/posts/`, ...) or
@@ -42,7 +48,11 @@ export const RESERVED_SLUGS = new Set([
  */
 export function slugFor(permlink) {
   const value = String(permlink);
-  if (SAFE_SLUG.test(value) && !value.endsWith('.') && !RESERVED_SLUGS.has(value.split('.')[0])) {
+  if (
+    SAFE_SLUG.test(value) &&
+    !value.endsWith('.') &&
+    !RESERVED_SLUGS.has(value.split('.')[0])
+  ) {
     return value;
   }
   const base = value
@@ -96,7 +106,8 @@ export function parseItem(text) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
   if (!match) throw new Error('Missing YAML front matter');
   const meta = load(match[1], { schema: CORE_SCHEMA });
-  if (!meta || typeof meta !== 'object' || Array.isArray(meta)) throw new Error('Front matter is not a mapping');
+  if (!meta || typeof meta !== 'object' || Array.isArray(meta))
+    throw new Error('Front matter is not a mapping');
   let body = text.slice(match[0].length);
   body = body.replace(/^\r?\n/, '').replace(/\r?\n$/, '');
   return { meta, body };
@@ -166,7 +177,9 @@ export async function mapLimit(items, limit, fn) {
       results[index] = await fn(items[index], index);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, worker)
+  );
   return results;
 }
 
@@ -187,11 +200,17 @@ export async function readItems(accountDir, type, { onError } = {}) {
     if (error.code === 'ENOENT') return [];
     throw error;
   }
-  const files = entries.filter((entry) => entry.endsWith('.md')).sort().map((entry) => path.join(dir, entry));
+  const files = entries
+    .filter((entry) => entry.endsWith('.md'))
+    .sort()
+    .map((entry) => path.join(dir, entry));
   const items = await mapLimit(files, 64, async (file) => {
     try {
       const { meta, body } = parseItem(await fs.readFile(file, 'utf8'));
-      if (typeof meta.permlink !== 'string' || typeof meta.created !== 'string') {
+      if (
+        typeof meta.permlink !== 'string' ||
+        typeof meta.created !== 'string'
+      ) {
         throw new Error('front matter lacks "permlink" or "created"');
       }
       return { file, meta, body };

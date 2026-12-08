@@ -1,0 +1,82 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+The project is not published as a package, so versions are dates
+(`YEAR.MONTH.DAY`); the site footer shows the exact deployed commit, e.g.
+`Version: 2026-12-08 (7712d43)`.
+
+## [Unreleased]
+
+## [2026.12.8] - 2026-12-08
+
+A rewrite of the project as a sync service plus a static site generator.
+
+### Added
+
+- **Sync service** (`npm run sync`): archives every post and comment of one or
+  more Steem accounts into `posts/<account>/{posts,comments}/YYYY/MM/<permlink>.md`
+  (YAML front matter + the verbatim Markdown/HTML body). The first run walks the
+  full history; later runs are incremental with a look-back window, and a full
+  re-sync runs periodically (`sync.fullSyncIntervalDays`). Requests fail over
+  across RPC nodes with retries and timeouts, interrupted full syncs are
+  redone, and files are only rewritten when they change.
+- **Static site** (`npm run build`): `/@<account>/posts` and
+  `/@<account>/comments` with pagination, one page per post/comment, and a
+  landing page listing all archived accounts. Bodies are rendered like Steemit
+  (Markdown with inline HTML, `<html>` bodies, bare image URLs, `@mentions`,
+  `#tags`), sanitized, with images hot-linked and links between archived posts
+  kept inside the archive. Rendering runs in worker threads.
+- **25 languages** for the site UI, including Simplified (`zh-CN`) and
+  Traditional (`zh-TW`) Chinese, with browser-language detection, a language
+  picker, right-to-left support for Arabic, Persian and Hebrew, and
+  `site.language` to choose the language pages are rendered in.
+- **Theme picker** (auto / light / dark); links are yellow in dark mode.
+- **Instant search** over an account's posts (title, tags, permlink), with
+  shareable `?q=` links.
+- **Atom feed** per account and `sitemap.xml` when the public URL is known.
+- **Version in the footer**: commit date and short hash of the deployed build.
+- Preferences are stored in `localStorage` under `steem-posts:`-prefixed keys.
+- `npm run serve` / `npm run preview`: a local server that behaves like GitHub
+  Pages.
+- GitHub Actions: `ci.yaml` (format, lint, tests on Node 22 and 24, build),
+  `coverage.yaml` (coverage report comment on pull requests), `deploy.yaml`
+  (GitHub Pages from `main`), `sync.yaml` (daily, configurable sync that
+  commits new data and redeploys) and `languages.yaml` (JavaScript share badge
+  published to the `badges` branch).
+- Tooling: Vitest with 80% coverage thresholds, Prettier, ESLint, and the
+  `format`, `lint`, `test`, `coverage`, `build`, `check`, `ci`, `preview` and
+  `clean` npm scripts.
+- Project documentation and community files: `LICENSE` (MIT), `CONTRIBUTING.md`,
+  `SECURITY.md`, `SUPPORT.md`, `PRIVACY.md`, `CODE_OF_CONDUCT.md`, this
+  changelog, issue and pull request templates, Dependabot, `.editorconfig`.
+
+### Changed
+
+- **Breaking:** the data layout, configuration (`config.json` instead of
+  `config/default.json`) and commands changed completely. Existing
+  `posts/@author/…` files from 1.0.0 are not migrated; run a sync to recreate
+  the archive.
+
+### Removed
+
+- The SQL index (`posts/index.sql`), the PM2 configuration and the
+  `maxPostsPerAuthor` limit of 1.0.0.
+
+### Fixed
+
+- Comments that hivemind lists with stale metadata (for example a reply
+  reported with depth 0 and no parent) are now re-read from the chain instead
+  of being skipped.
+
+## [1.0.0] - 2026-04-04
+
+### Added
+
+- Initial backup script: fetched recent blog posts of configured authors into
+  Markdown files with per-author indexes and an SQL import script.
+
+[Unreleased]: https://github.com/DoctorLai/steem-posts/compare/main...HEAD
+[2026.12.8]: https://github.com/DoctorLai/steem-posts/pull/2
+[1.0.0]: https://github.com/DoctorLai/steem-posts/pull/1

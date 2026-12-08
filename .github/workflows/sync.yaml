@@ -37,8 +37,13 @@ jobs:
     outputs:
       changed: ${{ steps.commit.outputs.changed }}
       sha: ${{ steps.commit.outputs.sha }}
+      custom-token: ${{ steps.commit.outputs.custom-token }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Optional: a token allowed to push to a protected main branch
+          # (see "Protected main branch" in the README). Defaults to GITHUB_TOKEN.
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
 
       - uses: actions/setup-node@v7
         with:
@@ -66,7 +71,9 @@ jobs:
         id: commit
         env:
           SUMMARY: ${{ steps.sync.outputs.summary }}
+          CUSTOM_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
         run: |
+          echo "custom-token=${CUSTOM_TOKEN}" >> "$GITHUB_OUTPUT"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
@@ -93,11 +100,12 @@ jobs:
           exit 1
 
   # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy here.
+  # (A push made with SYNC_TOKEN triggers deploy.yaml by itself.)
   deploy:
     name: Deploy
     needs: sync
-    if: ${{ !cancelled() && needs.sync.outputs.changed == 'true' }}
-    uses: ./.github/workflows/pages.yml
+    if: ${{ !cancelled() && needs.sync.outputs.changed == 'true' && needs.sync.outputs.custom-token != 'true' }}
+    uses: ./.github/workflows/deploy.yaml
     with:
       ref: ${{ needs.sync.outputs.sha }}
     permissions:

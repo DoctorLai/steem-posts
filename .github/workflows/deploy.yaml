@@ -1,15 +1,17 @@
-# Builds the static site from the synced data and deploys it to GitHub Pages.
-# Called by ci.yml (pushes to main) and sync.yml (after new data is committed);
-# can also be run manually from the Actions tab.
+# Builds the static site from the synced data and deploys it to GitHub Pages:
+# on every push to main, after each data sync (called by sync.yaml, because
+# pushes made with GITHUB_TOKEN do not trigger workflows), or manually.
 #
 # One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
-name: Deploy site
+name: Deploy to GitHub Pages
 
 on:
+  push:
+    branches: [main]
   workflow_call:
     inputs:
       ref:
-        description: Commit to build (defaults to the commit that triggered the caller)
+        description: Commit to build (defaults to the commit that triggered the run)
         type: string
         default: ''
   workflow_dispatch:

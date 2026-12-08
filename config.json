@@ -21,6 +21,7 @@
     "description": "Posts and comments archived from the Steem blockchain.",
     "outDir": "_site",
     "pageSize": 20,
+    "language": "en",
     "baseUrl": "",
     "frontend": "https://steemit.com",
     "repoUrl": "",

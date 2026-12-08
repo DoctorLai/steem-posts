@@ -2,27 +2,31 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { after, before, test } from 'node:test';
+import { afterAll, beforeAll, test } from 'vitest';
 import { createStaticServer } from '../src/serve.js';
 
 let server;
 let base;
 
-before(async () => {
+beforeAll(async () => {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-serve-'));
   await fs.mkdir(path.join(dir, '@alice', 'posts'), { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), 'home');
   await fs.writeFile(path.join(dir, '404.html'), 'custom 404');
   await fs.writeFile(path.join(dir, 'about.html'), 'about');
-  await fs.writeFile(path.join(dir, '@alice', 'posts', 'index.html'), 'alice posts');
+  await fs.writeFile(
+    path.join(dir, '@alice', 'posts', 'index.html'),
+    'alice posts'
+  );
   server = createStaticServer(dir);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}`;
 });
 
-after(() => new Promise((resolve) => server.close(resolve)));
+afterAll(() => new Promise((resolve) => server.close(resolve)));
 
-const get = (url, init) => fetch(`${base}${url}`, { redirect: 'manual', ...init });
+const get = (url, init) =>
+  fetch(`${base}${url}`, { redirect: 'manual', ...init });
 
 test('serves directories like GitHub Pages', async () => {
   const redirect = await get('/@alice/posts?x=1');

@@ -1,22 +1,52 @@
 {
   "name": "steem-posts",
-  "version": "2.0.0",
+  "version": "2026.12.8",
   "private": true,
-  "description": "Sync Steem blockchain posts and comments for any accounts into Markdown files and publish them as a paginated static site.",
+  "description": "Archive the posts and comments of any Steem accounts as Markdown and publish them as a paginated, multilingual static site on GitHub Pages.",
   "type": "module",
+  "keywords": [
+    "steem",
+    "steemit",
+    "blockchain",
+    "archive",
+    "backup",
+    "static-site",
+    "github-pages",
+    "markdown",
+    "hivemind"
+  ],
+  "homepage": "https://doctorlai.github.io/steem-posts/",
+  "bugs": {
+    "url": "https://github.com/DoctorLai/steem-posts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DoctorLai/steem-posts.git"
+  },
+  "license": "MIT",
+  "author": "DoctorLai (https://github.com/doctorlai)",
   "bin": {
     "steem-posts": "src/cli.js"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "scripts": {
     "sync": "node src/cli.js sync",
     "build": "node src/cli.js build",
     "serve": "node src/cli.js serve",
+    "preview": "node src/cli.js build && node src/cli.js serve",
     "start": "node src/cli.js sync && node src/cli.js build && node src/cli.js serve",
-    "test": "node --test \"test/**/*.test.js\"",
-    "lint": "eslint ."
-  },
-  "engines": {
-    "node": ">=22.12.0"
+    "test": "vitest --watch=false",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check": "npm run format && npm run lint && npm run coverage && npm run build",
+    "ci": "npm run check",
+    "clean": "node -e \"for (const dir of ['_site', 'coverage']) require('node:fs').rmSync(dir, { recursive: true, force: true })\""
   },
   "dependencies": {
     "dom-serializer": "^3.2.0",
@@ -28,7 +58,12 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.16.0",
-    "globals": "^17.15.0"
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
+    "jsdom": "^29.1.1",
+    "prettier": "^3.10.2",
+    "vitest": "^5.1.2"
   }
 }

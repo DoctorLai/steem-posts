@@ -1,0 +1,8 @@
+# Synced data and generated output
+posts/
+_site/
+coverage/
+package-lock.json
+
+# Kept as strict JSON (Prettier would rewrite it as JSON5)
+.prettierrc

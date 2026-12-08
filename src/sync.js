@@ -2,7 +2,15 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { getAccount, listAccountContent } from './steem/api.js';
 import { extractProfile, isoSeconds, toRecord } from './steem/normalize.js';
-import { ACCOUNT_FILE, itemRelativePath, readItems, readJson, serializeItem, writeFileIfChanged, writeJsonIfChanged } from './store.js';
+import {
+  ACCOUNT_FILE,
+  itemRelativePath,
+  readItems,
+  readJson,
+  serializeItem,
+  writeFileIfChanged,
+  writeJsonIfChanged,
+} from './store.js';
 import { silentLogger } from './log.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -21,11 +29,21 @@ const PROGRESS_EVERY = 1000;
  */
 export function chooseMode(state, { force, fullSyncIntervalDays, now }) {
   if (force) return { mode: 'full', reason: 'requested' };
-  if (!state?.complete) return { mode: 'full', reason: state ? 'previous full sync did not finish' : 'first sync' };
+  if (!state?.complete)
+    return {
+      mode: 'full',
+      reason: state ? 'previous full sync did not finish' : 'first sync',
+    };
   if (fullSyncIntervalDays > 0) {
     const last = Date.parse(`${state.lastFullSync}T00:00:00Z`);
-    if (Number.isNaN(last) || now.getTime() - last >= fullSyncIntervalDays * DAY_MS) {
-      return { mode: 'full', reason: `periodic (every ${fullSyncIntervalDays} days)` };
+    if (
+      Number.isNaN(last) ||
+      now.getTime() - last >= fullSyncIntervalDays * DAY_MS
+    ) {
+      return {
+        mode: 'full',
+        reason: `periodic (every ${fullSyncIntervalDays} days)`,
+      };
     }
   }
   return { mode: 'incremental', reason: 'up to date' };
@@ -41,7 +59,8 @@ export function chooseMode(state, { force, fullSyncIntervalDays, now }) {
  */
 export function incrementalCutoff(items, lookbackDays) {
   let newest = null;
-  for (const item of items) if (!newest || item.created > newest) newest = item.created;
+  for (const item of items)
+    if (!newest || item.created > newest) newest = item.created;
   if (!newest) return null;
   return isoSeconds(Date.parse(newest) - lookbackDays * DAY_MS);
 }
@@ -51,28 +70,61 @@ export function incrementalCutoff(items, lookbackDays) {
  *
  * @returns {Promise<{stats: object, state: object}>}
  */
-async function syncType({ client, account, type, accountDir, state, force, options, logger, now }) {
+async function syncType({
+  client,
+  account,
+  type,
+  accountDir,
+  state,
+  force,
+  options,
+  logger,
+  now,
+}) {
   const local = new Map();
   for (const item of await readItems(accountDir, type, {
-    onError: (file, error) => logger.warn(`Ignoring unreadable file ${file}: ${error.message}`),
+    onError: (file, error) =>
+      logger.warn(`Ignoring unreadable file ${file}: ${error.message}`),
   })) {
-    local.set(item.meta.permlink, { file: item.file, created: item.meta.created });
+    local.set(item.meta.permlink, {
+      file: item.file,
+      created: item.meta.created,
+    });
   }
 
-  const { mode, reason } = chooseMode(state, { force, fullSyncIntervalDays: options.fullSyncIntervalDays, now });
-  const cutoff = mode === 'incremental' ? incrementalCutoff(local.values(), options.lookbackDays) : null;
+  const { mode, reason } = chooseMode(state, {
+    force,
+    fullSyncIntervalDays: options.fullSyncIntervalDays,
+    now,
+  });
+  const cutoff =
+    mode === 'incremental'
+      ? incrementalCutoff(local.values(), options.lookbackDays)
+      : null;
   logger.info(
-    `@${account} ${type}: ${mode} sync (${reason})${cutoff ? `, re-checking items created since ${cutoff}` : ''}; ${local.size} stored locally`,
+    `@${account} ${type}: ${mode} sync (${reason})${cutoff ? `, re-checking items created since ${cutoff}` : ''}; ${local.size} stored locally`
   );
 
-  const stats = { mode, fetched: 0, added: 0, updated: 0, unchanged: 0, missing: 0 };
+  const stats = {
+    mode,
+    fetched: 0,
+    added: 0,
+    updated: 0,
+    unchanged: 0,
+    missing: 0,
+  };
   const seen = new Set();
-  for await (const raw of listAccountContent(client, account, type, { batchSize: options.batchSize, logger })) {
+  for await (const raw of listAccountContent(client, account, type, {
+    batchSize: options.batchSize,
+    logger,
+  })) {
     let record;
     try {
       record = toRecord(raw, type);
     } catch (error) {
-      logger.warn(`@${account} ${type}: skipping malformed item "${raw?.permlink}": ${error.message}`);
+      logger.warn(
+        `@${account} ${type}: skipping malformed item "${raw?.permlink}": ${error.message}`
+      );
       continue;
     }
     const { meta, body } = record;
@@ -90,16 +142,23 @@ async function syncType({ client, account, type, accountDir, state, force, optio
     }
     stats[outcome]++;
     if (stats.fetched % PROGRESS_EVERY === 0) {
-      logger.info(`@${account} ${type}: ${stats.fetched} fetched (latest ${meta.created})`);
+      logger.info(
+        `@${account} ${type}: ${stats.fetched} fetched (latest ${meta.created})`
+      );
     }
   }
 
   if (mode !== 'full') return { stats, state };
   for (const permlink of local.keys()) if (!seen.has(permlink)) stats.missing++;
   if (stats.missing) {
-    logger.warn(`@${account} ${type}: ${stats.missing} stored item(s) are no longer listed on chain (kept)`);
+    logger.warn(
+      `@${account} ${type}: ${stats.missing} stored item(s) are no longer listed on chain (kept)`
+    );
   }
-  return { stats, state: { complete: true, lastFullSync: now.toISOString().slice(0, 10) } };
+  return {
+    stats,
+    state: { complete: true, lastFullSync: now.toISOString().slice(0, 10) },
+  };
 }
 
 /**
@@ -119,13 +178,24 @@ async function syncType({ client, account, type, accountDir, state, force, optio
  * @param {Date} [params.now]
  * @returns {Promise<{account: string, types: Record<string, object>}>}
  */
-export async function syncAccount({ account, dataDir, client, options, force = false, logger = silentLogger, now = new Date() }) {
+export async function syncAccount({
+  account,
+  dataDir,
+  client,
+  options,
+  force = false,
+  logger = silentLogger,
+  now = new Date(),
+}) {
   const accountDir = path.join(dataDir, account);
   const stateFile = path.join(accountDir, ACCOUNT_FILE);
   const previous = (await readJson(stateFile)) ?? {};
 
   const chainAccount = await getAccount(client, account);
-  if (!chainAccount) throw new Error(`Account @${account} does not exist on the Steem blockchain`);
+  if (!chainAccount)
+    throw new Error(
+      `Account @${account} does not exist on the Steem blockchain`
+    );
   const { created, profile } = extractProfile(chainAccount);
   const next = { account, created, profile, sync: { ...previous.sync } };
 
@@ -163,7 +233,11 @@ export async function syncAccount({ account, dataDir, client, options, force = f
  * @param {Date} [params.now]
  * @returns {Promise<Array<{account: string, types?: Record<string, object>, error?: Error}>>}
  */
-export async function syncAccounts({ accounts, logger = silentLogger, ...rest }) {
+export async function syncAccounts({
+  accounts,
+  logger = silentLogger,
+  ...rest
+}) {
   const results = [];
   for (const account of accounts) {
     try {
@@ -184,19 +258,29 @@ export async function syncAccounts({ accounts, logger = silentLogger, ...rest })
  * @returns {string}
  */
 export function formatSummary(results) {
-  const lines = ['| Account | Type | Mode | Fetched | Added | Updated | Unchanged | Not on chain |', '|---|---|---|---:|---:|---:|---:|---:|'];
+  const lines = [
+    '| Account | Type | Mode | Fetched | Added | Updated | Unchanged | Not on chain |',
+    '|---|---|---|---:|---:|---:|---:|---:|',
+  ];
   for (const result of results) {
     if (result.error) {
       lines.push(`| @${result.account} | – | **failed** | – | – | – | – | – |`);
       continue;
     }
     for (const [type, s] of Object.entries(result.types)) {
-      lines.push(`| @${result.account} | ${type} | ${s.mode} | ${s.fetched} | ${s.added} | ${s.updated} | ${s.unchanged} | ${s.missing} |`);
+      lines.push(
+        `| @${result.account} | ${type} | ${s.mode} | ${s.fetched} | ${s.added} | ${s.updated} | ${s.unchanged} | ${s.missing} |`
+      );
     }
   }
   const failures = results.filter((result) => result.error);
   if (failures.length) {
-    lines.push('', ...failures.map((result) => `- @${result.account}: ${result.error.message}`));
+    lines.push(
+      '',
+      ...failures.map(
+        (result) => `- @${result.account}: ${result.error.message}`
+      )
+    );
   }
   return lines.join('\n');
 }

@@ -35,11 +35,18 @@ export const ROOT_TOKEN = `__steem_posts_root_${randomBytes(6).toString('hex')}_
  * @returns {string}
  */
 export function withRoot(html, root) {
-  if (!root) throw new Error('withRoot: root must be a non-empty relative prefix such as "./"');
+  if (!root)
+    throw new Error(
+      'withRoot: root must be a non-empty relative prefix such as "./"'
+    );
   return html.replaceAll(ROOT_TOKEN, root);
 }
 
-const markdown = new Remarkable({ html: true, breaks: true, typographer: false });
+const markdown = new Remarkable({
+  html: true,
+  breaks: true,
+  typographer: false,
+});
 
 // CJK text and full-width punctuation often follow URLs without a space, so
 // they terminate a bare URL.
@@ -49,19 +56,80 @@ const URL_CHAR_END = `[^${NOT_URL}.,'!?:;]`;
 const URL_PATTERN = `https?:\\/\\/[-a-z0-9._]*[-a-z0-9](?::\\d{2,5})?(?:[/?#](?:${URL_CHAR}*${URL_CHAR_END})?)?`;
 const MENTION_PATTERN = `(?<![a-z0-9_!#$%&*@＠/])[@＠]([a-z][a-z0-9.-]*[a-z0-9])`;
 const HASHTAG_PATTERN = `(?<!\\S)#([a-z0-9][a-z0-9-]*)`;
-const TOKEN_RE = new RegExp(`(${URL_PATTERN})|${MENTION_PATTERN}|${HASHTAG_PATTERN}`, 'gi');
+const TOKEN_RE = new RegExp(
+  `(${URL_PATTERN})|${MENTION_PATTERN}|${HASHTAG_PATTERN}`,
+  'gi'
+);
 
 const IMAGE_PATH_RE = /\.(?:avif|bmp|gif|ico|jpe?g|png|svg|tiff?|webp)$/i;
-const IMAGE_HOSTS = new Set(['steemitimages.com', 'cdn.steemitimages.com', 'images.hive.blog', 'i.imgur.com']);
+const IMAGE_HOSTS = new Set([
+  'steemitimages.com',
+  'cdn.steemitimages.com',
+  'images.hive.blog',
+  'i.imgur.com',
+]);
 
 /** Elements whose text must never be linkified. */
-const NO_LINKIFY = new Set(['a', 'code', 'pre', 'script', 'style', 'textarea', 'iframe', 'svg', 'math', 'title', 'noscript']);
+const NO_LINKIFY = new Set([
+  'a',
+  'code',
+  'pre',
+  'script',
+  'style',
+  'textarea',
+  'iframe',
+  'svg',
+  'math',
+  'title',
+  'noscript',
+]);
 /** Elements whose text is not part of the readable excerpt. */
-const NO_TEXT = new Set(['script', 'style', 'textarea', 'iframe', 'svg', 'math', 'title', 'noscript', 'template']);
+const NO_TEXT = new Set([
+  'script',
+  'style',
+  'textarea',
+  'iframe',
+  'svg',
+  'math',
+  'title',
+  'noscript',
+  'template',
+]);
 const BLOCK = new Set([
-  'address', 'article', 'aside', 'blockquote', 'br', 'center', 'dd', 'details', 'div', 'dl', 'dt', 'figcaption',
-  'figure', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'hr', 'img', 'li', 'ol', 'p', 'pre', 'section',
-  'summary', 'table', 'td', 'th', 'tr', 'ul',
+  'address',
+  'article',
+  'aside',
+  'blockquote',
+  'br',
+  'center',
+  'dd',
+  'details',
+  'div',
+  'dl',
+  'dt',
+  'figcaption',
+  'figure',
+  'footer',
+  'h1',
+  'h2',
+  'h3',
+  'h4',
+  'h5',
+  'h6',
+  'header',
+  'hr',
+  'img',
+  'li',
+  'ol',
+  'p',
+  'pre',
+  'section',
+  'summary',
+  'table',
+  'td',
+  'th',
+  'tr',
+  'ul',
 ]);
 
 const IFRAME_HOSTS = [
@@ -79,22 +147,94 @@ const IFRAME_HOSTS = [
   'player.bilibili.com',
 ];
 
-const ALIGN_CLASSES = ['text-left', 'text-right', 'text-center', 'text-justify'];
-const ALIGN_STYLE_RE = /(?:^|;)\s*text-align\s*:\s*(left|right|center|justify)\s*(?:!important\s*)?(?:;|$)/i;
+const ALIGN_CLASSES = [
+  'text-left',
+  'text-right',
+  'text-center',
+  'text-justify',
+];
+const ALIGN_STYLE_RE =
+  /(?:^|;)\s*text-align\s*:\s*(left|right|center|justify)\s*(?:!important\s*)?(?:;|$)/i;
 
 // `style` attributes are never passed through: the DOM pass turns
 // `text-align` into one of ALIGN_CLASSES (cheaper and safer than CSS parsing).
 const SANITIZE_OPTIONS = {
   allowedTags: [
-    'a', 'abbr', 'b', 'blockquote', 'br', 'caption', 'center', 'code', 'dd', 'del', 'details', 'div', 'dl', 'dt', 'em',
-    'figcaption', 'figure', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'iframe', 'img', 'ins', 'kbd', 'li', 'mark',
-    'ol', 'p', 'pre', 'q', 's', 'small', 'span', 'strike', 'strong', 'sub', 'summary', 'sup', 'table', 'tbody', 'td',
-    'tfoot', 'th', 'thead', 'tr', 'u', 'ul',
+    'a',
+    'abbr',
+    'b',
+    'blockquote',
+    'br',
+    'caption',
+    'center',
+    'code',
+    'dd',
+    'del',
+    'details',
+    'div',
+    'dl',
+    'dt',
+    'em',
+    'figcaption',
+    'figure',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'hr',
+    'i',
+    'iframe',
+    'img',
+    'ins',
+    'kbd',
+    'li',
+    'mark',
+    'ol',
+    'p',
+    'pre',
+    'q',
+    's',
+    'small',
+    'span',
+    'strike',
+    'strong',
+    'sub',
+    'summary',
+    'sup',
+    'table',
+    'tbody',
+    'td',
+    'tfoot',
+    'th',
+    'thead',
+    'tr',
+    'u',
+    'ul',
   ],
   allowedAttributes: {
     a: ['href', 'title', 'rel'],
-    img: ['src', 'alt', 'title', 'width', 'height', 'loading', 'decoding', 'referrerpolicy'],
-    iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'loading', 'title'],
+    img: [
+      'src',
+      'alt',
+      'title',
+      'width',
+      'height',
+      'loading',
+      'decoding',
+      'referrerpolicy',
+    ],
+    iframe: [
+      'src',
+      'width',
+      'height',
+      'frameborder',
+      'allow',
+      'allowfullscreen',
+      'loading',
+      'title',
+    ],
     div: ['class'],
     p: ['class'],
     td: ['class', 'colspan', 'rowspan'],
@@ -103,7 +243,14 @@ const SANITIZE_OPTIONS = {
     blockquote: ['cite'],
   },
   allowedClasses: {
-    div: ['pull-left', 'pull-right', 'text-rtl', 'videoWrapper', 'phishy', ...ALIGN_CLASSES],
+    div: [
+      'pull-left',
+      'pull-right',
+      'text-rtl',
+      'videoWrapper',
+      'phishy',
+      ...ALIGN_CLASSES,
+    ],
     p: ALIGN_CLASSES,
     td: ALIGN_CLASSES,
     th: ALIGN_CLASSES,
@@ -113,7 +260,15 @@ const SANITIZE_OPTIONS = {
   allowProtocolRelative: false,
   allowedIframeHostnames: IFRAME_HOSTS,
   allowIframeRelativeUrls: false,
-  nonTextTags: ['script', 'style', 'textarea', 'option', 'noscript', 'title', 'template'],
+  nonTextTags: [
+    'script',
+    'style',
+    'textarea',
+    'option',
+    'noscript',
+    'title',
+    'template',
+  ],
 };
 
 /**
@@ -130,7 +285,9 @@ export function isImageUrl(url) {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
   if (IMAGE_PATH_RE.test(parsed.pathname)) return true;
   if (/\/ipfs\/[a-z0-9]{40,}/i.test(parsed.pathname)) return true;
-  return IMAGE_HOSTS.has(parsed.hostname.toLowerCase()) && parsed.pathname.length > 1;
+  return (
+    IMAGE_HOSTS.has(parsed.hostname.toLowerCase()) && parsed.pathname.length > 1
+  );
 }
 
 /**
@@ -142,8 +299,16 @@ export function isImageUrl(url) {
  * @param {Map<string, string>} [options.items] `author/permlink` → local slug.
  * @returns {(url: URL) => string | null} local href (with `ROOT_TOKEN`), or null.
  */
-export function createLinkResolver({ frontend, accounts = new Set(), items = new Map() }) {
-  const hosts = new Set(['steemit.com', 'www.steemit.com', new URL(frontend).hostname.toLowerCase()]);
+export function createLinkResolver({
+  frontend,
+  accounts = new Set(),
+  items = new Map(),
+}) {
+  const hosts = new Set([
+    'steemit.com',
+    'www.steemit.com',
+    new URL(frontend).hostname.toLowerCase(),
+  ]);
   const itemHref = (author, permlink) => {
     const slug = items.get(`${author}/${permlink}`);
     return slug ? `${ROOT_TOKEN}@${author}/${slug}/` : null;
@@ -159,12 +324,14 @@ export function createLinkResolver({ frontend, accounts = new Set(), items = new
       return null;
     }
     const comment = /^#@([a-z0-9.-]+)\/(.+)$/.exec(hash);
-    if (comment && itemHref(comment[1], comment[2])) return itemHref(comment[1], comment[2]);
+    if (comment && itemHref(comment[1], comment[2]))
+      return itemHref(comment[1], comment[2]);
     const match = /^\/(?:[^/@]+\/)?@([a-z0-9.-]+)(?:\/([^/]+))?\/?$/.exec(path);
     if (!match || !accounts.has(match[1])) return null;
     const [, author, rest] = match;
     if (!rest) return `${ROOT_TOKEN}@${author}/`;
-    if (rest === 'posts' || rest === 'blog') return `${ROOT_TOKEN}@${author}/posts/`;
+    if (rest === 'posts' || rest === 'blog')
+      return `${ROOT_TOKEN}@${author}/posts/`;
     if (rest === 'comments') return `${ROOT_TOKEN}@${author}/comments/`;
     return itemHref(author, rest);
   };
@@ -175,7 +342,9 @@ function prepare(body) {
   const trimmed = text.trim();
   const wrapped = /^<html>([\s\S]*)<\/html>$/i.exec(trimmed);
   const isHtml = Boolean(wrapped) || /^<p>[\s\S]*<\/p>/i.test(trimmed);
-  const source = (wrapped ? wrapped[1] : text).replace(/<!--[\s\S]*?-->/g, '').replace(/<!--/g, '&lt;!--');
+  const source = (wrapped ? wrapped[1] : text)
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<!--/g, '&lt;!--');
   return isHtml ? source : markdown.render(source);
 }
 
@@ -184,18 +353,32 @@ function replaceNode(node, replacements) {
   const index = parent.children.indexOf(node);
   parent.children.splice(index, 1, ...replacements);
   for (const child of replacements) child.parent = parent;
-  for (let i = Math.max(0, index - 1); i < Math.min(parent.children.length, index + replacements.length + 1); i++) {
+  for (
+    let i = Math.max(0, index - 1);
+    i < Math.min(parent.children.length, index + replacements.length + 1);
+    i++
+  ) {
     parent.children[i].prev = parent.children[i - 1] ?? null;
     parent.children[i].next = parent.children[i + 1] ?? null;
   }
 }
 
 function link(href, label, external) {
-  return new Element('a', external ? { href, rel: 'nofollow noopener noreferrer' } : { href }, [new Text(label)]);
+  return new Element(
+    'a',
+    external ? { href, rel: 'nofollow noopener noreferrer' } : { href },
+    [new Text(label)]
+  );
 }
 
 function image(src) {
-  return new Element('img', { src, alt: '', loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  return new Element('img', {
+    src,
+    alt: '',
+    loading: 'lazy',
+    decoding: 'async',
+    referrerpolicy: 'no-referrer',
+  });
 }
 
 function linkifyText(node, ctx) {
@@ -216,19 +399,29 @@ function linkifyText(node, ctx) {
       } else {
         const parsed = URL.parse(url);
         const local = parsed && ctx.resolveLocal(parsed);
-        if (parsed) replacement = local ? link(local, url, false) : link(parsed.href, url, true);
+        if (parsed)
+          replacement = local
+            ? link(local, url, false)
+            : link(parsed.href, url, true);
       }
     } else if (mention) {
       const account = mention.toLowerCase();
       if (isValidAccountName(account)) {
         const local = ctx.resolveLocal(new URL(`/@${account}`, ctx.frontend));
-        replacement = local ? link(local, whole, false) : link(`${ctx.frontend}/@${account}`, whole, true);
+        replacement = local
+          ? link(local, whole, false)
+          : link(`${ctx.frontend}/@${account}`, whole, true);
       }
     } else if (hashtag && !/^\d+$/.test(hashtag)) {
-      replacement = link(`${ctx.frontend}/trending/${hashtag.toLowerCase()}`, whole, true);
+      replacement = link(
+        `${ctx.frontend}/trending/${hashtag.toLowerCase()}`,
+        whole,
+        true
+      );
     }
     if (!replacement) continue;
-    if (match.index > last) output.push(new Text(text.slice(last, match.index)));
+    if (match.index > last)
+      output.push(new Text(text.slice(last, match.index)));
     output.push(replacement);
     last = match.index + whole.length;
   }
@@ -258,7 +451,9 @@ function transformElement(node, ctx) {
     delete node.attribs.style;
     if (align) {
       const alignClass = `text-${align[1].toLowerCase()}`;
-      node.attribs.class = node.attribs.class ? `${node.attribs.class} ${alignClass}` : alignClass;
+      node.attribs.class = node.attribs.class
+        ? `${node.attribs.class} ${alignClass}`
+        : alignClass;
     }
   }
   if (name === 'a' && node.attribs.href !== undefined) {
@@ -267,7 +462,8 @@ function transformElement(node, ctx) {
       delete node.attribs.href;
     } else {
       node.attribs.href = href;
-      if (/^https?:/i.test(href)) node.attribs.rel = 'nofollow noopener noreferrer';
+      if (/^https?:/i.test(href))
+        node.attribs.rel = 'nofollow noopener noreferrer';
       else delete node.attribs.rel;
     }
   } else if (name === 'img') {
@@ -290,7 +486,10 @@ function transformElement(node, ctx) {
       node.attribs.loading = 'lazy';
     } else {
       // Embeds from unknown hosts are shown as plain links instead of empty frames.
-      replaceNode(node, src ? [new Element('p', {}, [link(src, src, true)])] : []);
+      replaceNode(
+        node,
+        src ? [new Element('p', {}, [link(src, src, true)])] : []
+      );
       return false;
     }
   }
@@ -300,7 +499,9 @@ function transformElement(node, ctx) {
 function httpUrl(value) {
   try {
     const url = new URL(String(value ?? '').trim());
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : null;
+    return url.protocol === 'http:' || url.protocol === 'https:'
+      ? url.href
+      : null;
   } catch {
     return null;
   }
@@ -310,7 +511,11 @@ function walk(parent, ctx, linkify) {
   for (const node of [...parent.children]) {
     if (node.type === 'text') {
       if (linkify) linkifyText(node, ctx);
-    } else if (node.type === 'tag' || node.type === 'script' || node.type === 'style') {
+    } else if (
+      node.type === 'tag' ||
+      node.type === 'script' ||
+      node.type === 'style'
+    ) {
       if (!transformElement(node, ctx)) continue;
       walk(node, ctx, linkify && !NO_LINKIFY.has(node.name.toLowerCase()));
     } else if (node.children) {
@@ -324,7 +529,10 @@ function collectText(parent, state) {
     if (state.text.length >= state.limit) return;
     if (node.type === 'text') {
       state.text += node.data;
-    } else if (node.children && !(node.name && NO_TEXT.has(node.name.toLowerCase()))) {
+    } else if (
+      node.children &&
+      !(node.name && NO_TEXT.has(node.name.toLowerCase()))
+    ) {
       const block = node.name && BLOCK.has(node.name.toLowerCase());
       if (block) state.text += ' ';
       collectText(node, state);
@@ -344,13 +552,27 @@ function collectText(parent, state) {
  * @returns {{html: string, text: string, images: string[]}} sanitized HTML (may contain
  *   `ROOT_TOKEN`), whitespace-collapsed plain text, and image URLs in order.
  */
-export function renderBody(body, { frontend = 'https://steemit.com', resolveLocal = () => null, textLimit = 1000 } = {}) {
-  const ctx = { frontend: frontend.replace(/\/+$/, ''), resolveLocal, images: [] };
+export function renderBody(
+  body,
+  {
+    frontend = 'https://steemit.com',
+    resolveLocal = () => null,
+    textLimit = 1000,
+  } = {}
+) {
+  const ctx = {
+    frontend: frontend.replace(/\/+$/, ''),
+    resolveLocal,
+    images: [],
+  };
   const document = parseDocument(prepare(body));
   walk(document, ctx, true);
   const state = { text: '', limit: textLimit * 2 };
   collectText(document, state);
-  const html = sanitizeHtml(renderDom(document, { encodeEntities: 'utf8' }), SANITIZE_OPTIONS).trim();
+  const html = sanitizeHtml(
+    renderDom(document, { encodeEntities: 'utf8' }),
+    SANITIZE_OPTIONS
+  ).trim();
   const text = state.text.replace(/\s+/g, ' ').trim().slice(0, textLimit);
   return { html, text, images: ctx.images };
 }
