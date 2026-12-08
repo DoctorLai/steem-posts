@@ -37,5 +37,7 @@
   "themeDark": "다크",
   "searchPlaceholder": "제목이나 태그로 게시물 검색…",
   "searchResults": "결과: {count}개",
-  "searchNone": "일치하는 게시물이 없습니다."
+  "searchNone": "일치하는 게시물이 없습니다.",
+  "discussion": "토론",
+  "disqusNoscript": "Disqus 댓글을 보려면 JavaScript를 활성화하세요."
 }

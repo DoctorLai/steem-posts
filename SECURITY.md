@@ -43,6 +43,10 @@ steem-posts has two parts, and the most relevant classes of issues are:
   audio hosts. Titles, profile fields and search results are always inserted
   as escaped text. Cross-site scripting through post content, titles, tags or
   profile metadata is in scope.
+- **Comments** are provided by Disqus through its official embed and count
+  scripts. Vulnerabilities in Disqus itself should be reported to Disqus; how
+  the archive embeds it (for example a post title reaching the thread's
+  configuration) is in scope.
 - **The sync service** only reads public data from public Steem RPC nodes. It
   never needs keys or passwords — do not put private keys in `config.json` or in
   repository secrets for this project. Malformed or hostile RPC responses

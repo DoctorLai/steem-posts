@@ -37,5 +37,7 @@
   "themeDark": "गहरी",
   "searchPlaceholder": "शीर्षक या टैग से पोस्ट खोजें…",
   "searchResults": "परिणाम: {count}",
-  "searchNone": "कोई मिलती-जुलती पोस्ट नहीं।"
+  "searchNone": "कोई मिलती-जुलती पोस्ट नहीं।",
+  "discussion": "चर्चा",
+  "disqusNoscript": "Disqus की टिप्पणियाँ देखने के लिए कृपया JavaScript सक्षम करें।"
 }

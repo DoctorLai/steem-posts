@@ -37,5 +37,7 @@
   "themeDark": "Gelap",
   "searchPlaceholder": "Cari postingan berdasarkan judul atau tag…",
   "searchResults": "Hasil: {count}",
-  "searchNone": "Tidak ada postingan yang cocok."
+  "searchNone": "Tidak ada postingan yang cocok.",
+  "discussion": "Diskusi",
+  "disqusNoscript": "Aktifkan JavaScript untuk melihat komentar dari Disqus."
 }

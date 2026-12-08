@@ -44,6 +44,7 @@
     "baseUrl": "",
     "frontend": "https://steemit.com",
     "repoUrl": "",
-    "branch": "main"
+    "branch": "main",
+    "disqus": "steem-posts"
   }
 }

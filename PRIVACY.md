@@ -9,7 +9,12 @@ archive websites they generate (for example
 ## The Short Version
 
 - The archive contains only **public data from the Steem blockchain**.
-- The website has **no accounts, no cookies, no analytics and no tracking**.
+- The archive itself has **no accounts, no cookies, no analytics and no
+  tracking**.
+- **Comments are provided by Disqus**, a third-party service with its own
+  privacy policy. It is contacted when you scroll to the comments of a post
+  and, for comment counts, when you open a list of posts or comments — see
+  [Comments (Disqus)](#comments-disqus).
 - Your language and theme choices are stored **only in your browser**.
 - Images and embedded videos are loaded **directly from their original hosts**,
   which can see your IP address.
@@ -47,6 +52,24 @@ To stay faithful to the original posts, the website does not copy images:
   loaded from their providers when a page with an embed is opened.
 - **Links** to Steemit and other sites are ordinary links; nothing is loaded
   until you click them.
+
+## Comments (Disqus)
+
+The public site uses [Disqus](https://disqus.com/) for comments (site owners
+can turn it off by leaving `site.disqus` empty):
+
+- On **post and comment pages**, the Disqus thread is loaded from
+  `steem-posts.disqus.com` only when you scroll down to the comments; nothing
+  is sent to Disqus before that.
+- On **lists of posts or comments**, Disqus' small `count.js` script is loaded
+  to show how many comments each item has.
+
+Once loaded, Disqus can see your IP address, browser details and the page you
+are reading, and it may set cookies or use similar technologies, for example
+for advertising. Commenting requires a Disqus account or a guest name and
+email address. Disqus processes this data under its own
+[privacy policy](https://disqus.com/privacy-policy/); the archive itself does
+not receive or store any of it.
 
 ## Hosting
 

@@ -37,5 +37,7 @@
   "themeDark": "Tối",
   "searchPlaceholder": "Tìm bài viết theo tiêu đề hoặc thẻ…",
   "searchResults": "Kết quả: {count}",
-  "searchNone": "Không có bài viết phù hợp."
+  "searchNone": "Không có bài viết phù hợp.",
+  "discussion": "Thảo luận",
+  "disqusNoscript": "Vui lòng bật JavaScript để xem bình luận từ Disqus."
 }

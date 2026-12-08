@@ -392,6 +392,17 @@ main.container {
   margin-inline-start: auto;
 }
 
+/* Disqus comments (post and comment pages) */
+.discussion {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.discussion h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
 /* Post search (posts listing; needs JavaScript) */
 .search {
   display: none;

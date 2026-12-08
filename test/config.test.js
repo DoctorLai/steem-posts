@@ -104,6 +104,16 @@ test('reports invalid values and unknown keys clearly', async () => {
     (await loadConfig({ cwd: dir, env: {} })).config.site.language,
     'zh-TW'
   );
+  await write({ site: { disqus: 'https://steem-posts.disqus.com' } });
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    /"site\.disqus" must be a Disqus shortname/
+  );
+  await write({ site: { disqus: ' Steem-Posts ' } });
+  assert.equal(
+    (await loadConfig({ cwd: dir, env: {} })).config.site.disqus,
+    'steem-posts'
+  );
   await assert.rejects(
     loadConfig({ configPath: path.join(dir, 'missing.json'), env: {} }),
     /Cannot read config file/

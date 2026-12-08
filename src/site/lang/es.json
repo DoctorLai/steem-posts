@@ -37,5 +37,7 @@
   "themeDark": "Oscuro",
   "searchPlaceholder": "Buscar publicaciones por título o etiqueta…",
   "searchResults": "Resultados: {count}",
-  "searchNone": "No hay publicaciones que coincidan."
+  "searchNone": "No hay publicaciones que coincidan.",
+  "discussion": "Debate",
+  "disqusNoscript": "Activa JavaScript para ver los comentarios de Disqus."
 }

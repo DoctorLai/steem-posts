@@ -43,8 +43,12 @@ const DEFAULTS = Object.freeze({
     repoUrl: '',
     branch: 'main',
     language: DEFAULT_LANGUAGE,
+    disqus: '',
   }),
 });
+
+// Disqus shortnames become a host name (`<shortname>.disqus.com`).
+const DISQUS_SHORTNAME = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
 
 const KNOWN_KEYS = {
   root: ['$schema', 'accounts', 'dataDir', 'nodes', 'sync', 'site'],
@@ -218,6 +222,13 @@ function validateConfig(raw, { baseDir, env }) {
       `"site.language" must be one of ${LANGUAGES.map((l) => l.code).join(', ')}, got "${language}"`
     );
   }
+  const disqus = String(raw.site.disqus ?? '')
+    .trim()
+    .toLowerCase();
+  if (disqus && !DISQUS_SHORTNAME.test(disqus))
+    throw new ConfigError(
+      `"site.disqus" must be a Disqus shortname (letters, digits and hyphens), got "${raw.site.disqus}"`
+    );
 
   const site = {
     title: String(raw.site.title ?? DEFAULTS.site.title),
@@ -232,6 +243,7 @@ function validateConfig(raw, { baseDir, env }) {
     repoUrl,
     branch: String(raw.site.branch || DEFAULTS.site.branch),
     language,
+    disqus,
   };
 
   return {

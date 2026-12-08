@@ -37,5 +37,7 @@
   "themeDark": "Темна",
   "searchPlaceholder": "Пошук дописів за назвою або тегом…",
   "searchResults": "Результати: {count}",
-  "searchNone": "Немає відповідних дописів."
+  "searchNone": "Немає відповідних дописів.",
+  "discussion": "Обговорення",
+  "disqusNoscript": "Увімкніть JavaScript, щоб переглянути коментарі Disqus."
 }

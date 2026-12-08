@@ -37,5 +37,7 @@
   "themeDark": "Dark",
   "searchPlaceholder": "Search posts by title or tag…",
   "searchResults": "Results: {count}",
-  "searchNone": "No matching posts."
+  "searchNone": "No matching posts.",
+  "discussion": "Discussion",
+  "disqusNoscript": "Please enable JavaScript to view the comments powered by Disqus."
 }

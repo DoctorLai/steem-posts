@@ -37,5 +37,7 @@
   "themeDark": "כהה",
   "searchPlaceholder": "חיפוש פוסטים לפי כותרת או תגית…",
   "searchResults": "תוצאות: {count}",
-  "searchNone": "אין פוסטים תואמים."
+  "searchNone": "אין פוסטים תואמים.",
+  "discussion": "דיון",
+  "disqusNoscript": "יש להפעיל JavaScript כדי לראות את התגובות של Disqus."
 }

@@ -37,5 +37,7 @@
   "themeDark": "深色",
   "searchPlaceholder": "按标题或标签搜索文章…",
   "searchResults": "结果：{count}",
-  "searchNone": "没有匹配的文章。"
+  "searchNone": "没有匹配的文章。",
+  "discussion": "讨论",
+  "disqusNoscript": "请启用 JavaScript 以查看由 Disqus 提供的评论。"
 }

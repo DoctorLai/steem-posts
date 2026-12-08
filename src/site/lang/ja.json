@@ -37,5 +37,7 @@
   "themeDark": "ダーク",
   "searchPlaceholder": "タイトルやタグで投稿を検索…",
   "searchResults": "結果：{count} 件",
-  "searchNone": "一致する投稿はありません。"
+  "searchNone": "一致する投稿はありません。",
+  "discussion": "ディスカッション",
+  "disqusNoscript": "Disqus のコメントを表示するには JavaScript を有効にしてください。"
 }

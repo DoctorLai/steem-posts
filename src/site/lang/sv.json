@@ -37,5 +37,7 @@
   "themeDark": "Mörkt",
   "searchPlaceholder": "Sök inlägg efter titel eller tagg…",
   "searchResults": "Resultat: {count}",
-  "searchNone": "Inga matchande inlägg."
+  "searchNone": "Inga matchande inlägg.",
+  "discussion": "Diskussion",
+  "disqusNoscript": "Aktivera JavaScript för att se kommentarerna från Disqus."
 }

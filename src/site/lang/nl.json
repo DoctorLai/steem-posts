@@ -37,5 +37,7 @@
   "themeDark": "Donker",
   "searchPlaceholder": "Zoek berichten op titel of tag…",
   "searchResults": "Resultaten: {count}",
-  "searchNone": "Geen overeenkomende berichten."
+  "searchNone": "Geen overeenkomende berichten.",
+  "discussion": "Discussie",
+  "disqusNoscript": "Schakel JavaScript in om de reacties van Disqus te bekijken."
 }

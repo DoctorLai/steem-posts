@@ -127,13 +127,22 @@ function versionInfo(ctx) {
  * Wraps page content in the common HTML document.
  *
  * @param {object} ctx page context: `{site, root, lang, dir, messages,
- *   languages, assetVersion, builtAt, version, path, feeds, localItemPath}`.
+ *   languages, assetVersion, builtAt, version, path, feeds, disqus,
+ *   localItemPath}`.
  * @param {{title: string, description?: string, image?: string, content: unknown,
- *   robots?: string, head?: unknown}} page
+ *   robots?: string, head?: unknown, foot?: unknown}} page
  */
 export function layout(
   ctx,
-  { title, description = '', image = '', content, robots = '', head = '' }
+  {
+    title,
+    description = '',
+    image = '',
+    content,
+    robots = '',
+    head = '',
+    foot = '',
+  }
 ) {
   const { site } = ctx;
   const fullTitle = title === site.title ? title : `${title} · ${site.title}`;
@@ -173,7 +182,7 @@ ${content}
       : '',
   ])}</p>
 </div></footer>
-</body>
+${foot}</body>
 </html>
 `;
 }
@@ -230,7 +239,7 @@ ${['posts', 'comments'].map(
 )}</nav>`;
 }
 
-function stats(ctx, meta) {
+function stats(ctx, meta, extra = '') {
   const parts = [
     html`<span title="${msg(ctx, 'replies')}" data-i18n-attr="title:replies">💬 ${num(ctx, meta.children ?? 0)}</span>`,
     html`<span title="${msg(ctx, 'votes')}" data-i18n-attr="title:votes">▲ ${num(ctx, meta.votes ?? 0)}</span>`,
@@ -240,7 +249,33 @@ function stats(ctx, meta) {
       html`<span title="${msg(ctx, 'payout')}" data-i18n-attr="title:payout">$${Number(meta.payout).toFixed(2)}</span>`
     );
   }
+  parts.push(extra);
   return html`<p class="stats">${joinParts(parts)}</p>`;
+}
+
+/** Disqus thread identifier of an item; stable even if the site moves. */
+function disqusIdentifier(meta) {
+  return `@${meta.author}/${meta.permlink}`;
+}
+
+/**
+ * Link to an item's comment thread. Disqus' count.js replaces its content
+ * with the number of comments (so the label must not be re-translated later).
+ */
+function disqusCountLink(ctx, href, meta) {
+  if (!ctx.disqus) return '';
+  return html`<a class="disqus-count" href="${href}#disqus_thread" data-disqus-identifier="${disqusIdentifier(meta)}"><span data-i18n="discussion">${msg(ctx, 'discussion')}</span></a>`;
+}
+
+/** Comment thread at the end of a post or comment page. */
+function disqusThread(ctx, meta, title) {
+  if (!ctx.disqus) return '';
+  return html`
+<section class="discussion" aria-labelledby="discussion-title">
+<h2 id="discussion-title">${t(ctx, 'discussion')}</h2>
+<div id="disqus_thread" data-disqus="${ctx.disqus}" data-disqus-url="${ctx.site.baseUrl}/${ctx.path}" data-disqus-identifier="${disqusIdentifier(meta)}" data-disqus-title="${title}"></div>
+<noscript><p>${msg(ctx, 'disqusNoscript')}</p></noscript>
+</section>`;
 }
 
 /** Absolute front-end URL for a chain path such as `/blog/@a/p`. */
@@ -304,7 +339,7 @@ export function postCard(ctx, item) {
 ${thumb ? html`<a class="thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${thumb}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>\n` : ''}<div class="card-body">
 <h2 dir="auto"><a href="${href}">${item.meta.title || item.meta.permlink}</a></h2>
 <p class="meta"><time datetime="${item.meta.created}">${formatDate(item.meta.created)}</time>${item.meta.category ? html` · <bdi>#${item.meta.category}</bdi>` : ''}</p>
-${item.excerpt ? html`<p class="excerpt" dir="auto">${item.excerpt}</p>\n` : ''}${stats(ctx, item.meta)}
+${item.excerpt ? html`<p class="excerpt" dir="auto">${item.excerpt}</p>\n` : ''}${stats(ctx, item.meta, disqusCountLink(ctx, href, item.meta))}
 </div>
 </article>`;
 }
@@ -316,7 +351,7 @@ export function commentCard(ctx, item) {
   return html`<article class="card comment-card">
 <p class="meta"><a href="${href}"><time datetime="${meta.created}">${formatDateTime(meta.created)}</time></a> · ${replyContext(ctx, meta)}</p>
 <div class="markdown-body" dir="auto">${raw(withRoot(item.html, ctx.root))}</div>
-${stats(ctx, meta)}
+${stats(ctx, meta, disqusCountLink(ctx, href, meta))}
 </article>`;
 }
 
@@ -375,6 +410,11 @@ ${type === 'posts' && total > 0 ? searchBox(ctx, account) : ''}
 ${cards}
 ${pagination(ctx, { account: account.name, type, page, pages })}
 </section>`,
+    // Fills in the comment counts of the cards' discussion links.
+    foot:
+      ctx.disqus && items.length
+        ? html`<script id="dsq-count-scr" src="https://${ctx.disqus}.disqus.com/count.js" async></script>\n`
+        : '',
   });
 }
 
@@ -436,7 +476,7 @@ ${meta.tags?.length ? html`<p class="tags">${meta.tags.map((tag) => html`<a href
 <nav class="item-nav">
 ${neighbor(newer, 'prev', html`‹ ${t(ctx, 'newer')}`)}
 ${neighbor(older, 'next', html`${t(ctx, 'older')} ›`)}
-</nav>`,
+</nav>${disqusThread(ctx, meta, title)}`,
   });
 }
 

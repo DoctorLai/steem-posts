@@ -9,6 +9,14 @@ The project is not published as a package, so versions are dates
 
 ## [Unreleased]
 
+### Added
+
+- **Disqus comments** (`site.disqus`): a comment thread on every post and
+  comment page, identified by `@author/permlink`, that loads when it scrolls
+  into view and reloads when the light/dark theme changes, plus comment counts
+  on the posts and comments listings. Threads are only added when the public
+  site URL is known.
+
 ## [2026.12.8] - 2026-12-08
 
 A rewrite of the project as a sync service plus a static site generator.
