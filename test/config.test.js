@@ -3,14 +3,11 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { ConfigError, DEFAULT_NODES, loadConfig } from '../src/config.js';
 
-async function tempDir() {
-  return fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-config-'));
-}
-
 test('uses defaults when there is no config file', async () => {
-  const cwd = await tempDir();
+  const cwd = await tempDir('config');
   const { config, configFile } = await loadConfig({ cwd, env: {} });
   assert.equal(configFile, null);
   assert.deepEqual(config.accounts, []);
@@ -21,7 +18,7 @@ test('uses defaults when there is no config file', async () => {
 });
 
 test('applies file < environment < overrides precedence and resolves paths against the config file', async () => {
-  const dir = await tempDir();
+  const dir = await tempDir('config');
   const file = path.join(dir, 'custom.json');
   await fs.writeFile(
     file,
@@ -59,7 +56,7 @@ test('applies file < environment < overrides precedence and resolves paths again
 
 test('derives the repository URL from GitHub Actions environment variables', async () => {
   const { config } = await loadConfig({
-    cwd: await tempDir(),
+    cwd: await tempDir('config'),
     env: {
       GITHUB_REPOSITORY: 'owner/repo',
       GITHUB_SERVER_URL: 'https://github.com',
@@ -69,7 +66,7 @@ test('derives the repository URL from GitHub Actions environment variables', asy
 });
 
 test('reports invalid values and unknown keys clearly', async () => {
-  const dir = await tempDir();
+  const dir = await tempDir('config');
   const file = path.join(dir, 'config.json');
   const write = (value) =>
     fs.writeFile(

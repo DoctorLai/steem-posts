@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { createStaticServer } from '../src/serve.js';
 
 let server;
 let base;
 
 beforeAll(async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-serve-'));
+  const dir = await tempDir('serve');
   await fs.mkdir(path.join(dir, '@alice', 'posts'), { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), 'home');
   await fs.writeFile(path.join(dir, '404.html'), 'custom 404');

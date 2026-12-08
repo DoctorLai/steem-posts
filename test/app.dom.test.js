@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { beforeAll, test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { applyMessages, init } from '../src/site/assets/app.js';
 import { loadConfig } from '../src/config.js';
 import { buildSite } from '../src/site/build.js';
@@ -19,7 +19,7 @@ const ORIGIN = 'https://example.test/repo/';
 let outDir;
 
 beforeAll(async () => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-dom-'));
+  const root = await tempDir('dom');
   await fs.writeFile(
     path.join(root, 'config.json'),
     JSON.stringify({ accounts: ['alice'], site: { pageSize: 2 } })

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { run } from '../src/cli.js';
 import {
   chainDate,
@@ -43,7 +43,7 @@ function chainFixture() {
 
 test('sync and build end-to-end over JSON-RPC, failing over from a dead node', async () => {
   const node = await serveChain(chainFixture());
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-cli-'));
+  const cwd = await tempDir('cli');
   const summaryFile = path.join(cwd, 'summary.md');
   const outputFile = path.join(cwd, 'output.txt');
   try {
@@ -118,7 +118,7 @@ test('sync and build end-to-end over JSON-RPC, failing over from a dead node', a
 
 test('reports a missing account with exit code 1 while syncing the others', async () => {
   const node = await serveChain(chainFixture());
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-cli-'));
+  const cwd = await tempDir('cli');
   try {
     const io = capture();
     const result = await run(
@@ -137,7 +137,7 @@ test('reports a missing account with exit code 1 while syncing the others', asyn
 });
 
 test('usage errors exit with code 2 and helpful messages', async () => {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-cli-'));
+  const cwd = await tempDir('cli');
   const cases = [
     [[], /Usage:/],
     [['frobnicate'], /Unknown command "frobnicate"/],
@@ -159,7 +159,7 @@ test('usage errors exit with code 2 and helpful messages', async () => {
 });
 
 test('serve previews the built site', async () => {
-  const cwd = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-cli-'));
+  const cwd = await tempDir('cli');
   assert.equal(
     (await run(['build', '-q'], { cwd, env: {}, ...capture() })).code,
     0

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { loadConfig } from '../src/config.js';
 import { buildSite, rootFor } from '../src/site/build.js';
 import { pageNumbers } from '../src/site/templates.js';
@@ -29,7 +29,7 @@ const OPTIONS = {
 };
 
 async function fixture({ postCount = 5, pageSize = 2, site = {} } = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-site-'));
+  const root = await tempDir('site');
   await fs.writeFile(
     path.join(root, 'config.json'),
     JSON.stringify({ accounts: ['alice'], site: { pageSize, ...site } })

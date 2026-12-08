@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import {
   itemRelativePath,
   parseItem,
@@ -93,7 +93,7 @@ test('front matter round-trips tricky metadata and bodies exactly', () => {
 });
 
 test('writeFileIfChanged reports added/updated/unchanged and leaves no temp files', async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-store-'));
+  const dir = await tempDir('store');
   const file = path.join(dir, 'a', 'b.md');
   assert.equal(await writeFileIfChanged(file, 'one'), 'added');
   assert.equal(await writeFileIfChanged(file, 'one'), 'unchanged');
@@ -103,7 +103,7 @@ test('writeFileIfChanged reports added/updated/unchanged and leaves no temp file
 });
 
 test('readItems reads nested item files and reports unreadable ones', async () => {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-read-'));
+  const dir = await tempDir('read');
   const good = serializeItem(
     { permlink: 'p1', created: '2020-01-01T00:00:00Z' },
     'body'

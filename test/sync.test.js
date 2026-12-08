@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 import { test } from 'vitest';
+import { tempDir } from './helpers/tmp.js';
 import { readItems, readJson } from '../src/store.js';
 import {
   chooseMode,
@@ -42,10 +42,6 @@ function setup({ postCount = 10, commentCount = 4 } = {}) {
   return createChain({
     alice: { account: makeAccount('alice'), posts, comments },
   });
-}
-
-async function tempDir() {
-  return fs.mkdtemp(path.join(os.tmpdir(), 'steem-posts-sync-'));
 }
 
 const run = (chain, dataDir, extra = {}) =>
@@ -122,7 +118,7 @@ test('chooseMode and incrementalCutoff', () => {
 
 test('first run is a full sync that writes every item, the profile and the sync state', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   const result = await run(chain, dataDir);
   assert.deepEqual(result.types.posts, {
     mode: 'full',
@@ -153,7 +149,7 @@ test('first run is a full sync that writes every item, the profile and the sync 
 
 test('incremental runs only re-check the lookback window and pick up new and edited items', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   await run(chain, dataDir);
 
   chain.calls.length = 0;
@@ -202,7 +198,7 @@ test('incremental runs only re-check the lookback window and pick up new and edi
 
 test('an interrupted first sync keeps partial data and is redone in full next time', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   const original = chain.handle;
   let listCalls = 0;
   chain.handle = (method, params) => {
@@ -228,7 +224,7 @@ test('an interrupted first sync keeps partial data and is redone in full next ti
 
 test('periodic full syncs follow fullSyncIntervalDays', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   const options = { ...OPTIONS, fullSyncIntervalDays: 7 };
   await run(chain, dataDir, { options });
   assert.equal(
@@ -253,7 +249,7 @@ test('periodic full syncs follow fullSyncIntervalDays', async () => {
 
 test('keeps items that disappeared from chain and moves items whose creation date changed', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   await run(chain, dataDir);
 
   const { posts } = chain.accounts.alice;
@@ -286,7 +282,7 @@ test('keeps items that disappeared from chain and moves items whose creation dat
 test('skips malformed items from the node instead of aborting the account', async () => {
   const chain = setup({ postCount: 3, commentCount: 0 });
   chain.accounts.alice.posts[1].created = 'not-a-date';
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   const warnings = [];
   const logger = {
     info() {},
@@ -305,7 +301,7 @@ test('skips malformed items from the node instead of aborting the account', asyn
 
 test('syncAccounts isolates failures per account and summarizes results', async () => {
   const chain = setup();
-  const dataDir = await tempDir();
+  const dataDir = await tempDir('sync');
   const results = await syncAccounts({
     accounts: ['ghost', 'alice'],
     dataDir,
