@@ -1,0 +1,90 @@
+# Builds the static site from the synced data and deploys it to GitHub Pages.
+# Called by ci.yml (pushes to main) and sync.yml (after new data is committed);
+# can also be run manually from the Actions tab.
+#
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy site
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (defaults to the commit that triggered the caller)
+        type: string
+        default: ''
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check that GitHub Pages deploys from Actions
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if response=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>&1); then
+            if [ "$response" = "workflow" ]; then
+              echo "enabled=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning title=GitHub Pages source::Pages deploys from a branch (build_type=$response). Set Settings → Pages → Source to \"GitHub Actions\" to publish the archive. Skipping deployment."
+              echo "enabled=false" >> "$GITHUB_OUTPUT"
+            fi
+          elif [[ "$response" == *"HTTP 404"* ]]; then
+            echo "::warning title=GitHub Pages is not enabled::Enable it in Settings → Pages → Source: \"GitHub Actions\". Skipping deployment."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not query the Pages configuration ($response); trying to deploy anyway."
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - if: steps.check.outputs.enabled == 'true'
+        run: npm ci
+
+      - uses: actions/configure-pages@v6
+        if: steps.check.outputs.enabled == 'true'
+        id: pages
+
+      - name: Build site
+        if: steps.check.outputs.enabled == 'true'
+        run: npm run build -- --base-url "${{ steps.pages.outputs.base_url }}"
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.check.outputs.enabled == 'true'
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: needs.build.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

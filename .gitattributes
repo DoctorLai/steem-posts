@@ -1,0 +1,3 @@
+# Synced Steem content is stored byte-for-byte as it is on chain: never convert
+# line endings, and collapse these machine-generated files in GitHub diffs.
+posts/** -text linguist-generated=true
