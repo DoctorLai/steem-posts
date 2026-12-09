@@ -1,6 +1,6 @@
 # Builds the static site from the synced data and deploys it to GitHub Pages:
-# on every push to main, after each data sync (called by sync.yaml, because
-# pushes made with GITHUB_TOKEN do not trigger workflows), or manually.
+# on every push to main (including merged sync PRs), when called by another
+# workflow, or manually.
 #
 # One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
 name: Deploy to GitHub Pages

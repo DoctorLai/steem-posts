@@ -17,6 +17,13 @@ The project is not published as a package, so versions are dates
   on the posts and comments listings. Threads are only added when the public
   site URL is known.
 
+### Fixed
+
+- Daily sync no longer pushes to protected `main`. It creates or updates one
+  PR from `automation/steem-sync`, skips unchanged data and deploys only after
+  the PR is merged. Later runs reuse the branch and PR instead of creating
+  duplicates.
+
 ## [2026.12.8] - 2026-12-08
 
 A rewrite of the project as a sync service plus a static site generator.

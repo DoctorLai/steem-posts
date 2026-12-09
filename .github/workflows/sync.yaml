@@ -1,5 +1,5 @@
-# Fetches new and edited posts/comments from the Steem blockchain, commits them
-# to the repository and redeploys the site.
+# Fetches new and edited posts/comments from the Steem blockchain and opens or
+# updates a pull request. Merging it into main deploys the site.
 #
 # Accounts come from config.json ("accounts"), overridden by the optional
 # repository variable STEEM_ACCOUNTS (Settings → Secrets and variables →
@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: steem-sync
@@ -34,15 +35,11 @@ jobs:
     name: Sync
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    outputs:
-      changed: ${{ steps.commit.outputs.changed }}
-      sha: ${{ steps.commit.outputs.sha }}
-      custom-token: ${{ steps.commit.outputs.custom-token }}
     steps:
       - uses: actions/checkout@v7
         with:
-          # Optional: a token allowed to push to a protected main branch
-          # (see "Protected main branch" in the README). Defaults to GITHUB_TOKEN.
+          ref: main
+          # Optional: a token that also triggers CI on the sync PR.
           token: ${{ secrets.SYNC_TOKEN || github.token }}
 
       - uses: actions/setup-node@v7
@@ -54,7 +51,7 @@ jobs:
 
       - name: Sync posts and comments
         id: sync
-        # Keep going so that accounts which did sync are still committed.
+        # Keep going so that accounts which did sync are still included in the PR.
         continue-on-error: true
         env:
           STEEM_ACCOUNTS: ${{ inputs.accounts || vars.STEEM_ACCOUNTS }}
@@ -67,48 +64,27 @@ jobs:
             npm run sync
           fi
 
-      - name: Commit and push changes
-        id: commit
-        env:
-          SUMMARY: ${{ steps.sync.outputs.summary }}
-          CUSTOM_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
-        run: |
-          echo "custom-token=${CUSTOM_TOKEN}" >> "$GITHUB_OUTPUT"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit --quiet --message "sync: ${SUMMARY:-update Steem archive}"
-          pushed=false
-          for attempt in 1 2 3; do
-            if git push origin "HEAD:${GITHUB_REF_NAME}"; then pushed=true; break; fi
-            echo "Push rejected (attempt ${attempt}); rebasing onto the latest ${GITHUB_REF_NAME}."
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-          done
-          if [ "$pushed" != true ]; then echo "::error::Could not push the sync commit."; exit 1; fi
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Create or update sync pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.SYNC_TOKEN || github.token }}
+          base: main
+          # Reuse one branch so later runs update the same PR instead of duplicating it.
+          branch: automation/steem-sync
+          delete-branch: true
+          author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+          commit-message: "sync: ${{ steps.sync.outputs.summary || 'update Steem archive' }}"
+          title: 'sync: update Steem archive'
+          body: |
+            Automated update of the Steem archive.
+
+            ${{ steps.sync.outputs.summary || 'See the sync workflow logs for details.' }}
+
+            Later sync runs update this pull request in place. Merge it into `main`
+            to deploy the updated archive to GitHub Pages.
 
       - name: Report sync errors
         if: steps.sync.outcome == 'failure'
         run: |
           echo "::error::Syncing failed for at least one account; see the 'Sync posts and comments' step log."
           exit 1
-
-  # Pushes made with GITHUB_TOKEN do not trigger other workflows, so deploy here.
-  # (A push made with SYNC_TOKEN triggers deploy.yaml by itself.)
-  deploy:
-    name: Deploy
-    needs: sync
-    if: ${{ !cancelled() && needs.sync.outputs.changed == 'true' && needs.sync.outputs.custom-token != 'true' }}
-    uses: ./.github/workflows/deploy.yaml
-    with:
-      ref: ${{ needs.sync.outputs.sha }}
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
