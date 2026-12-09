@@ -56,7 +56,9 @@ steem-posts has two parts, and the most relevant classes of issues are:
 The GitHub Actions workflows request only the permissions they need:
 `ci.yaml` only reads the repository, `coverage.yaml` can also comment on pull
 requests, `sync.yaml` and `languages.yaml` have `contents: write` to commit
-synced data and to publish the badge to the `badges` branch, and `deploy.yaml`
-(also called by `sync.yaml`) has the `pages: write` and `id-token: write`
-permissions that GitHub Pages deployments require. Dependencies are kept up to
-date by Dependabot.
+synced data to the `automation/steem-sync` branch and to publish the badge to
+the `badges` branch. `sync.yaml` also has `pull-requests: write` to create or
+update its PR without bypassing protection on `main`. `deploy.yaml` has the
+`pages: write` and `id-token: write` permissions that GitHub Pages deployments
+require, and runs after changes are merged into `main`. Dependencies are kept
+up to date by Dependabot.

@@ -32,7 +32,7 @@
 
 Archive the **posts and comments** of any Steem accounts into this repository,
 and publish them as a fast, paginated, multilingual **static website** on
-GitHub Pages — updated automatically every day.
+GitHub Pages — with archive updates proposed automatically every day.
 
 **Live archive:** <https://doctorlai.github.io/steem-posts/@justyy/posts> ·
 <https://doctorlai.github.io/steem-posts/@justyy/comments>
@@ -60,8 +60,8 @@ GitHub Pages — updated automatically every day.
   counts on the listings (optional, `site.disqus`).
 - **🏷️ Version in the footer** — `Version: 2026-12-08 (7712d43)`: the date and
   commit of the deployed build.
-- **🤖 Fully automated** — GitHub Actions test every change, sync daily
-  (configurable), commit the new data and redeploy the site.
+- **🤖 Automated updates** — GitHub Actions test every change, sync daily
+  (configurable), open or update a data PR and redeploy the site when it merges.
 - **🔒 Privacy-friendly** — no analytics or tracking of its own; Disqus
   comments load only when you scroll to them (see [PRIVACY.md](PRIVACY.md)).
 
@@ -98,34 +98,47 @@ One-time setup:
    **or** set the repository variable `STEEM_ACCOUNTS` (e.g. `justyy, ned`) under
    _Settings → Secrets and variables → Actions → Variables_. The variable wins
    over the file.
-3. **Run the first sync:** _Actions → Sync Steem posts → Run workflow_. The first
+3. **Allow sync PRs:** under _Settings → Actions → General → Workflow
+   permissions_, enable **Allow GitHub Actions to create and approve pull
+   requests**.
+4. **Run the first sync:** _Actions → Sync Steem posts → Run workflow_. The first
    run downloads the full history (a minute or two for ~16,000 posts and
-   comments), commits it and deploys the site.
-4. Visit `https://<user>.github.io/<repo>/@<account>/posts`.
+   comments) and opens a pull request. Review and merge it to deploy the site.
+5. Visit `https://<user>.github.io/<repo>/@<account>/posts`.
 
-From then on, the **Sync Steem posts** workflow runs every day, commits only
-what changed and redeploys. Every push to `main` (code, config or data) also
-rebuilds and redeploys the site.
+From then on, the **Sync Steem posts** workflow runs every day and proposes only
+what changed in a pull request. Later runs update the same open PR; no PR is
+created when the archive matches `main`. Every push to `main` (including a
+merged sync PR) rebuilds and redeploys the site.
 
-> The workflows request the permissions they need (`contents: write` for the
-> sync commit, `pages: write` + `id-token: write` for deploying). If your
-> organization forces read-only workflow tokens, allow write access under
+> The workflows request the permissions they need (`contents: write` +
+> `pull-requests: write` for sync PRs, `pages: write` + `id-token: write` for
+> deploying). If your organization forces read-only workflow tokens, allow write access under
 > _Settings → Actions → General → Workflow permissions_.
 
 ### Protected main branch
 
-The sync commits new data to `main` with the workflow's `GITHUB_TOKEN`, which
-cannot bypass branch protection or rulesets. If `main` requires pull requests:
+The sync workflow never pushes directly to `main`. It creates or updates one PR
+from **`automation/steem-sync`** to **`main`**, so branch protection and rulesets
+still apply. Scheduled and manual runs are serialized to avoid competing
+updates. If the changes have already reached `main`, the workflow closes an
+unnecessary sync PR and removes its branch.
 
-1. Create a fine-grained personal access token (or a GitHub App token) for an
-   account that is allowed to bypass the protection, with **Contents: Read and
-   write** access to this repository.
+By default, it uses `GITHUB_TOKEN`. PRs created or updated with this token
+**do not trigger other workflows**, including CI and coverage checks. If `main`
+requires those checks, either close and reopen the PR manually to trigger them,
+or configure **`SYNC_TOKEN`**:
+
+1. Create a fine-grained personal access token (or a GitHub App token) with
+   **Contents: Read and write** and **Pull requests: Read and write** access to
+   this repository. It does **not** need permission to bypass protection.
 2. Save it as the repository secret **`SYNC_TOKEN`** (_Settings → Secrets and
    variables → Actions_).
 
-The sync workflow then checks out and pushes with that token; its push triggers
-the deployment automatically. The JavaScript badge never touches `main` — it is
-published to the separate `badges` branch.
+The workflow uses that token for both the branch and PR, so new PRs and later
+updates trigger checks automatically. Deployment runs after the PR is merged
+into `main`. The JavaScript badge never touches `main` — it is published to the
+separate `badges` branch.
 
 ## Syncing
 
@@ -258,13 +271,13 @@ configuration.
 
 ## Automation (GitHub Actions)
 
-| Workflow                                             | When                                           | What                                                            |
-| ---------------------------------------------------- | ---------------------------------------------- | --------------------------------------------------------------- |
-| [`ci.yaml`](.github/workflows/ci.yaml)               | every push and pull request                    | format check, lint, tests on Node 22 & 24, build                |
-| [`coverage.yaml`](.github/workflows/coverage.yaml)   | pull requests and pushes to `main`             | tests with coverage (min. 80%) and a coverage comment on the PR |
-| [`deploy.yaml`](.github/workflows/deploy.yaml)       | pushes to `main`, after each sync, or manually | build the site with the Pages URL and deploy to GitHub Pages    |
-| [`sync.yaml`](.github/workflows/sync.yaml)           | daily at 03:17 UTC, or manually                | sync, commit `posts/` changes, deploy                           |
-| [`languages.yaml`](.github/workflows/languages.yaml) | pushes to `main` and weekly                    | publish the JavaScript share badge to the `badges` branch       |
+| Workflow                                             | When                                          | What                                                            |
+| ---------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------- |
+| [`ci.yaml`](.github/workflows/ci.yaml)               | every push and pull request                   | format check, lint, tests on Node 22 & 24, build                |
+| [`coverage.yaml`](.github/workflows/coverage.yaml)   | pull requests and pushes to `main`            | tests with coverage (min. 80%) and a coverage comment on the PR |
+| [`deploy.yaml`](.github/workflows/deploy.yaml)       | pushes to `main`, reusable calls, or manually | build the site with the Pages URL and deploy to GitHub Pages    |
+| [`sync.yaml`](.github/workflows/sync.yaml)           | daily at 03:17 UTC, or manually               | sync and create or update one PR with archive changes           |
+| [`languages.yaml`](.github/workflows/languages.yaml) | pushes to `main` and weekly                   | publish the JavaScript share badge to the `badges` branch       |
 
 - **Change the schedule** by editing the `cron` line in
   [`sync.yaml`](.github/workflows/sync.yaml) (UTC), e.g. `'0 */6 * * *'` (every
