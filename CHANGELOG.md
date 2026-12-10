@@ -23,6 +23,10 @@ The project is not published as a package, so versions are dates
   Incremental syncs re-check posts and comments from the last two weeks. This
   covers the 7-day payout window and one week after it, so later votes and
   replies are also picked up.
+- RPC nodes that serve the post and comment listing APIs are tried first. On
+  2026-12-10, `api.justyy.com`, `api.steemyy.com` and `steemd.steemworld.org`
+  answered account and content lookups but returned errors for listings, so
+  they moved to the end of `config.json` and the built-in defaults.
 
 ### Fixed
 
@@ -30,6 +34,11 @@ The project is not published as a package, so versions are dates
   PR from `automation/steem-sync`, skips unchanged data and deploys only after
   the PR is merged. Later runs reuse the branch and PR instead of creating
   duplicates.
+
+### Security
+
+- Third-party GitHub Actions are pinned to full commit SHAs. The sync workflow
+  no longer keeps its token in `.git/config` while `npm ci` and the sync run.
 
 ## [2026.12.8] - 2026-12-08
 

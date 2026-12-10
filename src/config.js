@@ -10,13 +10,22 @@ import {
 /** Content types that can be synced, in display order. */
 export const CONTENT_TYPES = Object.freeze(['posts', 'comments']);
 
-/** Public Steem RPC nodes tried in order (with failover) when none are configured. */
+/**
+ * Public Steem RPC nodes tried in order (with failover) when none are
+ * configured. Nodes that also serve the post and comment listing APIs come
+ * first; the last two only answered account and content lookups when checked.
+ */
 export const DEFAULT_NODES = Object.freeze([
   'https://api.steemit.com',
-  'https://api.justyy.com',
-  'https://steemd.steemworld.org',
-  'https://api.moecki.online',
   'https://api.steem.fans',
+  'https://api2.justyy.com',
+  'https://api3.justyy.com',
+  'https://steem.justyy.com',
+  'https://api.steemyy.com',
+  'https://api2.steemyy.com',
+  'https://steem.senior.workers.dev',
+  'https://steemd.steemworld.org',
+  'https://api.justyy.com',
 ]);
 
 export const DEFAULT_CONFIG_FILE = 'config.json';

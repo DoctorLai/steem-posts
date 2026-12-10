@@ -32,7 +32,7 @@ jobs:
       # Published to a dedicated `badges` branch so `main` (which may be
       # protected) never receives generated commits.
       - name: Publish the badge to the badges branch
-        uses: peaceiris/actions-gh-pages@v4
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
         with:
           github_token: ${{ github.token }}
           publish_dir: ./out

@@ -268,8 +268,8 @@ configuration.
   `sitemap.xml` and the Disqus threads.
 - Pages work without JavaScript; the language, theme and search controls
   appear when it is available.
-- Rendering uses all CPU cores (up to 8): ~16,000 items build in well under a
-  minute.
+- Rendering uses all CPU cores (up to 8): the ~33,000 items in this repository
+  build in under a minute.
 
 ## Automation (GitHub Actions)
 
@@ -289,14 +289,14 @@ configuration.
   `accounts` list and a `full` checkbox.
 - **Repository variables** (optional): `STEEM_ACCOUNTS` overrides the accounts,
   `STEEM_NODES` overrides the RPC nodes. **Secret** (optional): `SYNC_TOKEN`
-  for a [protected main branch](#protected-main-branch).
+  lets sync PRs trigger CI (see [Protected main branch](#protected-main-branch)).
 - Sync commits are authored by `github-actions[bot]` with a summary such as
   `sync: @justyy: +1 posts, +3 comments, 2 updated`; the run's job summary shows
   a table.
 - GitHub disables scheduled workflows in public repositories after 60 days
   without activity. The periodic full sync records its date in `account.json`,
-  which normally produces a commit at least weekly; if the schedule ever gets
-  disabled, re-enable it in the Actions tab.
+  so the sync PR changes at least weekly, and merging it adds a commit to
+  `main`. If the schedule ever gets disabled, re-enable it in the Actions tab.
 
 ### Running the sync elsewhere
 
