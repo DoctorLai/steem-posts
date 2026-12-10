@@ -165,8 +165,10 @@ environment variable (comma/space separated) → `"accounts"` in `config.json`.
 
 **Full vs. incremental.** The first sync of an account walks its entire
 history (newest first). Later syncs are _incremental_: they fetch new items and
-re-check everything created within `sync.lookbackDays` (default 7) of the newest
+re-check everything created within `sync.lookbackDays` (default 14) of the newest
 stored item, which picks up edits, votes, replies and payouts of recent posts.
+Steem pays out 7 days after creation, so the 14-day window also catches votes
+and replies in the week after payout.
 Every `sync.fullSyncIntervalDays` (default 7) a full sync runs automatically to
 catch edits of old posts. If a full sync is interrupted, the next run does a
 full sync again, keeping what was already saved. Files are only rewritten when
@@ -266,8 +268,8 @@ configuration.
   `sitemap.xml` and the Disqus threads.
 - Pages work without JavaScript; the language, theme and search controls
   appear when it is available.
-- Rendering uses all CPU cores (up to 8): ~16,000 items build in well under a
-  minute.
+- Rendering uses all CPU cores (up to 8): the ~33,000 items in this repository
+  build in under a minute.
 
 ## Automation (GitHub Actions)
 
@@ -287,14 +289,14 @@ configuration.
   `accounts` list and a `full` checkbox.
 - **Repository variables** (optional): `STEEM_ACCOUNTS` overrides the accounts,
   `STEEM_NODES` overrides the RPC nodes. **Secret** (optional): `SYNC_TOKEN`
-  for a [protected main branch](#protected-main-branch).
+  lets sync PRs trigger CI (see [Protected main branch](#protected-main-branch)).
 - Sync commits are authored by `github-actions[bot]` with a summary such as
   `sync: @justyy: +1 posts, +3 comments, 2 updated`; the run's job summary shows
   a table.
 - GitHub disables scheduled workflows in public repositories after 60 days
   without activity. The periodic full sync records its date in `account.json`,
-  which normally produces a commit at least weekly; if the schedule ever gets
-  disabled, re-enable it in the Actions tab.
+  so the sync PR changes at least weekly, and merging it adds a commit to
+  `main`. If the schedule ever gets disabled, re-enable it in the Actions tab.
 
 ### Running the sync elsewhere
 
@@ -315,7 +317,7 @@ All keys of [`config.json`](config.json) are optional.
 | `dataDir`                         | `"posts"`               | Data directory (relative to the config file).                                                      |
 | `nodes`                           | public Steem nodes      | RPC endpoints, tried in order with failover.                                                       |
 | `sync.types`                      | `["posts", "comments"]` | Content types to sync.                                                                             |
-| `sync.lookbackDays`               | `7`                     | Incremental syncs re-check items created this many days before the newest stored item.             |
+| `sync.lookbackDays`               | `14`                    | Incremental syncs re-check items created this many days before the newest stored item.             |
 | `sync.fullSyncIntervalDays`       | `7`                     | Run a full sync automatically after this many days (`0` = never).                                  |
 | `sync.batchSize`                  | `100`                   | Items per API request (2–100).                                                                     |
 | `sync.timeoutMs`                  | `30000`                 | Per-request timeout.                                                                               |

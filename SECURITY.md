@@ -60,5 +60,7 @@ synced data to the `automation/steem-sync` branch and to publish the badge to
 the `badges` branch. `sync.yaml` also has `pull-requests: write` to create or
 update its PR without bypassing protection on `main`. `deploy.yaml` has the
 `pages: write` and `id-token: write` permissions that GitHub Pages deployments
-require, and runs after changes are merged into `main`. Dependencies are kept
-up to date by Dependabot.
+require, and runs after changes are merged into `main`. Third-party actions
+are pinned to full commit SHAs, and the sync job doesn't keep its token in
+`.git/config` while `npm ci` and the sync run. Dependencies and pinned actions
+are kept up to date by Dependabot.
