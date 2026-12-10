@@ -52,6 +52,8 @@
     "frontend": "https://steemit.com",
     "repoUrl": "",
     "branch": "main",
-    "disqus": "steem-posts"
+    "disqus": "steem-posts",
+    "adsenseEnabled": true,
+    "adsenseClient": "ca-pub-5311181282559050"
   }
 }

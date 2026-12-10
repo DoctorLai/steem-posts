@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-10_
 
 This policy covers the steem-posts tools in this repository and the static
 archive websites they generate (for example
@@ -9,12 +9,15 @@ archive websites they generate (for example
 ## The Short Version
 
 - The archive contains only **public data from the Steem blockchain**.
-- The archive itself has **no accounts, no cookies, no analytics and no
-  tracking**.
+- The archive itself has **no accounts, no first-party cookies and no
+  first-party analytics or tracking**.
 - **Comments are provided by Disqus**, a third-party service with its own
   privacy policy. It is contacted when you scroll to the comments of a post
   and, for comment counts, when you open a list of posts or comments — see
   [Comments (Disqus)](#comments-disqus).
+- **Advertising uses Google AdSense** when enabled. Google is contacted on
+  each page and may use cookies or similar technologies — see
+  [Advertising (Google AdSense)](#advertising-google-adsense).
 - Your language and theme choices are stored **only in your browser**.
 - Images and embedded videos are loaded **directly from their original hosts**,
   which can see your IP address.
@@ -70,6 +73,24 @@ for advertising. Commenting requires a Disqus account or a guest name and
 email address. Disqus processes this data under its own
 [privacy policy](https://disqus.com/privacy-policy/); the archive itself does
 not receive or store any of it.
+
+## Advertising (Google AdSense)
+
+The included site configuration enables Google AdSense Auto ads. Site owners
+can disable it by setting `site.adsenseEnabled` to `false`, then rebuilding
+and redeploying the site. When disabled, the AdSense loader is not included.
+
+When enabled, every HTML page loads Google's advertising script from
+`pagead2.googlesyndication.com`. Google may receive your IP address, browser
+and device details, and the URL of the page you are reading. It may use
+cookies or similar technologies for ad delivery, measurement and
+personalization, subject to its settings and applicable consent choices.
+See [Google's advertising privacy information](https://policies.google.com/technologies/ads)
+and [Google's Privacy Policy](https://policies.google.com/privacy).
+
+Site owners are responsible for meeting Google's approval and consent
+requirements, including configuring a consent manager where required. The
+AdSense switch does not itself collect consent.
 
 ## Hosting
 

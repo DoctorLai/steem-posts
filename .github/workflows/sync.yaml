@@ -10,7 +10,7 @@ on:
   schedule:
     # Daily at 03:17 UTC. Change the cron expression to sync more or less often,
     # e.g. '0 */6 * * *' for every 6 hours or '17 3 * * 1' for weekly (Mondays).
-    - cron: '17 3 * * *'
+    - cron: '17 19 * * *'
   workflow_dispatch:
     inputs:
       accounts:
