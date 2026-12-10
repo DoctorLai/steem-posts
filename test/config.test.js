@@ -65,6 +65,50 @@ test('derives the repository URL from GitHub Actions environment variables', asy
   assert.equal(config.site.repoUrl, 'https://github.com/owner/repo');
 });
 
+test('loads AdSense settings and preserves the client ID when ads are disabled', async () => {
+  const cwd = await tempDir('config');
+  await fs.writeFile(
+    path.join(cwd, 'config.json'),
+    JSON.stringify({
+      site: {
+        adsenseEnabled: true,
+        adsenseClient: ' ca-pub-5311181282559050 ',
+      },
+    })
+  );
+  const { config, warnings } = await loadConfig({ cwd, env: {} });
+  assert.deepEqual(warnings, []);
+  assert.equal(config.site.adsenseEnabled, true);
+  assert.equal(config.site.adsenseClient, 'ca-pub-5311181282559050');
+
+  const disabled = await loadConfig({
+    cwd,
+    env: {},
+    overrides: { site: { adsenseEnabled: false } },
+  });
+  assert.equal(disabled.config.site.adsenseEnabled, false);
+  assert.equal(disabled.config.site.adsenseClient, config.site.adsenseClient);
+});
+
+test('rejects invalid AdSense settings', async () => {
+  const cwd = await tempDir('config');
+  for (const [site, expected] of [
+    [{ adsenseEnabled: 'false' }, /"site\.adsenseEnabled" must be a boolean/],
+    [{ adsenseEnabled: null }, /"site\.adsenseEnabled" must be a boolean/],
+    [{ adsenseEnabled: true }, /"site\.adsenseClient"/],
+    [{ adsenseClient: 'ca-pub-123' }, /"site\.adsenseClient"/],
+    [
+      { adsenseClient: 'ca-pub-5311181282559050&other=1' },
+      /"site\.adsenseClient"/,
+    ],
+  ]) {
+    await assert.rejects(
+      loadConfig({ cwd, env: {}, overrides: { site } }),
+      expected
+    );
+  }
+});
+
 test('reports invalid values and unknown keys clearly', async () => {
   const dir = await tempDir('config');
   const file = path.join(dir, 'config.json');

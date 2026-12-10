@@ -146,6 +146,7 @@ test('builds paginated listings, item pages and the landing page', async () => {
   );
 
   const home = await read(config, 'index.html');
+  assert.doesNotMatch(home, /adsbygoogle|googlesyndication/);
   assert.match(home, /<html lang="en" dir="ltr">/);
   assert.match(
     home,
@@ -215,6 +216,41 @@ test('builds paginated listings, item pages and the landing page', async () => {
     newest,
     /href="https:\/\/github.com\/o\/r\/blob\/main\/posts\/alice\/posts\/2020\/01\/p5.md"/
   );
+});
+
+test('controls AdSense in every HTML page head with the site-wide switch', async () => {
+  const { config } = await fixture({
+    site: {
+      adsenseEnabled: true,
+      adsenseClient: 'ca-pub-5311181282559050',
+    },
+  });
+  const script =
+    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5311181282559050" crossorigin="anonymous"></script>';
+  for (const adsenseEnabled of [true, false]) {
+    await buildSite({
+      config: { ...config, site: { ...config.site, adsenseEnabled } },
+      now: NOW,
+      threads: 1,
+      version: VERSION,
+    });
+    const files = await fs.readdir(config.site.outDir, { recursive: true });
+    for (const file of files.filter((file) => file.endsWith('.html'))) {
+      const page = await read(config, file);
+      if (adsenseEnabled) {
+        const head = page.match(/<head>([\s\S]*?)<\/head>/);
+        assert.ok(head, `${file} has a head`);
+        assert.ok(head[1].includes(script), `${file}: AdSense is in the head`);
+        assert.equal(
+          (page.match(/adsbygoogle\.js/g) ?? []).length,
+          1,
+          `${file}: AdSense loads once`
+        );
+      } else {
+        assert.doesNotMatch(page, /adsbygoogle|googlesyndication/, file);
+      }
+    }
+  }
 });
 
 test('comment pages link their context locally when archived, externally otherwise', async () => {

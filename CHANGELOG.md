@@ -16,6 +16,10 @@ The project is not published as a package, so versions are dates
   into view and reloads when the light/dark theme changes, plus comment counts
   on the posts and comments listings. Threads are only added when the public
   site URL is known.
+- **Google AdSense toggle** (`site.adsenseEnabled` + `site.adsenseClient`):
+  when enabled, the AdSense loader is added once inside `<head>` on every HTML
+  page (home, listings, item pages, redirects and 404); when disabled, it is
+  not included.
 
 ### Changed
 
@@ -27,6 +31,8 @@ The project is not published as a package, so versions are dates
   2026-12-10, `api.justyy.com`, `api.steemyy.com` and `steemd.steemworld.org`
   answered account and content lookups but returned errors for listings, so
   they moved to the end of `config.json` and the built-in defaults.
+- Privacy docs now describe AdSense as an optional third-party advertising
+  integration and clarify consent responsibilities for site owners.
 
 ### Fixed
 

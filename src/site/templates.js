@@ -123,6 +123,12 @@ function versionInfo(ctx) {
   return html`<span class="version">${t(ctx, 'version')} ${version.date}${commit}</span>`;
 }
 
+function adsenseScript(site) {
+  return site.adsenseEnabled
+    ? html`<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsenseClient}" crossorigin="anonymous"></script>\n`
+    : '';
+}
+
 /**
  * Wraps page content in the common HTML document.
  *
@@ -163,7 +169,7 @@ ${description ? html`<meta property="og:description" content="${description}">\n
 <script>${raw(BOOT_SCRIPT)}</script>
 <link rel="stylesheet" href="${ctx.root}assets/style.css?v=${ctx.assetVersion}">
 <script type="module" src="${ctx.root}assets/app.js?v=${ctx.assetVersion}"></script>
-${head}</head>
+${adsenseScript(site)}${head}</head>
 <body>
 <header class="site-header"><div class="container header-inner">
 <a class="brand" href="${ctx.root}">${site.title}</a>
@@ -522,7 +528,7 @@ export function redirectPage(ctx, target) {
 <meta http-equiv="refresh" content="0; url=${target}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${target}">
-</head>
+${adsenseScript(ctx.site)}</head>
 <body><p><a href="${target}">${target}</a></p></body>
 </html>
 `;

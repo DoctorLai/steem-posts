@@ -62,8 +62,9 @@ GitHub Pages — with archive updates proposed automatically every day.
   commit of the deployed build.
 - **🤖 Automated updates** — GitHub Actions test every change, sync daily
   (configurable), open or update a data PR and redeploy the site when it merges.
-- **🔒 Privacy-friendly** — no analytics or tracking of its own; Disqus
-  comments load only when you scroll to them (see [PRIVACY.md](PRIVACY.md)).
+- **🔒 Privacy** — language and theme preferences stay in your browser;
+  optional Disqus and AdSense use third-party services (see
+  [PRIVACY.md](PRIVACY.md)).
 
 ```text
  Steem RPC nodes ──npm run sync──▶ posts/<account>/{posts,comments}/YYYY/MM/<permlink>.md
@@ -261,6 +262,16 @@ configuration.
   so they are only added when it is known (`site.baseUrl` or `--base-url`,
   which the deploy workflow sets) — `npm run preview` shows them only with
   `npm run build -- --base-url <public URL>`.
+- **Ads** use Google AdSense Auto ads when `site.adsenseEnabled` is `true`
+  and `site.adsenseClient` is your `ca-pub-` client ID. The loader is added
+  once inside `<head>` on every HTML page, including the home page, listings,
+  posts and comments. The included config enables client
+  `ca-pub-5311181282559050`; set `site.adsenseEnabled` to `false` and rebuild
+  and redeploy to turn it off without removing the client ID. Configs that
+  omit these settings do not load AdSense. Enable Auto ads for the site in
+  AdSense as well; Google controls ad placement and eligibility. Review
+  Google's approval and consent requirements before serving ads; this
+  switch does not implement a consent manager. See [PRIVACY.md](PRIVACY.md).
 - **Preferences** (language, theme) are stored in `localStorage` under the
   `steem-posts:` prefix — see [PRIVACY.md](PRIVACY.md).
 - All links are relative, so the site works under any base path. `--base-url`
@@ -331,6 +342,8 @@ All keys of [`config.json`](config.json) are optional.
 | `site.repoUrl`                    | auto on GitHub Actions  | Repository URL for "Markdown source" and version links.                                            |
 | `site.branch`                     | `"main"`                | Branch used in "Markdown source" links.                                                            |
 | `site.disqus`                     | `""`                    | Disqus shortname for comments (e.g. `"steem-posts"`); empty turns comments off.                    |
+| `site.adsenseEnabled`             | `false`                 | Load Google AdSense on every HTML page. Set `false` and rebuild/redeploy to disable ads.           |
+| `site.adsenseClient`              | `""`                    | AdSense client ID (`ca-pub-` followed by 16 digits); required when ads are enabled.                |
 
 Environment variables: `STEEM_ACCOUNTS`, `STEEM_NODES`, `STEEM_POSTS_CONFIG`
 (config path).

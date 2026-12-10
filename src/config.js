@@ -53,11 +53,14 @@ const DEFAULTS = Object.freeze({
     branch: 'main',
     language: DEFAULT_LANGUAGE,
     disqus: '',
+    adsenseEnabled: false,
+    adsenseClient: '',
   }),
 });
 
 // Disqus shortnames become a host name (`<shortname>.disqus.com`).
 const DISQUS_SHORTNAME = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+const ADSENSE_CLIENT = /^ca-pub-\d{16}$/;
 
 const KNOWN_KEYS = {
   root: ['$schema', 'accounts', 'dataDir', 'nodes', 'sync', 'site'],
@@ -238,6 +241,14 @@ function validateConfig(raw, { baseDir, env }) {
     throw new ConfigError(
       `"site.disqus" must be a Disqus shortname (letters, digits and hyphens), got "${raw.site.disqus}"`
     );
+  const adsenseEnabled = raw.site.adsenseEnabled;
+  if (typeof adsenseEnabled !== 'boolean')
+    throw new ConfigError('"site.adsenseEnabled" must be a boolean');
+  const adsenseClient = String(raw.site.adsenseClient ?? '').trim();
+  if ((adsenseEnabled || adsenseClient) && !ADSENSE_CLIENT.test(adsenseClient))
+    throw new ConfigError(
+      `"site.adsenseClient" must be an AdSense client ID like "ca-pub-1234567890123456", got "${raw.site.adsenseClient}"`
+    );
 
   const site = {
     title: String(raw.site.title ?? DEFAULTS.site.title),
@@ -253,6 +264,8 @@ function validateConfig(raw, { baseDir, env }) {
     branch: String(raw.site.branch || DEFAULTS.site.branch),
     language,
     disqus,
+    adsenseEnabled,
+    adsenseClient,
   };
 
   return {
