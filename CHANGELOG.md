@@ -12,8 +12,8 @@ The project is not published as a package, so versions are dates
 ### Added
 
 - **Disqus comments** (`site.disqus`): a comment thread on every post and
-  comment page, identified by `@author/permlink`, that loads when it scrolls
-  into view and reloads when the light/dark theme changes, plus comment counts
+  comment page, identified by `@author/permlink`, that loads as it approaches
+  the viewport and reloads when the light/dark theme changes, plus comment counts
   on the posts and comments listings. Threads are only added when the public
   site URL is known.
 - **Google AdSense toggle** (`site.adsenseEnabled` + `site.adsenseClient`):
@@ -23,6 +23,7 @@ The project is not published as a package, so versions are dates
 
 ### Changed
 
+- The daily sync now runs at 19:17 UTC.
 - `sync.lookbackDays` now defaults to 14 (was 7), and `config.json` uses 14.
   Incremental syncs re-check posts and comments from the last two weeks. This
   covers the 7-day payout window and one week after it, so later votes and
@@ -36,6 +37,12 @@ The project is not published as a package, so versions are dates
 
 ### Fixed
 
+- Sync deduplicates by author and permlink. If a node repeats a full page or
+  the sync cannot recover a vanished page anchor, it reports failure instead
+  of treating partial history as complete.
+- AdSense rejects non-string client IDs instead of coercing arrays to strings.
+- Pages stages the site in the directory it uploads even when `site.outDir`
+  points elsewhere for local builds.
 - Daily sync no longer pushes to protected `main`. It creates or updates one
   PR from `automation/steem-sync`, skips unchanged data and deploys only after
   the PR is merged. Later runs reuse the branch and PR instead of creating

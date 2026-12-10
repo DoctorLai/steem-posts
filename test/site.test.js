@@ -219,14 +219,11 @@ test('builds paginated listings, item pages and the landing page', async () => {
 });
 
 test('controls AdSense in every HTML page head with the site-wide switch', async () => {
+  const client = 'ca-pub-1234567890123456';
   const { config } = await fixture({
-    site: {
-      adsenseEnabled: true,
-      adsenseClient: 'ca-pub-5311181282559050',
-    },
+    site: { adsenseEnabled: true, adsenseClient: client },
   });
-  const script =
-    '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5311181282559050" crossorigin="anonymous"></script>';
+  const script = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`;
   for (const adsenseEnabled of [true, false]) {
     await buildSite({
       config: { ...config, site: { ...config.site, adsenseEnabled } },

@@ -84,7 +84,10 @@ export async function* listAccountContent(
     if (page.length === 0 && start) {
       const index = previousPage.findIndex((item) => item?.permlink === start);
       const earlier = index > 0 ? previousPage[index - 1] : undefined;
-      if (!earlier || fallbacks >= MAX_START_FALLBACKS) return;
+      if (!earlier?.permlink || fallbacks >= MAX_START_FALLBACKS)
+        throw new Error(
+          `@${account} ${type}: could not resume pagination after page anchor "${start}" vanished`
+        );
       fallbacks++;
       logger.warn(
         `@${account} ${type}: page anchor "${start}" vanished, resuming from "${earlier.permlink}"`
@@ -95,9 +98,10 @@ export async function* listAccountContent(
 
     let fresh = 0;
     for (const item of page) {
-      if (!item || typeof item.permlink !== 'string' || seen.has(item.permlink))
-        continue;
-      seen.add(item.permlink);
+      if (!item || typeof item.permlink !== 'string') continue;
+      const key = `${item.author}/${item.permlink}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       fresh++;
       if (item.author !== account) {
         logger.warn(
@@ -124,10 +128,15 @@ export async function* listAccountContent(
       }
     }
 
-    if (page.length < batchSize || fresh === 0) return;
+    if (page.length < batchSize) return;
+    const next = page.at(-1)?.permlink;
+    if (!fresh || typeof next !== 'string' || !next)
+      throw new Error(
+        `@${account} ${type}: pagination did not advance from "${start}"`
+      );
     previousPage = page;
     fallbacks = 0;
-    start = page[page.length - 1].permlink;
+    start = next;
   }
 }
 

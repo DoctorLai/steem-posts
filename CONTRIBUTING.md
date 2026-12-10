@@ -22,7 +22,9 @@ participating you agree to uphold it.
 
 ## Getting Started
 
-You need **Node.js 22.12 or newer** (`.nvmrc` pins the major version).
+Use a current patch of Node.js 22 or 24, the two releases tested by CI.
+The CLI runs on Node 22.12, but the locked jsdom dependency for DOM tests
+requires at least 22.22.2 on Node 22 or 24.15.0 on Node 24.
 
 ```bash
 # 1. Fork and clone the repository
@@ -30,7 +32,7 @@ git clone https://github.com/<you>/steem-posts.git
 cd steem-posts
 
 # 2. Install dependencies
-nvm use        # optional, picks the Node.js version from .nvmrc
+nvm install    # optional, installs the current patch of the major in .nvmrc
 npm ci
 
 # 3. Sync a small account and preview the site
@@ -89,14 +91,14 @@ request — the archive data on `main` is maintained by the sync workflow.
 
 ## Testing
 
-- Tests use [Vitest](https://vitest.dev/) with `node:assert`. They never touch
-  the network: `test/helpers/steem.js` provides an in-memory Steem node (also
-  servable over HTTP) that reproduces hivemind's pagination quirks.
+- Tests use [Vitest](https://vitest.dev/) with `node:assert`. They do not
+  contact public Steem nodes: `test/helpers/steem.js` provides an in-memory
+  node, served over loopback HTTP for the CLI integration tests.
 - `*.dom.test.js` files run in [jsdom](https://github.com/jsdom/jsdom) and test
   the client script against real generated pages.
 - `npm run coverage` enforces at least **80%** line, statement, function and
-  branch coverage (configured in `vitest.config.js`). Pull requests get a
-  coverage report comment from the **Test Coverage** workflow.
+  branch coverage (configured in `vitest.config.js`). The **Test Coverage**
+  workflow posts a report on same-repository PRs; forks get read-only tokens.
 - Prefer tests that would fail without your change; avoid testing constants or
   framework behavior.
 

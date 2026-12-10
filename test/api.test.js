@@ -49,21 +49,22 @@ test('walks inclusive hivemind pagination without duplicates or gaps', async () 
   }
 });
 
-test('lists comments and skips items that do not belong to the account', async () => {
+test('a foreign comment does not hide an account comment with the same permlink', async () => {
   const comments = [
+    makeComment({ author: 'bob', permlink: 'c3', created: chainDate(4) }),
     makeComment({ permlink: 'c3', created: chainDate(3) }),
-    makeComment({ author: 'mallory', permlink: 'c2', created: chainDate(2) }),
+    makeComment({ permlink: 'c2', created: chainDate(2) }),
     makeComment({ permlink: 'c1', created: chainDate(1) }),
   ];
   const chain = createChain({
     alice: { account: makeAccount('alice'), posts: [], comments },
   });
   const items = await collect(
-    listAccountContent(chain.client, 'alice', 'comments', { batchSize: 2 })
+    listAccountContent(chain.client, 'alice', 'comments', { batchSize: 3 })
   );
   assert.deepEqual(
-    items.map((item) => item.permlink),
-    ['c3', 'c1']
+    items.map((item) => `${item.author}/${item.permlink}`),
+    ['alice/c3', 'alice/c2', 'alice/c1']
   );
   assert.equal(
     chain.calls[0].method,
@@ -87,6 +88,22 @@ test('re-anchors on an earlier item when the page anchor vanishes', async () => 
     items.map((item) => item.permlink),
     ['p7', 'p6', 'p5', 'p4', 'p3', 'p2', 'p1']
   );
+});
+
+test('rejects incomplete listings when the node repeats a full page or cannot resume', async () => {
+  const first = posts(8);
+  for (const [next, expected] of [
+    [first, /pagination did not advance/],
+    [[], /could not resume pagination/],
+  ]) {
+    const client = {
+      call: async (_method, [, start]) => (start ? next : first),
+    };
+    await assert.rejects(
+      collect(listAccountContent(client, 'alice', 'posts', { batchSize: 8 })),
+      expected
+    );
+  }
 });
 
 test('replaces stale listing rows with the chain copy, or skips them', async () => {

@@ -96,6 +96,10 @@ test('rejects invalid AdSense settings', async () => {
     [{ adsenseEnabled: 'false' }, /"site\.adsenseEnabled" must be a boolean/],
     [{ adsenseEnabled: null }, /"site\.adsenseEnabled" must be a boolean/],
     [{ adsenseEnabled: true }, /"site\.adsenseClient"/],
+    [
+      { adsenseEnabled: true, adsenseClient: ['ca-pub-1234567890123456'] },
+      /"site\.adsenseClient" must be a string/,
+    ],
     [{ adsenseClient: 'ca-pub-123' }, /"site\.adsenseClient"/],
     [
       { adsenseClient: 'ca-pub-5311181282559050&other=1' },
