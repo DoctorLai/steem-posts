@@ -17,6 +17,13 @@ The project is not published as a package, so versions are dates
   on the posts and comments listings. Threads are only added when the public
   site URL is known.
 
+### Changed
+
+- `sync.lookbackDays` now defaults to 14 (was 7), and `config.json` uses 14.
+  Incremental syncs re-check posts and comments from the last two weeks. This
+  covers the 7-day payout window and one week after it, so later votes and
+  replies are also picked up.
+
 ### Fixed
 
 - Daily sync no longer pushes to protected `main`. It creates or updates one

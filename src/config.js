@@ -27,7 +27,7 @@ const DEFAULTS = Object.freeze({
   nodes: DEFAULT_NODES,
   sync: Object.freeze({
     types: CONTENT_TYPES,
-    lookbackDays: 7,
+    lookbackDays: 14,
     fullSyncIntervalDays: 7,
     batchSize: 100,
     timeoutMs: 30000,

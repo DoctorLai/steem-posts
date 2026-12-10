@@ -165,8 +165,10 @@ environment variable (comma/space separated) → `"accounts"` in `config.json`.
 
 **Full vs. incremental.** The first sync of an account walks its entire
 history (newest first). Later syncs are _incremental_: they fetch new items and
-re-check everything created within `sync.lookbackDays` (default 7) of the newest
+re-check everything created within `sync.lookbackDays` (default 14) of the newest
 stored item, which picks up edits, votes, replies and payouts of recent posts.
+Steem pays out 7 days after creation, so the 14-day window also catches votes
+and replies in the week after payout.
 Every `sync.fullSyncIntervalDays` (default 7) a full sync runs automatically to
 catch edits of old posts. If a full sync is interrupted, the next run does a
 full sync again, keeping what was already saved. Files are only rewritten when
@@ -315,7 +317,7 @@ All keys of [`config.json`](config.json) are optional.
 | `dataDir`                         | `"posts"`               | Data directory (relative to the config file).                                                      |
 | `nodes`                           | public Steem nodes      | RPC endpoints, tried in order with failover.                                                       |
 | `sync.types`                      | `["posts", "comments"]` | Content types to sync.                                                                             |
-| `sync.lookbackDays`               | `7`                     | Incremental syncs re-check items created this many days before the newest stored item.             |
+| `sync.lookbackDays`               | `14`                    | Incremental syncs re-check items created this many days before the newest stored item.             |
 | `sync.fullSyncIntervalDays`       | `7`                     | Run a full sync automatically after this many days (`0` = never).                                  |
 | `sync.batchSize`                  | `100`                   | Items per API request (2–100).                                                                     |
 | `sync.timeoutMs`                  | `30000`                 | Per-request timeout.                                                                               |
