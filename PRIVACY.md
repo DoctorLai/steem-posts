@@ -9,11 +9,11 @@ archive websites they generate (for example
 ## The Short Version
 
 - The archive contains only **public data from the Steem blockchain**.
-- The archive itself has **no accounts, no first-party cookies and no
-  first-party analytics or tracking**.
+- The archive has no sign-in and its own code sets no cookies. Embedded
+  services may set cookies, including on the archive's domain.
 - **Comments are provided by Disqus**, a third-party service with its own
-  privacy policy. It is contacted when you scroll to the comments of a post
-  and, for comment counts, when you open a list of posts or comments — see
+  privacy policy. The thread can load before you scroll to it; comment counts
+  load on non-empty lists of posts and comments — see
   [Comments (Disqus)](#comments-disqus).
 - **Advertising uses Google AdSense** when enabled. Google is contacted on
   each page and may use cookies or similar technologies — see
@@ -40,8 +40,8 @@ The website remembers your preferences in your browser's `localStorage`:
 | `steem-posts:lang`  | The language you selected        |
 | `steem-posts:theme` | Your theme (auto / light / dark) |
 
-These values never leave your device. Clear them at any time through your
-browser's site data settings.
+The archive uses these values in your browser and does not send them to a
+server. Clear them through your browser's site data settings.
 
 ## Third-Party Content
 
@@ -61,10 +61,11 @@ To stay faithful to the original posts, the website does not copy images:
 The public site uses [Disqus](https://disqus.com/) for comments (site owners
 can turn it off by leaving `site.disqus` empty):
 
-- On **post and comment pages**, the Disqus thread is loaded from
-  `steem-posts.disqus.com` only when you scroll down to the comments; nothing
-  is sent to Disqus before that.
-- On **lists of posts or comments**, Disqus' small `count.js` script is loaded
+- On **post and comment pages**, the archive requests the thread from
+  `steem-posts.disqus.com` when it is within 600 pixels of the viewport.
+  On short pages, or in browsers without `IntersectionObserver`, this can
+  happen as soon as the page opens.
+- On **non-empty lists of posts or comments**, Disqus' `count.js` script is loaded
   to show how many comments each item has.
 
 Once loaded, Disqus can see your IP address, browser details and the page you
@@ -103,9 +104,9 @@ operational purposes; see the
 
 If you are the owner of an archived Steem account and would like it removed
 from this archive, please open an issue on
-[GitHub](https://github.com/DoctorLai/steem-posts/issues). The account folder
-will be deleted and the site rebuilt; note that the content remains on the
-Steem blockchain and in the git history.
+[GitHub](https://github.com/DoctorLai/steem-posts/issues). Removal means
+stopping future syncs for that account, deleting its archive folder, and
+redeploying the site. Its blockchain and git history are not erased.
 
 ## Changes
 

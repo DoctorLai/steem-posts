@@ -60,8 +60,8 @@ GitHub Pages — with archive updates proposed automatically every day.
   counts on the listings (optional, `site.disqus`).
 - **🏷️ Version in the footer** — `Version: 2026-12-08 (7712d43)`: the date and
   commit of the deployed build.
-- **🤖 Automated updates** — GitHub Actions test every change, sync daily
-  (configurable), open or update a data PR and redeploy the site when it merges.
+- **🤖 Automated updates** — GitHub Actions test pull requests and pushes to
+  `main`, sync daily, and deploy archive updates after the sync PR merges.
 - **🔒 Privacy** — language and theme preferences stay in your browser;
   optional Disqus and AdSense use third-party services (see
   [PRIVACY.md](PRIVACY.md)).
@@ -76,10 +76,11 @@ GitHub Pages — with archive updates proposed automatically every day.
 
 ## Quick Start
 
-Requires **Node.js 22.12 or newer**.
+The CLI requires **Node.js 22.12 or newer**. For the test suite, see
+[development requirements](CONTRIBUTING.md#getting-started).
 
 ```bash
-npm ci                         # install dependencies
+npm ci --omit=dev              # install the CLI dependencies
 npm run sync -- justyy         # sync one or more accounts: npm run sync -- justyy ned
 npm run build                  # generate the static site into _site/
 npm run serve                  # preview at http://127.0.0.1:8080/
@@ -125,19 +126,21 @@ still apply. Scheduled and manual runs are serialized to avoid competing
 updates. If the changes have already reached `main`, the workflow closes an
 unnecessary sync PR and removes its branch.
 
-By default, it uses `GITHUB_TOKEN`. PRs created or updated with this token
-**do not trigger other workflows**, including CI and coverage checks. If `main`
-requires those checks, either close and reopen the PR manually to trigger them,
-or configure **`SYNC_TOKEN`**:
+By default, it uses `GITHUB_TOKEN`. When the workflow opens or updates the PR,
+GitHub creates its CI and coverage runs in an **approval-required** state.
+A collaborator with write access can select **Approve workflows to run** on
+the PR. To run the checks without that approval, configure **`SYNC_TOKEN`**
+(see [GitHub's workflow trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)):
 
-1. Create a fine-grained personal access token (or a GitHub App token) with
+1. Create a fine-grained personal access token with
    **Contents: Read and write** and **Pull requests: Read and write** access to
    this repository. It does **not** need permission to bypass protection.
 2. Save it as the repository secret **`SYNC_TOKEN`** (_Settings → Secrets and
    variables → Actions_).
 
-The workflow uses that token for both the branch and PR, so new PRs and later
-updates trigger checks automatically. Deployment runs after the PR is merged
+If you use a GitHub App instead, generate an installation token in each run;
+[installation tokens expire after one hour](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app).
+Deployment runs after the PR is merged
 into `main`. The JavaScript badge never touches `main` — it is published to the
 separate `badges` branch.
 
@@ -177,12 +180,16 @@ their content changes, so commits stay small.
 
 **Reliability.** Requests go to the configured RPC nodes in order, sticking to
 a healthy node and failing over (with retries and backoff) on errors, timeouts
-or bad responses. Items that the hivemind index reports inconsistently are
-re-read from the chain. If one account fails (e.g. it does not exist), the
-others are still synced and the command exits with code 1.
+or bad responses. Items that the hivemind index reports with the wrong depth
+are re-read from the chain. If a node repeats a full page or pagination cannot
+resume after an item disappears, the account sync fails rather than marking
+partial history complete. The other accounts are still synced and the command
+exits with code 1.
 
 Posts and comments that disappear from the chain (deleted) are **kept** in the
-archive. To remove an account from the site, delete its folder under `posts/`.
+archive. To remove an account, take it out of `accounts` and `STEEM_ACCOUNTS`
+if set, delete its folder from the data directory, then rebuild and redeploy.
+Deleting just the folder lets the next sync recreate it.
 
 ### Data layout
 
@@ -257,11 +264,12 @@ configuration.
 - **Comments** come from [Disqus](https://disqus.com/) when `site.disqus` is
   set to your Disqus shortname (this archive uses `steem-posts`). Every post
   and comment page gets its own thread, identified by `@<author>/<permlink>`,
-  which loads when it scrolls into view and follows the light/dark theme;
+  which loads as it approaches the viewport and follows the light/dark theme;
   listing pages show each item's comment count. Threads need the public URL,
   so they are only added when it is known (`site.baseUrl` or `--base-url`,
-  which the deploy workflow sets) — `npm run preview` shows them only with
-  `npm run build -- --base-url <public URL>`.
+  which the deploy workflow sets). To preview threads locally, set `site.baseUrl`
+  before `npm run preview`, or run `npm run build -- --base-url <public URL>`
+  followed by `npm run serve`. Running `preview` would rebuild the site.
 - **Ads** use Google AdSense Auto ads when `site.adsenseEnabled` is `true`
   and `site.adsenseClient` is your `ca-pub-` client ID. The loader is added
   once inside `<head>` on every HTML page, including the home page, listings,
@@ -269,8 +277,10 @@ configuration.
   `ca-pub-5311181282559050`; set `site.adsenseEnabled` to `false` and rebuild
   and redeploy to turn it off without removing the client ID. Configs that
   omit these settings do not load AdSense. Enable Auto ads for the site in
-  AdSense as well; Google controls ad placement and eligibility. Review
-  Google's approval and consent requirements before serving ads; this
+  AdSense as well; loading the script does not make every page eligible for
+  ads. [Google's publisher policy](https://support.google.com/publisherpolicies/answer/11112688)
+  excludes error and navigation-only pages. Review Google's approval and
+  consent requirements before serving ads; this
   switch does not implement a consent manager. See [PRIVACY.md](PRIVACY.md).
 - **Preferences** (language, theme) are stored in `localStorage` under the
   `steem-posts:` prefix — see [PRIVACY.md](PRIVACY.md).
@@ -284,23 +294,23 @@ configuration.
 
 ## Automation (GitHub Actions)
 
-| Workflow                                             | When                                          | What                                                            |
-| ---------------------------------------------------- | --------------------------------------------- | --------------------------------------------------------------- |
-| [`ci.yaml`](.github/workflows/ci.yaml)               | every push and pull request                   | format check, lint, tests on Node 22 & 24, build                |
-| [`coverage.yaml`](.github/workflows/coverage.yaml)   | pull requests and pushes to `main`            | tests with coverage (min. 80%) and a coverage comment on the PR |
-| [`deploy.yaml`](.github/workflows/deploy.yaml)       | pushes to `main`, reusable calls, or manually | build the site with the Pages URL and deploy to GitHub Pages    |
-| [`sync.yaml`](.github/workflows/sync.yaml)           | daily at 03:17 UTC, or manually               | sync and create or update one PR with archive changes           |
-| [`languages.yaml`](.github/workflows/languages.yaml) | pushes to `main` and weekly                   | publish the JavaScript share badge to the `badges` branch       |
+| Workflow                                             | When                                          | What                                                         |
+| ---------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------ |
+| [`ci.yaml`](.github/workflows/ci.yaml)               | PRs, pushes to `main`, or manually            | format check, lint, tests on Node 22 & 24, build             |
+| [`coverage.yaml`](.github/workflows/coverage.yaml)   | pull requests and pushes to `main`            | tests with coverage (min. 80%); comments on same-repo PRs    |
+| [`deploy.yaml`](.github/workflows/deploy.yaml)       | pushes to `main`, reusable calls, or manually | build the site with the Pages URL and deploy to GitHub Pages |
+| [`sync.yaml`](.github/workflows/sync.yaml)           | daily at 19:17 UTC, or manually               | sync and create or update one PR with archive changes        |
+| [`languages.yaml`](.github/workflows/languages.yaml) | pushes to `main`, weekly, or manually         | publish the JavaScript share badge to the `badges` branch    |
 
 - **Change the schedule** by editing the `cron` line in
   [`sync.yaml`](.github/workflows/sync.yaml) (UTC), e.g. `'0 */6 * * *'` (every
-  6 hours) or `'17 3 * * 1'` (weekly). To pause syncing, disable the workflow in
+  6 hours) or `'17 19 * * 1'` (Monday at 19:17). To pause syncing, disable the workflow in
   the Actions tab.
 - **Manual runs** (_Actions → Sync Steem posts → Run workflow_) accept an
   `accounts` list and a `full` checkbox.
 - **Repository variables** (optional): `STEEM_ACCOUNTS` overrides the accounts,
   `STEEM_NODES` overrides the RPC nodes. **Secret** (optional): `SYNC_TOKEN`
-  lets sync PRs trigger CI (see [Protected main branch](#protected-main-branch)).
+  lets sync PR checks run without approval (see [Protected main branch](#protected-main-branch)).
 - Sync commits are authored by `github-actions[bot]` with a summary such as
   `sync: @justyy: +1 posts, +3 comments, 2 updated`; the run's job summary shows
   a table.
@@ -311,11 +321,10 @@ configuration.
 
 ### Running the sync elsewhere
 
-The sync is a plain CLI, so any scheduler works, e.g. a crontab entry on your
-own server:
+The sync is a plain CLI. To match the Actions schedule on a server set to UTC:
 
 ```cron
-17 3 * * *  cd /srv/steem-posts && npm run sync --silent && git add -A posts && git commit -qm "sync" && git push -q
+17 19 * * *  cd /srv/steem-posts && npm run sync --silent && git add -A posts && git commit -qm "sync" && git push -q
 ```
 
 ## Configuration Reference
@@ -334,7 +343,7 @@ All keys of [`config.json`](config.json) are optional.
 | `sync.timeoutMs`                  | `30000`                 | Per-request timeout.                                                                               |
 | `sync.retries`                    | `3`                     | Extra attempts after every node was tried once.                                                    |
 | `site.title` / `site.description` |                         | Shown on the landing page and in page titles.                                                      |
-| `site.outDir`                     | `"_site"`               | Build output directory.                                                                            |
+| `site.outDir`                     | `"_site"`               | Local build output. The Pages workflow stages its artifact in `_site` via `--out`.                 |
 | `site.pageSize`                   | `20`                    | Posts/comments per listing page.                                                                   |
 | `site.language`                   | `"en"`                  | Language the pages are rendered in (visitors can switch). One of the 25 codes in `src/site/lang/`. |
 | `site.baseUrl`                    | `""`                    | Public URL (set automatically on GitHub Pages via `--base-url`).                                   |
@@ -351,6 +360,7 @@ Environment variables: `STEEM_ACCOUNTS`, `STEEM_NODES`, `STEEM_POSTS_CONFIG`
 ## Development
 
 ```bash
+npm ci          # include the development dependencies
 npm run check   # everything CI checks: format, lint, tests with coverage (≥ 80%), build
 npm test        # tests only (Vitest; no network needed)
 npm run format:fix && npm run lint:fix   # fix formatting and lint issues
@@ -366,7 +376,7 @@ testing conventions and how to add a translation.
 - **"GitHub Pages is not enabled" warning** in the deploy job — set _Settings →
   Pages → Source_ to **GitHub Actions**, then re-run _Actions → Deploy to GitHub
   Pages_.
-- **The sync cannot push to `main`** — the branch is protected; see
+- **Required checks are waiting on a sync PR** — see
   [Protected main branch](#protected-main-branch).
 - **An edited old post is not updated** — it will be picked up by the next
   periodic full sync, or run `npm run sync -- <account> --full` (or the

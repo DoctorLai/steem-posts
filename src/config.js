@@ -244,7 +244,10 @@ function validateConfig(raw, { baseDir, env }) {
   const adsenseEnabled = raw.site.adsenseEnabled;
   if (typeof adsenseEnabled !== 'boolean')
     throw new ConfigError('"site.adsenseEnabled" must be a boolean');
-  const adsenseClient = String(raw.site.adsenseClient ?? '').trim();
+  const clientId = raw.site.adsenseClient ?? '';
+  if (typeof clientId !== 'string')
+    throw new ConfigError('"site.adsenseClient" must be a string');
+  const adsenseClient = clientId.trim();
   if ((adsenseEnabled || adsenseClient) && !ADSENSE_CLIENT.test(adsenseClient))
     throw new ConfigError(
       `"site.adsenseClient" must be an AdSense client ID like "ca-pub-1234567890123456", got "${raw.site.adsenseClient}"`

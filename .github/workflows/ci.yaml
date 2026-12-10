@@ -1,5 +1,5 @@
 # Checks formatting, lints, runs the tests on the supported Node.js versions and
-# builds the site from the committed data, for every push and pull request.
+# builds the site from the committed data on PRs, pushes to main, or manual runs.
 name: CI
 
 on:
