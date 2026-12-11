@@ -6,15 +6,17 @@ title: Backlog items of teaching kids videos - 18 months
 category: blog
 tags: [blog, videos, teaching, editing]
 created: '2026-12-08T08:05:18Z'
-updated: '2026-12-08T08:05:18Z'
+updated: '2026-12-08T19:39:03Z'
 url: /blog/@justyy/backlog-items-of-teaching-kids-videos-18-months
 app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmVVQufRR6eVzGh6V9jPDFgnU1kGD8xCi3V1yTL4V6neoa/819aed3515af73610ebd3989e5376fbf.jpg
 children: 0
-votes: 56
-payout: 13.658
+votes: 58
+payout: 13.967
 ---
+
+Reposted to [拖延症之剪辑一年半前的教娃视频](https://justyy.com/archives/73083)
 
 I finally found some time to edit a programming video recorded last summer, on 13 July 2025 (Day 714). My most recent programming video was Day 773, which means I'm currently 59 episodes behind in editing. Plenty of catching up to do!
 

@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmNjZVwW1m4X45j8GSinbbEDbEKY3ZaeakF1XbWSwntgei/image.png
 children: 2
-votes: 143
-payout: 12.536
+votes: 144
+payout: 12.388
 ---
 
 ## Tap 3 times. Get a £30 reward.

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmQMUkeuBdB8uBwWQCtAZ6mVZvFodqP6Ftf6dQZxXLiDmz/564bef03f0da4945db8ceb77ae8c4ff3.jpg
 children: 0
 votes: 142
-payout: 13.117
+payout: 12.721
 ---
 
 ## Crypto: All falling down :(

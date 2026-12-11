@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmb4igEvwuw9EK1QHQzPZCLJCWGXzgNcrHMGoKbs49Rhqe/02b0e209a1505868b1aedb850a0fd5e2.jpg
 children: 3
 votes: 162
-payout: 13.257
+payout: 12.792
 ---
 
 ## Kudos to Joybuy's Receipt/Image Recognition!

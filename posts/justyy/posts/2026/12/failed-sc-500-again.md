@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmcFHM1nd8Q3GspravM3ANFE4vo4TXVhZwUQZjdwGv42D1/image.png
 children: 0
 votes: 181
-payout: 13.594
+payout: 13.083
 ---
 
 ## Wow.. this exam is hard

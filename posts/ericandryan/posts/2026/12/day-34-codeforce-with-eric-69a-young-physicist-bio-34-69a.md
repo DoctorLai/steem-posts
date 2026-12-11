@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmXhMp6X52QqdmHGMQDW628WQ8E3HcQZWkZYPT31Ah1fQC/f8a7df7142bad40f42dc2df95ec4e503.jpg
 children: 0
 votes: 27
-payout: 12.6
+payout: 12.01
 ---
 
 ## Day 34 - Codeforce with Eric - 69A - Young Physicist
