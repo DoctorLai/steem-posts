@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmdN4UXYqzqCBJjRriymR1hQvL8w1X6GgvWNd4s2aHXGab/image.png
 children: 2
-votes: 148
-payout: 14.098
+votes: 149
+payout: 14.444
 ---
 
 ## Steem Bearish on 0.035 - Leading to less posting activity

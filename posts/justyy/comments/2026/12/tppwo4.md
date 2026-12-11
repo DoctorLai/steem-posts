@@ -14,8 +14,8 @@ updated: '2026-12-08T08:24:06Z'
 url: /blog/@justyy/golden-moments-together#@justyy/tppwo4
 app: steemit/0.2
 children: 0
-votes: 0
-payout: 0
+votes: 1
+payout: 0.051
 ---
 
 Indeed :)

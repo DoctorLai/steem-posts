@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmXyNyfVLEfPmRPrdh9JwmcVrtRBvjXUSCKGsbNCMyYHvQ/image.png
 children: 3
-votes: 26
-payout: 12.951
+votes: 28
+payout: 13.246
 ---
 
 I've prompted AI to fix a major flaw in the steem load balancer node - and redeploy the latest image to the 2 nodes that I've been maintaining:

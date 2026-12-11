@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmZTDegp2ErmBdVwMpq1pJXazrbMfNcBWZRAXSq7EVbhKm/f020738cd3d68366cd9a9c79dc6681dc.jpg
 children: 0
 votes: 31
-payout: 12.184
+payout: 11.642
 ---
 
 ## Day 35 - Codeforce with Eric - 734A Anton and Danik
