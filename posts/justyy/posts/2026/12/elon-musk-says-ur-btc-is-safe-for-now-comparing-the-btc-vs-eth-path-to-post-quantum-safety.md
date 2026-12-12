@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmfKqnc8HcUwReXbjf3JkJYLMpJN1uakxBEvyMSv3FX8qE/image.png
 children: 0
 votes: 37
-payout: 12.863
+payout: 12.891
 ---
 
 ![image.png](https://cdn.steemitimages.com/DQmfKqnc8HcUwReXbjf3JkJYLMpJN1uakxBEvyMSv3FX8qE/image.png)

@@ -11,9 +11,9 @@ url: /crypto/@justyy/upbit-will-end-trading-support-for-hive-dollar-hbd-on-decem
 app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmRyDo7QTBEzpR7M8CvJ3k5FPX9Pn2oWTnksjuiWBG2jc2/image.png
-children: 0
-votes: 173
-payout: 13.457
+children: 1
+votes: 174
+payout: 13.778
 ---
 
 UPBIT will end trading support for Hive Dollar (HBD) on December 7, 2026, at 15:00. The affected trading pair is HBD/BTC. Users must complete asset withdrawals by January 6, 2027; requests related to this will not be processed after the deadline.

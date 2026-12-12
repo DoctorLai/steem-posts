@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmRBpcCVkixn3mQoq5iSxU2yJE2yLscCxQyZNbagszRfzN/d64ea320f52bdd1d071da8f4dc439b90.jpg
 children: 0
 votes: 19
-payout: 1.601
+payout: 1.452
 ---
 
 ## Day 37 - Codeforces with Eric - BIO第37天: 677A. Vanya and Fence. 41A. Translation

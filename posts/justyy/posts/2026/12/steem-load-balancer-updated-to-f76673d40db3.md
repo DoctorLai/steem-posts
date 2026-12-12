@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmXiQBuxtaTPHjwkQsoL296dnmYjMn7ubWXP9ssM5EU9Et/image.png
 children: 1
 votes: 63
-payout: 13.408
+payout: 13.12
 ---
 
 Image: https://hub.docker.com/r/justyy/steem-load-balancer/tags
