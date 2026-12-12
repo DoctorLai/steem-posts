@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmNxDooPAbEXXPTwASJRkP44zTdXW8pkRn362CxiE4gQPC/image.png
 children: 2
-votes: 195
-payout: 14.989
+votes: 196
+payout: 15.319
 ---
 
 🎉 Another certification unlocked! I've successfully passed the SC-200 exam and earned the Microsoft Certified: Security Operations Analyst Associate certification.
