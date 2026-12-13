@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmaZvkX73K3nzUaY9UeH4bQdeiT9RU4h5Rfk1AVNQvs4PA/7bdffc8975221b6148b494d6e9350110.jpg
 children: 1
 votes: 146
-payout: 12.812
+payout: 12.531
 ---
 
 ## 股票跌 大饼跌。离职礼包一月份才给。这个冬天好寒冷[流泪]
