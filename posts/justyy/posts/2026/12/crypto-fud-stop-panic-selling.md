@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmZ3bA4sdspTKPhtFnpSqMq4jLhy9kxVmC2qUzXdvmvXi8/00f1345ae084deccfa4937db2ba70c94.png
 children: 1
 votes: 54
-payout: 21.778
+payout: 21.869
 ---
 
 https://x.com/DegenerateNews/status/2129170795947790676?s=20

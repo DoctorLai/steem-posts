@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmPJGinEVVYcepU4Sb3994Nc5p4xmeZjh6r9Ec2VFhgFfF/3c66f69ce8937bd19b754a0e061e4b67.jpg
 children: 0
 votes: 47
-payout: 12.698
+payout: 12.451
 ---
 
 ## Day 38 - Codeforces with Eric - 271A. Beautiful Year BIO第38天: 271A. 漂亮年

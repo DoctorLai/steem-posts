@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmbRWebY9Rgr9fMWWzR9rx48DSSDuYhf3UXvTweyBkHK1m/image.png
 children: 4
 votes: 29
-payout: 12.442
+payout: 12.381
 ---
 
 ## Last minute prepration via ChatGPT
