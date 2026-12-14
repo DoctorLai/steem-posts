@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmNu5bhNsEo3ynd9axQDHD1vUDV8RkMDHPRmPHEri1Ywx5/image.png
 children: 3
 votes: 42
-payout: 14.117
+payout: 13.772
 ---
 
 ## Official node api.steemit.com returns 403 quite often

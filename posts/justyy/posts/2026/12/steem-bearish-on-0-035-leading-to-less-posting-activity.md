@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmdN4UXYqzqCBJjRriymR1hQvL8w1X6GgvWNd4s2aHXGab/image.png
 children: 2
 votes: 149
-payout: 14.444
+payout: 14.129
 ---
 
 ## Steem Bearish on 0.035 - Leading to less posting activity
