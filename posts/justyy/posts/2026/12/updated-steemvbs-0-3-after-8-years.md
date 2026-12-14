@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmXs1FCnH9Ntezo4V7cYrmxCkmUheQ9HEkKhSyxUCpooum/image.png
 children: 3
-votes: 65
-payout: 14.172
+votes: 66
+payout: 14.089
 ---
 
 I've asked AI to iterate on this (which hasn't been updated for 8 years)
