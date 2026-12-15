@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmba2HA1gnJbZ6vtJgBqrRsB2pKiKKWLBtQG8gioviz8Kn/5cb94f28645594f5df97d3c1eb12714d.jpg
 children: 0
 votes: 30
-payout: 13.723
+payout: 13.377
 ---
 
 ## Day 40 - Codeforces with Eric 1030A - In Search of an Easy Problem BIO第40天: 1030A 查找简单问题

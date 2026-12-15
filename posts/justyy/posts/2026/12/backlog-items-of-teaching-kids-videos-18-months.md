@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmVVQufRR6eVzGh6V9jPDFgnU1kGD8xCi3V1yTL4V6neoa/819aed3515af73610ebd3989e5376fbf.jpg
 children: 0
 votes: 58
-payout: 13.967
+payout: 13.327
 ---
 
 Reposted to [拖延症之剪辑一年半前的教娃视频](https://justyy.com/archives/73083)

@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmV4GkE5KPXsYasZxzYdp1q7tTxwq6bcq6QpehTpxBDbHN/5290a608675fd953acf5dd0b00797640.jpg
 children: 5
-votes: 162
-payout: 14.593
+votes: 163
+payout: 14.236
 ---
 
 There was a free lunch at [Microsoft Research Cambridge](https://helloacm.com/welcome-pack-swag-from-microsoft-research-cambridge/) at Cambridge Science park.

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmdfGmAUp3TcZkFWeRFhK8tBQt5Cuf3EN1YmLSw8EDtG6n/image.png
 children: 4
 votes: 22
-payout: 13.103
+payout: 12.982
 ---
 
 ## 🎉 Another certification achieved — Microsoft Certified: Azure Database Administrator Associate (DP-300)!
