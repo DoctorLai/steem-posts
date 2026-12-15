@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmPFErCywjM1NQ5UmE4jnVBpwUMghzo1Y7ErYAGrySREUU/image.png
 children: 3
 votes: 54
-payout: 13.999
+payout: 13.544
 ---
 
 ## {"error":"Failed to choose node"}
