@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmQdhvQpNMeNxzfNQWxFqznQdRpGHZrJ8Fwo9SqRdKrJfc/7b3724facca260eeed3b81841c4377c0.jpg
 children: 1
 votes: 131
-payout: 13.944
+payout: 13.409
 ---
 
 ## Day 41 - Codeforces with Eric - 266B. Queue at the School

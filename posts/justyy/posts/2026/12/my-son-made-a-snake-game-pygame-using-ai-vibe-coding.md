@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmcCTDCetcJvMB9PaQ9vX53GEeF4TDKetAQ7upwM8QHQCr/ede92b810ac6b8f83fdb33a783d16235.jpg
 children: 1
 votes: 179
-payout: 15.333
+payout: 14.324
 ---
 
 ## My son made a Snake Game (PyGame) using AI
