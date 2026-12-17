@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmeuhgjJsHisops92UUXhitRiEdGoTvTjz8VaQFhv1VqP7/fba083b06249e12a8c9515364537f5de.jpg
 children: 0
-votes: 30
-payout: 14.485
+votes: 31
+payout: 14.135
 ---
 
 ## Day 44 - Codeforces with Eric - 58A. Chat Room

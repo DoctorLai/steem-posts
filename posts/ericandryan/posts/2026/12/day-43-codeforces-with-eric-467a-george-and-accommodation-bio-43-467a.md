@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmRm7SduHuHsmpdzZyMBcr6a2rpGJGtwszb8ESGD9Fwm6N/a340b2c3a20a644739f567c16e4c780e.jpg
 children: 0
 votes: 55
-payout: 14.032
+payout: 13.451
 ---
 
 ## Day 43 - Codeforces with Eric - 467A. George and Accommodation BIO第43天: 467A. 乔治的住宿
