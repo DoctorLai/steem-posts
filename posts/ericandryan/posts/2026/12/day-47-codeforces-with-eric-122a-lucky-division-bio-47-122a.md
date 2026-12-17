@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmcjVVXH7HzTL8PwyRwgLHzX8ECXFp6ihULktQmS6Nnt6V/057dd28d3490d894d0902f5a45502d50.jpg
 children: 0
-votes: 29
-payout: 14.202
+votes: 30
+payout: 14.223
 ---
 
 ## Day 47 - Codeforces with Eric - 122A. Lucky Division BIO第47天 122A. 幸运的除法
