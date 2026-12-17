@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmZcVFjCPhxGU35UVLHtT7UtyNQD5Ujma5C1zv23DxgesZ/4627486db92e9268dd30282c065fad69.jpg
 children: 0
 votes: 70
-payout: 14.024
+payout: 13.332
 ---
 
 ## Day 42 - Codeforces with Eric - 486A. Calculating Function

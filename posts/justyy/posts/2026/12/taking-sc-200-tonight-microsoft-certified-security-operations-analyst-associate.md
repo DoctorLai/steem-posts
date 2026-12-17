@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmTrL5tY5PsLZvoQf36BzxG8bctsqZnYGmHXNZ7JRzrGkw/image.png
 children: 2
 votes: 156
-payout: 14.314
+payout: 13.79
 ---
 
 ## Microsoft Certified: Security Operations Analyst Associate
