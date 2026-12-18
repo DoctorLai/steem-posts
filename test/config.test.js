@@ -152,6 +152,11 @@ test('reports invalid values and unknown keys clearly', async () => {
     (await loadConfig({ cwd: dir, env: {} })).config.site.language,
     'zh-TW'
   );
+  await write({ site: { googleAnalyticsEnabled: 'false' } });
+  await assert.rejects(
+    loadConfig({ cwd: dir, env: {} }),
+    /"site\.googleAnalyticsEnabled" must be a boolean/
+  );
   await write({ site: { disqus: 'https://steem-posts.disqus.com' } });
   await assert.rejects(
     loadConfig({ cwd: dir, env: {} }),

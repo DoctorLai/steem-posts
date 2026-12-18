@@ -20,6 +20,9 @@ The project is not published as a package, so versions are dates
   when enabled, the AdSense loader is added once inside `<head>` on every HTML
   page (home, listings, item pages, redirects and 404); when disabled, it is
   not included.
+- **Google Analytics** (`site.googleAnalyticsEnabled`): the included config
+  loads the shared `doctorlai.github.io/ga.js` script on every HTML page.
+  Configs that omit the setting leave Analytics off.
 
 ### Changed
 

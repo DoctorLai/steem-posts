@@ -53,6 +53,7 @@ const DEFAULTS = Object.freeze({
     branch: 'main',
     language: DEFAULT_LANGUAGE,
     disqus: '',
+    googleAnalyticsEnabled: false,
     adsenseEnabled: false,
     adsenseClient: '',
   }),
@@ -241,7 +242,9 @@ function validateConfig(raw, { baseDir, env }) {
     throw new ConfigError(
       `"site.disqus" must be a Disqus shortname (letters, digits and hyphens), got "${raw.site.disqus}"`
     );
-  const adsenseEnabled = raw.site.adsenseEnabled;
+  const { googleAnalyticsEnabled, adsenseEnabled } = raw.site;
+  if (typeof googleAnalyticsEnabled !== 'boolean')
+    throw new ConfigError('"site.googleAnalyticsEnabled" must be a boolean');
   if (typeof adsenseEnabled !== 'boolean')
     throw new ConfigError('"site.adsenseEnabled" must be a boolean');
   const clientId = raw.site.adsenseClient ?? '';
@@ -267,6 +270,7 @@ function validateConfig(raw, { baseDir, env }) {
     branch: String(raw.site.branch || DEFAULTS.site.branch),
     language,
     disqus,
+    googleAnalyticsEnabled,
     adsenseEnabled,
     adsenseClient,
   };

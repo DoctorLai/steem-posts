@@ -146,7 +146,10 @@ test('builds paginated listings, item pages and the landing page', async () => {
   );
 
   const home = await read(config, 'index.html');
-  assert.doesNotMatch(home, /adsbygoogle|googlesyndication/);
+  assert.doesNotMatch(
+    home,
+    /doctorlai\.github\.io\/ga\.js|adsbygoogle|googlesyndication/
+  );
   assert.match(home, /<html lang="en" dir="ltr">/);
   assert.match(
     home,
@@ -218,26 +221,41 @@ test('builds paginated listings, item pages and the landing page', async () => {
   );
 });
 
-test('controls AdSense in every HTML page head with the site-wide switch', async () => {
+test('controls Google Analytics and AdSense independently in every HTML page head', async () => {
   const client = 'ca-pub-1234567890123456';
-  const { config } = await fixture({
-    site: { adsenseEnabled: true, adsenseClient: client },
-  });
-  const script = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`;
-  for (const adsenseEnabled of [true, false]) {
-    await buildSite({
-      config: { ...config, site: { ...config.site, adsenseEnabled } },
-      now: NOW,
-      threads: 1,
-      version: VERSION,
+  const analytics =
+    '<script async src="https://doctorlai.github.io/ga.js"></script>';
+  const adsense = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}" crossorigin="anonymous"></script>`;
+  for (const [googleAnalyticsEnabled, adsenseEnabled] of [
+    [true, true],
+    [true, false],
+    [false, true],
+    [false, false],
+  ]) {
+    const { config } = await fixture({
+      site: { googleAnalyticsEnabled, adsenseEnabled, adsenseClient: client },
     });
+    await buildSite({ config, now: NOW, threads: 1, version: VERSION });
     const files = await fs.readdir(config.site.outDir, { recursive: true });
     for (const file of files.filter((file) => file.endsWith('.html'))) {
       const page = await read(config, file);
+      const head = page.match(/<head>([\s\S]*?)<\/head>/);
+      assert.ok(head, `${file} has a head`);
+      if (googleAnalyticsEnabled) {
+        assert.ok(
+          head[1].includes(analytics),
+          `${file}: Analytics is in the head`
+        );
+        assert.equal(
+          (page.match(/doctorlai\.github\.io\/ga\.js/g) ?? []).length,
+          1,
+          `${file}: Analytics loads once`
+        );
+      } else {
+        assert.doesNotMatch(page, /doctorlai\.github\.io\/ga\.js/, file);
+      }
       if (adsenseEnabled) {
-        const head = page.match(/<head>([\s\S]*?)<\/head>/);
-        assert.ok(head, `${file} has a head`);
-        assert.ok(head[1].includes(script), `${file}: AdSense is in the head`);
+        assert.ok(head[1].includes(adsense), `${file}: AdSense is in the head`);
         assert.equal(
           (page.match(/adsbygoogle\.js/g) ?? []).length,
           1,
