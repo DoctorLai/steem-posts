@@ -63,7 +63,7 @@ GitHub Pages — with archive updates proposed automatically every day.
 - **🤖 Automated updates** — GitHub Actions test pull requests and pushes to
   `main`, sync daily, and deploy archive updates after the sync PR merges.
 - **🔒 Privacy** — language and theme preferences stay in your browser;
-  optional Disqus and AdSense use third-party services (see
+  optional Disqus, Google Analytics and AdSense use third-party services (see
   [PRIVACY.md](PRIVACY.md)).
 
 ```text
@@ -270,6 +270,10 @@ configuration.
   which the deploy workflow sets). To preview threads locally, set `site.baseUrl`
   before `npm run preview`, or run `npm run build -- --base-url <public URL>`
   followed by `npm run serve`. Running `preview` would rebuild the site.
+- **Google Analytics** uses the [shared script](https://doctorlai.github.io/ga.js)
+  for `doctorlai.github.io`. The included config loads it once in the `<head>`
+  of every HTML page, independently of AdSense. To omit it, set
+  `site.googleAnalyticsEnabled` to `false`, rebuild and redeploy.
 - **Ads** use Google AdSense Auto ads when `site.adsenseEnabled` is `true`
   and `site.adsenseClient` is your `ca-pub-` client ID. The loader is added
   once inside `<head>` on every HTML page, including the home page, listings,
@@ -351,6 +355,7 @@ All keys of [`config.json`](config.json) are optional.
 | `site.repoUrl`                    | auto on GitHub Actions  | Repository URL for "Markdown source" and version links.                                            |
 | `site.branch`                     | `"main"`                | Branch used in "Markdown source" links.                                                            |
 | `site.disqus`                     | `""`                    | Disqus shortname for comments (e.g. `"steem-posts"`); empty turns comments off.                    |
+| `site.googleAnalyticsEnabled`     | `false`                 | Load the shared Google Analytics script for `doctorlai.github.io` on every HTML page.              |
 | `site.adsenseEnabled`             | `false`                 | Load Google AdSense on every HTML page. Set `false` and rebuild/redeploy to disable ads.           |
 | `site.adsenseClient`              | `""`                    | AdSense client ID (`ca-pub-` followed by 16 digits); required when ads are enabled.                |
 

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-10_
+_Last updated: 2026-12-18_
 
 This policy covers the steem-posts tools in this repository and the static
 archive websites they generate (for example
@@ -15,6 +15,8 @@ archive websites they generate (for example
   privacy policy. The thread can load before you scroll to it; comment counts
   load on non-empty lists of posts and comments — see
   [Comments (Disqus)](#comments-disqus).
+- **[Google Analytics](#google-analytics)** measures visits when enabled,
+  independently of advertising.
 - **Advertising uses Google AdSense** when enabled. Google is contacted on
   each page and may use cookies or similar technologies — see
   [Advertising (Google AdSense)](#advertising-google-adsense).
@@ -74,6 +76,18 @@ for advertising. Commenting requires a Disqus account or a guest name and
 email address. Disqus processes this data under its own
 [privacy policy](https://disqus.com/privacy-policy/); the archive itself does
 not receive or store any of it.
+
+## Google Analytics
+
+The included configuration loads [the shared script](https://doctorlai.github.io/ga.js)
+from `doctorlai.github.io` on every HTML page. On HTTPS pages, the script
+loads Google Tag Manager from `www.googletagmanager.com` for Google Analytics.
+Google may receive your IP address, browser and device details, and the page
+URL (including any `?q=` search terms). It may use cookies to measure visits.
+See [how Google uses information from sites and apps](https://policies.google.com/technologies/partner-sites).
+
+To omit the script, set `site.googleAnalyticsEnabled` to `false`, rebuild and
+redeploy. Turning off AdSense does not turn off Analytics.
 
 ## Advertising (Google AdSense)
 
