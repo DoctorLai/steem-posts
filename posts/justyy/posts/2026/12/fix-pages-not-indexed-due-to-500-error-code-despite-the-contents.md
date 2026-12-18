@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmazp6BbrPHjTxbbXFipEdtibx8peee7yzisLsVvPBE9S5/image.png
 children: 0
 votes: 96
-payout: 15.093
+payout: 14.549
 ---
 
 All pages were dropped from [Google's index](https://helloacm.com/9-ways-on-how-you-can-have-a-high-rank-in-google/) because PHP errors were causing HTTP 500 responses, even though the HTML content was rendering correctly in the browser. I've now fixed these errors and requested reindexing through Google Search Console.
