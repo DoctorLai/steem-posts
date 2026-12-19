@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmUpC9Y9HJbuDhbMh8JGaHGHakBpDgiJf8azvj6Qbe6Ac5/image.png
 children: 0
 votes: 178
-payout: 14.756
+payout: 14.357
 ---
 
 I've asked AI to refactor :  https://doctorlai.github.io/awesome-steem/
