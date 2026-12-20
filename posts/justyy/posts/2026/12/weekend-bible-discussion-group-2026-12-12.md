@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmP1rZsNZ93BgBF1RKtZBRP2QT2XNom3PnURxsvXw8JqYg/3607ddc93ec00072d2a3c236e42e45aa.jpg
 children: 3
 votes: 183
-payout: 14.824
+payout: 14.217
 ---
 
 ## Biweekly offline bible discussion

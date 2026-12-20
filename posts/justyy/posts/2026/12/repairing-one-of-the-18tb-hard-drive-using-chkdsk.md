@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmRM7tz5q6dtxjJb6tYEcbNejhcP5FZF2prgGJEGkxhGYv/image.png
 children: 3
-votes: 146
-payout: 13.467
+votes: 150
+payout: 13.737
 ---
 
 I have 2 18 TB HDD that I've been using for about 4 years. One of them starts to get some problems. Luckily it is repairable. It is recommended to keep an eye on your harddrives e.g. using [Crystal Diskinfo](https://helloacm.com/crystaldiskinfo-software-shows-percentage-of-usage-lifespan-of-ssd/)
