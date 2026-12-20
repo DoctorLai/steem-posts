@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmSRQGH3yBpPfPaDHnZLrnGsmHk5xafHjqYqSzUAYtXe9m/99250a4cec5d54c05f132f93d21ae05f.jpg
 children: 0
 votes: 46
-payout: 14.112
+payout: 13.281
 ---
 
 ## Day 46 - Codeforces with Eric - 200B. Drinks

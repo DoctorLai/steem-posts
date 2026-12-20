@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmPC8aCnAF66n9Y8HPtwJ2Nt8UrEswpbEdC89U26JQreRw/8aeb57563b690373b3609750d0652400.png
 children: 3
 votes: 173
-payout: 14.536
+payout: 14.244
 ---
 
 I had a The NUC-8 mini server running in my shoe closet. It was running Windows but I had it turned into Ubuntu. I currently use it as a steemd server RPC node which runs https://api3.justyy.com

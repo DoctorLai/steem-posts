@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmUVo1c33MMneaNBRgNNy9vYGCqmnAPWdwS8gormccMmz8/image.png
 children: 0
-votes: 192
-payout: 14.32
+votes: 193
+payout: 14.368
 ---
 
 ## Adsense Approved Less than a Week (5 Days)

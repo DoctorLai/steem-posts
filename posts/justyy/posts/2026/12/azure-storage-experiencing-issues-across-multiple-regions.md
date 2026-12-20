@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmUimsTp8TKYToCygChsGy1QMZdpnQQKPBY6ik75M8iRLm/dbdb9b11bc05a415fb8b7b0d298b783d.png
 children: 3
-votes: 146
-payout: 13.96
+votes: 147
+payout: 14.046
 ---
 
 https://azure.status.microsoft/en-us/status

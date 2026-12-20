@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmac5133EWwQhAFHTsHApTRsGi111s37QCuVb2t5ZZ9cUd/37e0029e3f41b56e2250690e4f3e69ae.jpg
 children: 0
-votes: 192
-payout: 13.958
+votes: 193
+payout: 14.005
 ---
 
 ## Some Cambridge Photos Taken Yesterday

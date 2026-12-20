@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmd7ybX8VFjn4HmQFKPQvQsfhNBqRUXS2YsZHrZ1VZ4Es4/image.png
 children: 0
-votes: 177
-payout: 14.563
+votes: 181
+payout: 14.66
 ---
 
 ## Tonight Taking AZ-401 Microsoft Certified: Agentic DevOps Engineer Expert (beta)
