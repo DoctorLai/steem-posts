@@ -157,11 +157,14 @@ async function loadAccount(config, name, logger) {
       return false;
     });
     items.sort(byNewest);
-    account.items[type] = items.map((item) => ({
-      ...item,
-      type,
-      slug: slugFor(item.meta.permlink),
-    }));
+    account.items[type] = items.map((item) => {
+      const { meta } = item;
+      if (meta.tags != null && !Array.isArray(meta.tags)) {
+        logger.warn(`Ignoring non-array tags in ${item.file}`);
+        meta.tags = [];
+      }
+      return { ...item, type, slug: slugFor(meta.permlink) };
+    });
     account.counts[type] = items.length;
     if (items[0] && items[0].meta.created > account.latest)
       account.latest = items[0].meta.created;

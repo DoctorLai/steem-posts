@@ -261,6 +261,13 @@ configuration.
   [Adding a Translation](CONTRIBUTING.md#adding-a-translation).
 - **Search** runs in the browser over a small index of the account's posts
   (`/@<account>/search.json`), loaded on first use.
+- **Page metadata:** every HTML `<head>` includes a description (up to 160
+  characters) and up to 12 distinct keywords. The home page's meta description
+  uses `site.description` or a translated archive label if blank. Listings
+  identify the account and include the page number after the first page.
+  Posts and comments use a plain-text excerpt or, if no text is available,
+  the title and author. Keywords include account names, categories and tags
+  where available.
 - **Comments** come from [Disqus](https://disqus.com/) when `site.disqus` is
   set to your Disqus shortname (this archive uses `steem-posts`). Every post
   and comment page gets its own thread, identified by `@<author>/<permlink>`,
@@ -346,7 +353,7 @@ All keys of [`config.json`](config.json) are optional.
 | `sync.batchSize`                  | `100`                   | Items per API request (2–100).                                                                     |
 | `sync.timeoutMs`                  | `30000`                 | Per-request timeout.                                                                               |
 | `sync.retries`                    | `3`                     | Extra attempts after every node was tried once.                                                    |
-| `site.title` / `site.description` |                         | Shown on the landing page and in page titles.                                                      |
+| `site.title` / `site.description` |                         | Title for page titles and keywords; description for the home page and redirect metadata.           |
 | `site.outDir`                     | `"_site"`               | Local build output. The Pages workflow stages its artifact in `_site` via `--out`.                 |
 | `site.pageSize`                   | `20`                    | Posts/comments per listing page.                                                                   |
 | `site.language`                   | `"en"`                  | Language the pages are rendered in (visitors can switch). One of the 25 codes in `src/site/lang/`. |

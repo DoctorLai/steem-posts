@@ -586,7 +586,8 @@ export function renderBody(
  */
 export function excerpt(text, max = 200) {
   if (text.length <= max) return text;
-  const cut = text.slice(0, max);
+  // A UTF-16 cut can leave half of a character at the end of the snippet.
+  const cut = text.slice(0, max).replace(/[\uD800-\uDBFF]$/u, '');
   const space = cut.lastIndexOf(' ');
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s.,;:!?-]+$/, '')}…`;
 }

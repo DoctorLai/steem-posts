@@ -7,6 +7,7 @@ import { loadConfig } from '../src/config.js';
 import { createLogger } from '../src/log.js';
 import { buildSite, rootFor } from '../src/site/build.js';
 import { pageNumbers } from '../src/site/templates.js';
+import { parseItem, serializeItem } from '../src/store.js';
 import { syncAccount } from '../src/sync.js';
 import {
   chainDate,
@@ -62,6 +63,10 @@ async function fixture({ postCount = 5, pageSize = 2, site = {} } = {}) {
       parentAuthor: 'bob',
       parentPermlink: 'bobs-post',
       rootTitle: "Bob's post",
+      body: '![Photo](https://example.com/photo.jpg)',
+      json_metadata: JSON.stringify({
+        tags: ['Blog', 'STEEM', 'art & "design"'],
+      }),
     }),
     makeComment({
       permlink: 're-deep',
@@ -218,6 +223,77 @@ test('builds paginated listings, item pages and the landing page', async () => {
   assert.match(
     newest,
     /href="https:\/\/github.com\/o\/r\/blob\/main\/posts\/alice\/posts\/2020\/01\/p5.md"/
+  );
+});
+
+test('puts one nonempty description and keyword list in every HTML head', async () => {
+  const { config } = await fixture({ site: { description: '   ' } });
+  await buildSite({ config, now: NOW, threads: 1 });
+  const files = await fs.readdir(config.site.outDir, { recursive: true });
+  for (const file of files.filter((file) => file.endsWith('.html'))) {
+    const head = (await read(config, file)).match(/<head>([\s\S]*?)<\/head>/);
+    assert.ok(head, file);
+    for (const name of ['description', 'keywords']) {
+      const pattern = new RegExp(
+        `<meta name="${name}" content="([^"]*)">`,
+        'g'
+      );
+      const tags = [...head[1].matchAll(pattern)];
+      assert.equal(tags.length, 1, `${file}: ${name}`);
+      assert.ok(tags[0][1].trim(), `${file}: empty ${name}`);
+    }
+  }
+
+  const post = await read(config, '@alice/p5/index.html');
+  assert.match(post, /<meta name="description" content="Post 5 by @alice">/);
+  assert.match(
+    post,
+    /<meta name="keywords" content="[^"]*alice, Posts, blog, test">/
+  );
+  const photo = await read(config, '@alice/re-bob/index.html');
+  assert.match(
+    photo,
+    /<meta name="description" content="Re: Bob&#39;s post · @alice">/
+  );
+  assert.match(
+    photo,
+    /<meta property="og:description" content="Re: Bob&#39;s post · @alice">/
+  );
+  assert.match(
+    photo,
+    /<meta name="keywords" content="Steem, Steem Posts Archive, alice, Comments, blog, art &amp; &quot;design&quot;">/
+  );
+});
+
+test('shortens long meta descriptions without splitting an emoji or changing the intro', async () => {
+  const prefix = 'a'.repeat(158);
+  const description = `${prefix}🌐 more text`;
+  const { config } = await fixture({ site: { description } });
+  await buildSite({ config, now: NOW, threads: 1 });
+  const home = await read(config, 'index.html');
+  assert.ok(home.includes(`<meta name="description" content="${prefix}…">`));
+  assert.ok(home.includes(`<p>${description}</p>`));
+});
+
+test('warns about non-array tags without losing the item or its category', async () => {
+  const { config } = await fixture();
+  const file = path.join(config.dataDir, 'alice/posts/2020/01/p1.md');
+  const { meta, body } = parseItem(await fs.readFile(file, 'utf8'));
+  await fs.writeFile(file, serializeItem({ ...meta, tags: false }, body));
+  const notes = [];
+  await buildSite({
+    config,
+    now: NOW,
+    threads: 1,
+    baseUrl: 'https://user.github.io/repo',
+    logger: createLogger({ write: (line) => notes.push(line) }),
+  });
+  assert.ok(
+    notes.some((line) => line.includes(`Ignoring non-array tags in ${file}`))
+  );
+  assert.match(
+    await read(config, '@alice/p1/index.html'),
+    /<meta name="keywords" content="[^"]*alice, Posts, blog">/
   );
 });
 
@@ -489,6 +565,11 @@ test('renders the UI in the configured language, right-to-left when needed', asy
   await buildSite({ config, now: NOW, threads: 1, version: VERSION });
   const page2 = await read(config, '@alice/posts/page/2/index.html');
   assert.match(page2, /<html lang="zh-CN" dir="ltr">/);
+  assert.match(
+    page2,
+    /<meta name="description" content="文章 · @alice · 第 2 页，共 3 页/
+  );
+  assert.match(page2, /<meta name="keywords" content="[^"]*alice, 文章/);
   assert.match(page2, /<span data-i18n="posts">文章<\/span>/);
   assert.match(page2, />第 2 页，共 3 页<\/span>/);
   assert.match(page2, /<option value="zh-CN" selected>简体中文<\/option>/);
