@@ -23,6 +23,9 @@ The project is not published as a package, so versions are dates
 - **Google Analytics** (`site.googleAnalyticsEnabled`): the included config
   loads the shared `doctorlai.github.io/ga.js` script on every HTML page.
   Configs that omit the setting leave Analytics off.
+- Every HTML page now includes `description` and `keywords` meta tags.
+  Posts and comments without readable body text use the title and author
+  for the description.
 
 ### Changed
 

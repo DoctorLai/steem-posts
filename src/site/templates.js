@@ -1,9 +1,12 @@
 import { html, raw } from './html.js';
 import { formatMessage } from './lang/index.js';
-import { withRoot } from '../render.js';
+import { excerpt, withRoot } from '../render.js';
 
 /** Prefix of every localStorage key used by the site (see assets/app.js). */
 export const STORAGE_PREFIX = 'steem-posts:';
+
+const DESCRIPTION_LIMIT = 160;
+const KEYWORD_LIMIT = 12;
 
 // Runs before first paint: marks JS support and applies a saved theme so the
 // page does not flash in the wrong colors. Contains no user data.
@@ -132,20 +135,41 @@ function googleScripts(site) {
   ];
 }
 
+function seoTags(ctx, description = ctx.site.description, keywords = []) {
+  const text =
+    description?.trim().replace(/\s+/g, ' ') || msg(ctx, 'archivedFrom');
+  const summary =
+    text.length > DESCRIPTION_LIMIT
+      ? excerpt(text, DESCRIPTION_LIMIT - 1)
+      : text;
+  const terms = new Map();
+  for (const value of ['Steem', ctx.site.title, ...keywords]) {
+    if (typeof value !== 'string') continue;
+    const term = value.replace(/[\s,]+/g, ' ').trim();
+    const key = term.toLowerCase();
+    if (term && !terms.has(key)) terms.set(key, term);
+    if (terms.size === KEYWORD_LIMIT) break;
+  }
+  return html`<meta name="description" content="${summary}">
+<meta name="keywords" content="${[...terms.values()].join(', ')}">
+<meta property="og:description" content="${summary}">`;
+}
+
 /**
  * Wraps page content in the common HTML document.
  *
  * @param {object} ctx page context: `{site, root, lang, dir, messages,
  *   languages, assetVersion, builtAt, version, path, feeds, disqus,
  *   localItemPath}`.
- * @param {{title: string, description?: string, image?: string, content: unknown,
- *   robots?: string, head?: unknown, foot?: unknown}} page
+ * @param {{title: string, description?: string, keywords?: string[],
+ *   image?: string, content: unknown, robots?: string, head?: unknown, foot?: unknown}} page
  */
 export function layout(
   ctx,
   {
     title,
-    description = '',
+    description,
+    keywords,
     image = '',
     content,
     robots = '',
@@ -163,12 +187,13 @@ export function layout(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title>
-${description ? html`<meta name="description" content="${description}">\n` : ''}${robots ? html`<meta name="robots" content="${robots}">\n` : ''}<meta name="generator" content="steem-posts">
+${seoTags(ctx, description, keywords)}
+${robots ? html`<meta name="robots" content="${robots}">\n` : ''}<meta name="generator" content="steem-posts">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.title}">
 <meta property="og:title" content="${title}">
-${description ? html`<meta property="og:description" content="${description}">\n` : ''}${safeUrl(image) ? html`<meta property="og:image" content="${safeUrl(image)}">\n` : ''}${canonical ? html`<link rel="canonical" href="${canonical}">\n` : ''}<link rel="icon" href="data:,">
+${safeUrl(image) ? html`<meta property="og:image" content="${safeUrl(image)}">\n` : ''}${canonical ? html`<link rel="canonical" href="${canonical}">\n` : ''}<link rel="icon" href="data:,">
 <script>${raw(BOOT_SCRIPT)}</script>
 <link rel="stylesheet" href="${ctx.root}assets/style.css?v=${ctx.assetVersion}">
 <script type="module" src="${ctx.root}assets/app.js?v=${ctx.assetVersion}"></script>
@@ -408,9 +433,12 @@ export function listingPage(ctx, { account, type, items, page, pages, total }) {
       )
     : html`<p class="empty">${t(ctx, type === 'posts' ? 'noPosts' : 'noComments')}</p>`;
   const pageLabel = page > 1 ? ` · ${msg(ctx, 'pageOf', { page, pages })}` : '';
+  const label = msg(ctx, type);
+  const title = `${label} · @${account.name}${pageLabel}`;
   return layout(ctx, {
-    title: `${msg(ctx, type)} · @${account.name}${pageLabel}`,
-    description: `${msg(ctx, type)} · @${account.name} · ${msg(ctx, 'archivedFrom')}`,
+    title,
+    description: `${title} · ${msg(ctx, 'archivedFrom')}`,
+    keywords: [account.name, label, ...items.map((item) => item.meta.category)],
     image: avatarUrl(account),
     head: feedLink(ctx, account),
     content: html`${accountHeader(ctx, account, type)}
@@ -436,7 +464,7 @@ export function itemPage(
   const isPost = type === 'posts';
   const title = isPost
     ? meta.title || meta.permlink
-    : `Re: ${meta.root_title || meta.parent_permlink}`;
+    : `Re: ${meta.root_title || meta.parent_permlink || meta.permlink}`;
   const external = frontendUrl(
     ctx,
     meta.url || `/@${meta.author}/${meta.permlink}`
@@ -454,7 +482,13 @@ export function itemPage(
 
   return layout(ctx, {
     title,
-    description: item.excerpt,
+    description: item.excerpt || `${title} · @${meta.author}`,
+    keywords: [
+      meta.author,
+      msg(ctx, type),
+      meta.category,
+      ...(meta.tags ?? []),
+    ],
     image: item.image,
     head: isPost ? feedLink(ctx, account) : '',
     content: html`<nav class="breadcrumbs"><a href="${ctx.root}">${t(ctx, 'home')}</a> › <a href="${ctx.root}@${account.name}/"><bdi>@${account.name}</bdi></a> › <a href="${ctx.root}${listPath(account.name, type)}">${t(ctx, type)}</a></nav>
@@ -512,7 +546,11 @@ ${accounts.map(
     : html`<p class="empty">${t(ctx, 'nothingSynced')}</p>`;
   return layout(ctx, {
     title: ctx.site.title,
-    description: ctx.site.description,
+    keywords: [
+      msg(ctx, 'posts'),
+      msg(ctx, 'comments'),
+      ...accounts.map((account) => account.name),
+    ],
     content: html`<section class="intro">
 <h1>${ctx.site.title}</h1>
 ${ctx.site.description ? html`<p>${ctx.site.description}</p>` : ''}
@@ -528,6 +566,7 @@ export function redirectPage(ctx, target) {
 <head>
 <meta charset="utf-8">
 <title>Redirecting…</title>
+${seoTags(ctx)}
 <meta http-equiv="refresh" content="0; url=${target}">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${target}">
@@ -541,6 +580,7 @@ ${googleScripts(ctx.site)}</head>
 export function notFoundPage(ctx) {
   return layout(ctx, {
     title: msg(ctx, 'notFound'),
+    description: msg(ctx, 'notFoundText'),
     robots: 'noindex',
     content: html`<section class="intro">
 <h1>${t(ctx, 'notFound')}</h1>
