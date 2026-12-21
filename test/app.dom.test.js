@@ -69,10 +69,9 @@ beforeAll(async () => {
 });
 
 async function page(relative, query = '', dir = outDir) {
-  const html = await fs.readFile(
-    path.join(dir, relative, 'index.html'),
-    'utf8'
-  );
+  const file =
+    relative === '404.html' ? relative : path.join(relative, 'index.html');
+  const html = await fs.readFile(path.join(dir, file), 'utf8');
   return {
     doc: new DOMParser().parseFromString(html, 'text/html'),
     location: { href: `${ORIGIN}${relative}${query}` },
@@ -116,6 +115,18 @@ test('applies the saved language and stores new choices under prefixed keys', as
   assert.equal(doc.documentElement.lang, 'zh-CN');
   assert.equal(text(doc, '.tabs [data-i18n="posts"]'), '文章');
   assert.equal(text(doc, '[data-i18n="pageOf"]'), '第 2 页，共 3 页');
+  assert.equal(
+    doc.title,
+    '文章 · @alice · 第 2 页，共 3 页 · Steem Posts Archive'
+  );
+  assert.equal(
+    doc.head.querySelector('meta[name="description"]').content,
+    '文章 · @alice · 第 2 页，共 3 页 · 存档自 Steem 区块链'
+  );
+  assert.match(
+    doc.head.querySelector('meta[name="keywords"]').content,
+    /alice, 文章, blog/
+  );
   assert.equal(text(doc, '[data-i18n="version"]'), '版本：');
   assert.equal(
     doc.querySelector('.search-input').getAttribute('placeholder'),
@@ -132,7 +143,38 @@ test('applies the saved language and stores new choices under prefixed keys', as
   assert.equal(doc.documentElement.lang, 'ar');
   assert.equal(doc.documentElement.dir, 'rtl');
   assert.equal(text(doc, '.tabs [data-i18n="posts"]'), 'المنشورات');
+  assert.ok(doc.title.includes(text(doc, '[data-i18n="pageOf"]')));
   assert.deepEqual([...storage.data.keys()], ['steem-posts:lang']);
+});
+
+test('switched metadata matches static HTML in that language and switches back', async () => {
+  const en = await buildFixtureSite({ description: '' });
+  const zh = await buildFixtureSite({ description: '', language: 'zh-TW' });
+  const metadata = (doc) => [
+    doc.title,
+    ...Array.from(
+      doc.head.querySelectorAll(
+        'meta[name="description"], meta[name="keywords"], meta[property="og:title"], meta[property="og:description"]'
+      ),
+      (tag) => tag.content
+    ),
+  ];
+  for (const relative of [
+    '',
+    '@alice/posts/page/2/',
+    '@alice/comments/',
+    '@alice/p5/',
+    '404.html',
+  ]) {
+    const { doc, location } = await page(relative, '', en);
+    const original = metadata(doc);
+    const translated = metadata((await page(relative, '', zh)).doc);
+    const { language } = init({ doc, location, ...deps() });
+    await language.setLanguage('zh-TW');
+    assert.deepEqual(metadata(doc), translated, relative);
+    await language.setLanguage('en');
+    assert.deepEqual(metadata(doc), original, relative);
+  }
 });
 
 test('detects the browser language and skips work when it matches the page', async () => {

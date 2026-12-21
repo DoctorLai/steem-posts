@@ -14,6 +14,7 @@ export const STORAGE_PREFIX = `${APP_NAME}:`;
 export const THEMES = Object.freeze(['auto', 'light', 'dark']);
 const MAX_RESULTS = 100;
 const SEARCH_DELAY_MS = 120;
+const KEYWORD_LIMIT = 12;
 
 /** @param {string} name */
 export function storageKey(name) {
@@ -107,16 +108,86 @@ export function formatMessage(template, args = {}, locale = 'en') {
   });
 }
 
+export function keywordTerms(values) {
+  const terms = new Map();
+  for (const value of values) {
+    if (typeof value !== 'string') continue;
+    const term = value.replace(/[\s,]+/g, ' ').trim();
+    const key = term.toLowerCase();
+    if (term && !terms.has(key)) terms.set(key, term);
+    if (terms.size === KEYWORD_LIMIT) break;
+  }
+  return [...terms.values()];
+}
+
+export function documentTitle(title, siteTitle) {
+  return title === siteTitle ? title : `${title} · ${siteTitle}`;
+}
+
+// Shared with the static templates. Only translate UI labels, never the
+// original title, excerpt, account names or tags supplied by authors.
+export function localizedHead(siteTitle, data = {}, messages, locale) {
+  const { type, account, page, pages, keywords = [] } = data;
+  const terms = ['Steem', siteTitle];
+  let title;
+  let description;
+  if (type === 'home') {
+    terms.push(messages.posts, messages.comments);
+    if (data.fallback) description = messages.archivedFrom;
+  } else if (type === 'notFound') {
+    title = messages.notFound;
+    description = messages.notFoundText;
+  } else if (account) {
+    terms.push(account, messages[type]);
+    if (page) {
+      title = `${messages[type]} · @${account}`;
+      if (page > 1)
+        title += ` · ${formatMessage(messages.pageOf, { page, pages }, locale)}`;
+      description = `${title} · ${messages.archivedFrom}`;
+    }
+  }
+  return {
+    title,
+    description,
+    keywords: keywordTerms([...terms, ...keywords]).join(', '),
+  };
+}
+
+function applyHeadMessages(root, messages, locale) {
+  const site = root.querySelector('meta[data-i18n-head]');
+  if (!site) return;
+  const data = JSON.parse(site.dataset.i18nHead);
+  const { title, description, keywords } = localizedHead(
+    site.content,
+    data,
+    messages,
+    locale
+  );
+  root.querySelector('meta[name="keywords"]').content = keywords;
+  if (title) {
+    root.querySelector('title').textContent = documentTitle(
+      title,
+      site.content
+    );
+    root.querySelector('meta[property="og:title"]').content = title;
+  }
+  if (description) {
+    root.querySelector('meta[name="description"]').content = description;
+    root.querySelector('meta[property="og:description"]').content = description;
+  }
+}
+
 /**
  * Translates every element marked by the site templates:
- * `data-i18n` (text), `data-i18n-attr="attr:key;…"` (attributes) and
- * `data-number` (locale-formatted numbers).
+ * `data-i18n-head` (page metadata), `data-i18n` (text),
+ * `data-i18n-attr="attr:key;…"` (attributes) and `data-number` (numbers).
  *
  * @param {ParentNode} root
  * @param {Record<string, string>} messages
  * @param {string} locale
  */
 export function applyMessages(root, messages, locale) {
+  applyHeadMessages(root, messages, locale);
   for (const element of root.querySelectorAll('[data-i18n]')) {
     const template = messages[element.dataset.i18n];
     if (typeof template !== 'string') continue;
