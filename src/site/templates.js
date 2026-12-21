@@ -1,12 +1,12 @@
 import { html, raw } from './html.js';
 import { formatMessage } from './lang/index.js';
+import { documentTitle, keywordTerms, localizedHead } from './assets/app.js';
 import { excerpt, withRoot } from '../render.js';
 
 /** Prefix of every localStorage key used by the site (see assets/app.js). */
 export const STORAGE_PREFIX = 'steem-posts:';
 
 const DESCRIPTION_LIMIT = 160;
-const KEYWORD_LIMIT = 12;
 
 // Runs before first paint: marks JS support and applies a saved theme so the
 // page does not flash in the wrong colors. Contains no user data.
@@ -135,23 +135,21 @@ function googleScripts(site) {
   ];
 }
 
-function seoTags(ctx, description = ctx.site.description, keywords = []) {
+function seoTags(
+  ctx,
+  description = ctx.site.description,
+  keywords = localizedHead(ctx.site.title).keywords
+) {
+  // Preserve non-breaking thousands separators in localized page numbers.
   const text =
-    description?.trim().replace(/\s+/g, ' ') || msg(ctx, 'archivedFrom');
+    description?.trim().replace(/[ \t\r\n\f]+/g, ' ') ||
+    msg(ctx, 'archivedFrom');
   const summary =
     text.length > DESCRIPTION_LIMIT
       ? excerpt(text, DESCRIPTION_LIMIT - 1)
       : text;
-  const terms = new Map();
-  for (const value of ['Steem', ctx.site.title, ...keywords]) {
-    if (typeof value !== 'string') continue;
-    const term = value.replace(/[\s,]+/g, ' ').trim();
-    const key = term.toLowerCase();
-    if (term && !terms.has(key)) terms.set(key, term);
-    if (terms.size === KEYWORD_LIMIT) break;
-  }
   return html`<meta name="description" content="${summary}">
-<meta name="keywords" content="${[...terms.values()].join(', ')}">
+<meta name="keywords" content="${keywords}">
 <meta property="og:description" content="${summary}">`;
 }
 
@@ -161,7 +159,8 @@ function seoTags(ctx, description = ctx.site.description, keywords = []) {
  * @param {object} ctx page context: `{site, root, lang, dir, messages,
  *   languages, assetVersion, builtAt, version, path, feeds, disqus,
  *   localItemPath}`.
- * @param {{title: string, description?: string, keywords?: string[],
+ * @param {{title?: string, description?: string, keywords?: string[],
+ *   i18n?: {type: string, account?: string, page?: number, pages?: number, fallback?: boolean},
  *   image?: string, content: unknown, robots?: string, head?: unknown, foot?: unknown}} page
  */
 export function layout(
@@ -169,7 +168,8 @@ export function layout(
   {
     title,
     description,
-    keywords,
+    keywords = [],
+    i18n,
     image = '',
     content,
     robots = '',
@@ -178,7 +178,9 @@ export function layout(
   }
 ) {
   const { site } = ctx;
-  const fullTitle = title === site.title ? title : `${title} · ${site.title}`;
+  const data = { ...i18n, keywords: keywordTerms(keywords) };
+  const localized = localizedHead(site.title, data, ctx.messages, ctx.lang);
+  title ??= localized.title;
   const canonical =
     site.baseUrl && ctx.path !== null ? `${site.baseUrl}/${ctx.path}` : '';
   return html`<!doctype html>
@@ -186,12 +188,12 @@ export function layout(
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${fullTitle}</title>
-${seoTags(ctx, description, keywords)}
+<title>${documentTitle(title, site.title)}</title>
+${seoTags(ctx, description ?? localized.description, localized.keywords)}
 ${robots ? html`<meta name="robots" content="${robots}">\n` : ''}<meta name="generator" content="steem-posts">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${site.title}">
+<meta property="og:site_name" content="${site.title}" data-i18n-head="${JSON.stringify(data)}">
 <meta property="og:title" content="${title}">
 ${safeUrl(image) ? html`<meta property="og:image" content="${safeUrl(image)}">\n` : ''}${canonical ? html`<link rel="canonical" href="${canonical}">\n` : ''}<link rel="icon" href="data:,">
 <script>${raw(BOOT_SCRIPT)}</script>
@@ -432,13 +434,9 @@ export function listingPage(ctx, { account, type, items, page, pages, total }) {
         type === 'posts' ? postCard(ctx, item) : commentCard(ctx, item)
       )
     : html`<p class="empty">${t(ctx, type === 'posts' ? 'noPosts' : 'noComments')}</p>`;
-  const pageLabel = page > 1 ? ` · ${msg(ctx, 'pageOf', { page, pages })}` : '';
-  const label = msg(ctx, type);
-  const title = `${label} · @${account.name}${pageLabel}`;
   return layout(ctx, {
-    title,
-    description: `${title} · ${msg(ctx, 'archivedFrom')}`,
-    keywords: [account.name, label, ...items.map((item) => item.meta.category)],
+    i18n: { type, account: account.name, page, pages },
+    keywords: items.map((item) => item.meta.category),
     image: avatarUrl(account),
     head: feedLink(ctx, account),
     content: html`${accountHeader(ctx, account, type)}
@@ -483,12 +481,8 @@ export function itemPage(
   return layout(ctx, {
     title,
     description: item.excerpt || `${title} · @${meta.author}`,
-    keywords: [
-      meta.author,
-      msg(ctx, type),
-      meta.category,
-      ...(meta.tags ?? []),
-    ],
+    i18n: { type, account: meta.author },
+    keywords: [meta.category, ...(meta.tags ?? [])],
     image: item.image,
     head: isPost ? feedLink(ctx, account) : '',
     content: html`<nav class="breadcrumbs"><a href="${ctx.root}">${t(ctx, 'home')}</a> › <a href="${ctx.root}@${account.name}/"><bdi>@${account.name}</bdi></a> › <a href="${ctx.root}${listPath(account.name, type)}">${t(ctx, type)}</a></nav>
@@ -546,11 +540,8 @@ ${accounts.map(
     : html`<p class="empty">${t(ctx, 'nothingSynced')}</p>`;
   return layout(ctx, {
     title: ctx.site.title,
-    keywords: [
-      msg(ctx, 'posts'),
-      msg(ctx, 'comments'),
-      ...accounts.map((account) => account.name),
-    ],
+    i18n: { type: 'home', fallback: !ctx.site.description?.trim() },
+    keywords: accounts.map((account) => account.name),
     content: html`<section class="intro">
 <h1>${ctx.site.title}</h1>
 ${ctx.site.description ? html`<p>${ctx.site.description}</p>` : ''}
@@ -579,8 +570,7 @@ ${googleScripts(ctx.site)}</head>
 /** 404 page; served by GitHub Pages for any missing path, so links use `ctx.root` as an absolute base. */
 export function notFoundPage(ctx) {
   return layout(ctx, {
-    title: msg(ctx, 'notFound'),
-    description: msg(ctx, 'notFoundText'),
+    i18n: { type: 'notFound' },
     robots: 'noindex',
     content: html`<section class="intro">
 <h1>${t(ctx, 'notFound')}</h1>

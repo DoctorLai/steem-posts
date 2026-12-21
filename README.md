@@ -28,7 +28,7 @@
 [![Forks](https://img.shields.io/github/forks/DoctorLai/steem-posts?style=social)](https://github.com/DoctorLai/steem-posts/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/steem-posts?style=social)](https://github.com/DoctorLai/steem-posts/watchers)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/steem-posts)
+[Ask DeepWiki](https://deepwiki.com/DoctorLai/steem-posts)
 
 Archive the **posts and comments** of any Steem accounts into this repository,
 and publish them as a fast, paginated, multilingual **static website** on
@@ -255,8 +255,12 @@ configuration.
 - **Links** between archived posts (e.g. to `https://steemit.com/@justyy/…`)
   point to the archive; other links go to the original front-end
   (`site.frontend`).
-- **Languages:** pages are rendered in `site.language` (default English) and
-  visitors can switch to any of the 25 languages; the choice is remembered.
+- **Languages:** the build writes one HTML file per page in `site.language`
+  (default `en`). **View Page Source** shows that file. To publish Chinese UI
+  text in the source, set `site.language` to `zh-CN` or `zh-TW`, rebuild and
+  redeploy. Switching languages in the browser updates the live page, not
+  the file or URL. Inspect the result in **Developer Tools → Elements**.
+  Visitors can choose from 25 languages and the browser remembers the choice.
   Translations live in [`src/site/lang/`](src/site/lang) — see
   [Adding a Translation](CONTRIBUTING.md#adding-a-translation).
 - **Search** runs in the browser over a small index of the account's posts
@@ -267,7 +271,9 @@ configuration.
   identify the account and include the page number after the first page.
   Posts and comments use a plain-text excerpt or, if no text is available,
   the title and author. Keywords include account names, categories and tags
-  where available.
+  where available. The language switcher updates translated labels in the
+  title, description, keywords and Open Graph tags. It does not translate
+  the configured site title or description, posts, comments or author tags.
 - **Comments** come from [Disqus](https://disqus.com/) when `site.disqus` is
   set to your Disqus shortname (this archive uses `steem-posts`). Every post
   and comment page gets its own thread, identified by `@<author>/<permlink>`,
