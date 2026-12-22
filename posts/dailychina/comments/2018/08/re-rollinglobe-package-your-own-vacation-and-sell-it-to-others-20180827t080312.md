@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: rollinglobe-package-your-own-vacation-and-sell-it-to-others
 root_author: joythewanderer
 root_permlink: rollinglobe-package-your-own-vacation-and-sell-it-to-others
-root_title: Rollinglobe - Package your own vacation and sell it to others
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-08-27T08:03:12Z'

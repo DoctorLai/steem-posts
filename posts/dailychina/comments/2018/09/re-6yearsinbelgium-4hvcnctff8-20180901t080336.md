@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: 6yearsinbelgium-4hvcnctff8
 root_author: joythewanderer
 root_permlink: 6yearsinbelgium-4hvcnctff8
-root_title: 6 years in Belgium
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-09-01T08:03:36Z'

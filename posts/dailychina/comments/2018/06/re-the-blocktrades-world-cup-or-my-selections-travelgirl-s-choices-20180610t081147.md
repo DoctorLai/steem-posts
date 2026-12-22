@@ -13,7 +13,7 @@ created: '2018-06-10T08:11:48Z'
 updated: '2018-06-10T08:11:48Z'
 url: /blocktradesworldcup/@travelgirl/the-blocktrades-world-cup-or-my-selections-travelgirl-s-choices#@dailychina/re-the-blocktrades-world-cup-or-my-selections-travelgirl-s-choices-20180610t081147
 children: 0
-votes: 0
+votes: 6
 payout: 0.236
 ---
 

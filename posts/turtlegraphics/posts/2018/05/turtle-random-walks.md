@@ -10,7 +10,7 @@ updated: '2018-05-28T11:34:30Z'
 url: /programming/@turtlegraphics/turtle-random-walks
 app: busy/2.4.0
 format: markdown
-children: 0
+children: 2
 votes: 52
 payout: 5.729
 ---

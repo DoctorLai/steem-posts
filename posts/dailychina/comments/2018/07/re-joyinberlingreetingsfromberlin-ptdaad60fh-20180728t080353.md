@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joyinberlingreetingsfromberlin-ptdaad60fh
 root_author: joythewanderer
 root_permlink: joyinberlingreetingsfromberlin-ptdaad60fh
-root_title: 「Joy in Berlin」Greetings from Berlin!
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-07-28T08:03:54Z'

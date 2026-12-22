@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joysharesthefrenchpassionforoystersinleder-z2qjlj92yf
 root_author: joythewanderer
 root_permlink: joysharesthefrenchpassionforoystersinleder-z2qjlj92yf
-root_title: Joy shares the French passion for oysters in Île de Ré.
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-09-16T08:02:18Z'

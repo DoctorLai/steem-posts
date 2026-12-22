@@ -13,7 +13,7 @@ created: '2018-06-09T08:09:33Z'
 updated: '2018-06-09T08:09:33Z'
 url: /steemit/@rosatravels/2000-steemit-followers-celebration-thank-you-23f7c26079bad#@dailychina/re-2000-steemit-followers-celebration-thank-you-23f7c26079bad-20180609t080933
 children: 0
-votes: 0
+votes: 6
 payout: 0.239
 ---
 

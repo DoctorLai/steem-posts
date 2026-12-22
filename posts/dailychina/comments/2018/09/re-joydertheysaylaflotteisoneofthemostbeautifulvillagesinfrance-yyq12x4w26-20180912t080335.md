@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joydertheysaylaflotteisoneofthemostbeautifulvillagesinfrance-yyq12x4w26
 root_author: joythewanderer
 root_permlink: joydertheysaylaflotteisoneofthemostbeautifulvillagesinfrance-yyq12x4w26
-root_title: 「Joy de Ré」They say La Flotte is one of the most beautiful villages in France
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-09-12T08:03:36Z'

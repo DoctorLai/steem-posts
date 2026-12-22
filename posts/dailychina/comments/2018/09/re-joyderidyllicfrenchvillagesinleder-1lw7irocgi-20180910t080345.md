@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joyderidyllicfrenchvillagesinleder-1lw7irocgi
 root_author: joythewanderer
 root_permlink: joyderidyllicfrenchvillagesinleder-1lw7irocgi
-root_title: 「Joy de Ré」Idyllic French villages in Île de Ré
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-09-10T08:03:45Z'

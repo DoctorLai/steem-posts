@@ -13,7 +13,7 @@ created: '2018-06-09T08:08:03Z'
 updated: '2018-06-09T08:08:03Z'
 url: /freewrite/@elizacheng/freewrite-day-25-selfie-freewrite-celebration-contest-cherry#@dailychina/re-freewrite-day-25-selfie-freewrite-celebration-contest-cherry-20180609t080803
 children: 1
-votes: 0
+votes: 7
 payout: 0.247
 ---
 

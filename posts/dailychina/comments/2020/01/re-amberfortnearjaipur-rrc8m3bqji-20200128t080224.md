@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: amberfortnearjaipur-rrc8m3bqji
 root_author: joythewanderer
 root_permlink: amberfortnearjaipur-rrc8m3bqji
-root_title: Amber Fort near Jaipur
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-01-28T08:02:24Z'

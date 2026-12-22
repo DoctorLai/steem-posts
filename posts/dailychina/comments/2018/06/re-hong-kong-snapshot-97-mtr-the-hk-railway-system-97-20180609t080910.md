@@ -13,7 +13,7 @@ created: '2018-06-09T08:09:12Z'
 updated: '2018-06-09T08:09:12Z'
 url: /hk/@aaronli/hong-kong-snapshot-97-mtr-the-hk-railway-system-97#@dailychina/re-hong-kong-snapshot-97-mtr-the-hk-railway-system-97-20180609t080910
 children: 0
-votes: 0
+votes: 6
 payout: 0.239
 ---
 

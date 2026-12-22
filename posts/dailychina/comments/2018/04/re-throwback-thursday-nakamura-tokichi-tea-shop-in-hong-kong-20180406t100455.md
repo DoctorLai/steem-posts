@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: throwback-thursday-nakamura-tokichi-tea-shop-in-hong-kong
 root_author: joythewanderer
 root_permlink: throwback-thursday-nakamura-tokichi-tea-shop-in-hong-kong
-root_title: 「Throwback Thursday」Nakamura Tokichi Tea Shop in Hong Kong
+root_title: Moving to hive
 depth: 1
 category: food
 created: '2018-04-06T10:04:54Z'

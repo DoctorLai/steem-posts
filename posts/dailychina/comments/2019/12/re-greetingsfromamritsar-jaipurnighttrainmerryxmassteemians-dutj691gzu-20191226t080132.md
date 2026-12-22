@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: greetingsfromamritsar-jaipurnighttrainmerryxmassteemians-dutj691gzu
 root_author: joythewanderer
 root_permlink: greetingsfromamritsar-jaipurnighttrainmerryxmassteemians-dutj691gzu
-root_title: Greetings from Amritsar - Jaipur night train. Merry Xmas Steemians!
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2019-12-26T08:01:33Z'

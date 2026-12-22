@@ -13,7 +13,7 @@ created: '2018-06-10T08:10:39Z'
 updated: '2018-06-10T08:10:39Z'
 url: /life/@bxt/a-dazzling-furniture-market#@dailychina/re-a-dazzling-furniture-market-20180610t081039
 children: 1
-votes: 0
+votes: 6
 payout: 0.236
 ---
 

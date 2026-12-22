@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: ayo-sleep-better-and-beat-jet-lag-with-light-therapy-glasses
 root_author: joythewanderer
 root_permlink: ayo-sleep-better-and-beat-jet-lag-with-light-therapy-glasses
-root_title: AYO - Light-Therapy Glasses helps beat Jet-lag and sleep better
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-20T08:02:21Z'

@@ -13,7 +13,7 @@ created: '2018-06-13T08:03:15Z'
 updated: '2018-06-13T08:03:15Z'
 url: /steemhunt/@rosatravels/show-time-a-unique-app-that-helps-you-deliver-smarter-presentations#@dailychina/re-show-time-a-unique-app-that-helps-you-deliver-smarter-presentations-20180613t080315
 children: 0
-votes: 0
+votes: 7
 payout: 0.234
 ---
 

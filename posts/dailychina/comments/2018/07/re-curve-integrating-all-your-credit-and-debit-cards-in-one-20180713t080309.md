@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: curve-integrating-all-your-credit-and-debit-cards-in-one
 root_author: joythewanderer
 root_permlink: curve-integrating-all-your-credit-and-debit-cards-in-one
-root_title: Curve - Integrating all your Credit and Debit cards in One
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-13T08:03:09Z'

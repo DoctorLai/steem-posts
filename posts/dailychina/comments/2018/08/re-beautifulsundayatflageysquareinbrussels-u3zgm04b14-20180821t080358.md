@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: beautifulsundayatflageysquareinbrussels-u3zgm04b14
 root_author: joythewanderer
 root_permlink: beautifulsundayatflageysquareinbrussels-u3zgm04b14
-root_title: Beautiful Sunday at Flagey square in Brussels.
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-08-21T08:04:00Z'

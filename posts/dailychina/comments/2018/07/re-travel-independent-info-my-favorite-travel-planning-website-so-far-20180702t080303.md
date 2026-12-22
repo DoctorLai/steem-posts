@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: travel-independent-info-my-favorite-travel-planning-website-so-far
 root_author: joythewanderer
 root_permlink: travel-independent-info-my-favorite-travel-planning-website-so-far
-root_title: '[Travel Independent.info] My Favorite Travel Planning Website so far'
+root_title: Moving to hive
 depth: 1
 category: travel
 created: '2018-07-02T08:03:03Z'

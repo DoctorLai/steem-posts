@@ -13,7 +13,7 @@ created: '2018-06-11T08:04:57Z'
 updated: '2018-06-11T08:04:57Z'
 url: /life/@nicolemoker/nicole-s-working-moment-4-opening-of-dino-pop-up-store#@dailychina/re-nicole-s-working-moment-4-opening-of-dino-pop-up-store-20180611t080457
 children: 0
-votes: 0
+votes: 7
 payout: 0.234
 ---
 

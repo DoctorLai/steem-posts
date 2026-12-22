@@ -13,7 +13,7 @@ created: '2018-06-12T08:02:03Z'
 updated: '2018-06-12T08:02:03Z'
 url: /illustration/@nanosesame/draw-on-blockchain-shy-monster#@dailychina/re-draw-on-blockchain-shy-monster-20180612t080202
 children: 0
-votes: 0
+votes: 7
 payout: 0.233
 ---
 

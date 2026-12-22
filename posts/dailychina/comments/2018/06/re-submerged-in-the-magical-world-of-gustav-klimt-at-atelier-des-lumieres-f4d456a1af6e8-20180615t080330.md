@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: submerged-in-the-magical-world-of-gustav-klimt-at-atelier-des-lumieres-f4d456a1af6e8
 root_author: joythewanderer
 root_permlink: submerged-in-the-magical-world-of-gustav-klimt-at-atelier-des-lumieres-f4d456a1af6e8
-root_title: Submerged in the magical world of Gustav Klimt (at Atelier des Lumières)
+root_title: Moving to hive
 depth: 1
 category: travel
 created: '2018-06-15T08:03:33Z'

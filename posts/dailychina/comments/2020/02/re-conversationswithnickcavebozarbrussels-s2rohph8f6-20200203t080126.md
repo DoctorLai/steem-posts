@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: conversationswithnickcavebozarbrussels-s2rohph8f6
 root_author: joythewanderer
 root_permlink: conversationswithnickcavebozarbrussels-s2rohph8f6
-root_title: Conversations With Nick Cave @ BOZAR Brussels
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-02-03T08:01:27Z'

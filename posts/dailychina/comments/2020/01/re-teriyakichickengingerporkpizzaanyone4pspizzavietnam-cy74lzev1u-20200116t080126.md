@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: teriyakichickengingerporkpizzaanyone4pspizzavietnam-cy74lzev1u
 root_author: joythewanderer
 root_permlink: teriyakichickengingerporkpizzaanyone4pspizzavietnam-cy74lzev1u
-root_title: Teriyaki Chicken/ Ginger Pork Pizza 🍕 anyone? (4P's Pizza Vietnam)
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-01-16T08:01:27Z'

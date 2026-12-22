@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: little-sun-charge-solar-charger-with-inbuilt-lamp
 root_author: joythewanderer
 root_permlink: little-sun-charge-solar-charger-with-inbuilt-lamp
-root_title: Little Sun Charge - Solar charger with inbuilt lamp (charity project)
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-23T08:03:57Z'

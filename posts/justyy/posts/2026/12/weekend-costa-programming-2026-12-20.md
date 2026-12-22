@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmRDCkBxWXqKWdHtdvQ4bmneKKwXYmLB7hEckWVgbxhDy8/64bd83e8c650897c17a05f30ac0f66c3.jpg
 children: 3
-votes: 70
-payout: 13.819
+votes: 78
+payout: 14.041
 ---
 
 ## Weekend Costa Programming - 2026-12-20

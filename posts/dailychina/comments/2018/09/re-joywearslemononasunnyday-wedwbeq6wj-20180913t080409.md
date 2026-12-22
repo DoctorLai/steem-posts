@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joywearslemononasunnyday-wedwbeq6wj
 root_author: joythewanderer
 root_permlink: joywearslemononasunnyday-wedwbeq6wj
-root_title: Joy wears Lemon 🍋 on a sunny day.
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-09-13T08:04:09Z'

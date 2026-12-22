@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: walkingoverlongbinmetalbridgeinhanoii-v0xotfo2uf
 root_author: joythewanderer
 root_permlink: walkingoverlongbinmetalbridgeinhanoii-v0xotfo2uf
-root_title: Walking over Long Biên metal bridge in Hanoi
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2019-12-17T08:01:12Z'
