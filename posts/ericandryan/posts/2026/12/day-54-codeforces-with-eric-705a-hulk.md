@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmcKGXQWny7hkNenNQE2JE2Y1LHKsknLftS1q4QUeCga7f/9aeff82c8db4068648d84acfa5e6fd3b.jpg
 children: 0
-votes: 28
-payout: 1.297
+votes: 45
+payout: 14.37
 ---
 
 ## Day 54 - Codeforces with Eric - 705A. Hulk

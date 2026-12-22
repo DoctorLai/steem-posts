@@ -8,7 +8,7 @@ tags: [quote, adage, random, story]
 created: '2018-05-28T00:02:06Z'
 updated: '2018-05-28T00:02:06Z'
 url: /quote/@dailyfortune/daily-fortune---2018-05-28
-children: 3
+children: 1
 votes: 48
 payout: 0
 ---

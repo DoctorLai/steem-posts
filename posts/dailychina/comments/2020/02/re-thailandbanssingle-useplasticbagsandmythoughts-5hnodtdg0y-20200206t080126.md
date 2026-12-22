@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: thailandbanssingle-useplasticbagsandmythoughts-5hnodtdg0y
 root_author: joythewanderer
 root_permlink: thailandbanssingle-useplasticbagsandmythoughts-5hnodtdg0y
-root_title: Moving to hive
+root_title: Thailand bans single-use plastic bags and my thoughts
 depth: 1
 category: steempress
 created: '2020-02-06T08:01:27Z'
