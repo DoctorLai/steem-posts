@@ -30,6 +30,8 @@
   "built": "Oluşturulma: {date}",
   "version": "Sürüm:",
   "sourceCode": "Kaynak kodu",
+  "docs": "Belgeler",
+  "privacy": "Gizlilik politikası",
   "language": "Dil",
   "theme": "Tema",
   "themeAuto": "Otomatik",

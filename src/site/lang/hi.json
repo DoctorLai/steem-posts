@@ -30,6 +30,8 @@
   "built": "{date} को बनाया गया",
   "version": "संस्करण:",
   "sourceCode": "सोर्स कोड",
+  "docs": "दस्तावेज़",
+  "privacy": "गोपनीयता नीति",
   "language": "भाषा",
   "theme": "थीम",
   "themeAuto": "स्वचालित",

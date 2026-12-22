@@ -30,6 +30,8 @@
   "built": "أُنشئ في {date}",
   "version": "الإصدار:",
   "sourceCode": "الشيفرة المصدرية",
+  "docs": "التوثيق",
+  "privacy": "سياسة الخصوصية",
   "language": "اللغة",
   "theme": "المظهر",
   "themeAuto": "تلقائي",

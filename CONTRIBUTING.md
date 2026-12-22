@@ -81,7 +81,7 @@ request — the archive data on `main` is maintained by the sync workflow.
 | `src/sync.js`        | Full / incremental sync orchestration and sync state                    |
 | `src/store.js`       | File layout, YAML front matter, safe file names, atomic writes          |
 | `src/render.js`      | Steem-flavoured Markdown/HTML rendering and sanitization                |
-| `src/site/`          | Static site generator: `build.js`, `templates.js`, feeds, render pool   |
+| `src/site/`          | Static site: `build.js`, `templates.js`, docs, feeds, render pool       |
 | `src/site/assets/`   | `style.css` and the client script `app.js` (language, theme, search)    |
 | `src/site/lang/`     | UI translations (`<code>.json`) and language helpers (`index.js`)       |
 | `src/serve.js`       | Local static server                                                     |

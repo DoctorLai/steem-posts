@@ -158,7 +158,7 @@ function seoTags(
  *
  * @param {object} ctx page context: `{site, root, lang, dir, messages,
  *   languages, assetVersion, builtAt, version, path, feeds, disqus,
- *   localItemPath}`.
+ *   docPages, localItemPath}`.
  * @param {{title?: string, description?: string, keywords?: string[],
  *   i18n?: {type: string, account?: string, page?: number, pages?: number, fallback?: boolean},
  *   image?: string, content: unknown, robots?: string, head?: unknown, foot?: unknown}} page
@@ -216,6 +216,9 @@ ${content}
     site.repoUrl
       ? html`<a href="${site.repoUrl}" rel="noopener">${t(ctx, 'sourceCode')}</a>`
       : '',
+    ...ctx.docPages.map(
+      ({ type, path }) => html`<a href="${ctx.root}${path}">${t(ctx, type)}</a>`
+    ),
   ])}</p>
 </div></footer>
 ${foot}</body>
@@ -547,6 +550,23 @@ ${accounts.map(
 ${ctx.site.description ? html`<p>${ctx.site.description}</p>` : ''}
 </section>
 ${list}`,
+  });
+}
+
+/**
+ * A repository document such as the README. Its text is always English.
+ *
+ * @param {object} ctx
+ * @param {{type: string, description: string, keywords: string[]}} page entry of `DOC_PAGES`.
+ * @param {string} body trusted HTML from `renderDoc`.
+ */
+export function docPage(ctx, { type, description, keywords }, body) {
+  return layout(ctx, {
+    i18n: { type },
+    description,
+    keywords,
+    content: html`<article class="markdown-body" lang="en" dir="ltr">
+${raw(body)}</article>`,
   });
 }
 

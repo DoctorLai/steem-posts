@@ -30,6 +30,8 @@
   "built": "ساخته‌شده در {date}",
   "version": "نسخه:",
   "sourceCode": "کد منبع",
+  "docs": "مستندات",
+  "privacy": "سیاست حفظ حریم خصوصی",
   "language": "زبان",
   "theme": "پوسته",
   "themeAuto": "خودکار",

@@ -30,6 +30,8 @@
   "built": "Gebouwd op {date}",
   "version": "Versie:",
   "sourceCode": "Broncode",
+  "docs": "Documentatie",
+  "privacy": "Privacybeleid",
   "language": "Taal",
   "theme": "Thema",
   "themeAuto": "Automatisch",

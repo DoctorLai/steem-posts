@@ -1,6 +1,6 @@
 # Privacy Policy
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-22_
 
 This policy covers the steem-posts tools in this repository and the static
 archive websites they generate (for example
@@ -19,7 +19,8 @@ archive websites they generate (for example
   independently of advertising.
 - **Advertising uses Google AdSense** when enabled. Google is contacted on
   each page and may use cookies or similar technologies — see
-  [Advertising (Google AdSense)](#advertising-google-adsense).
+  [Advertising (Google AdSense)](#advertising-google-adsense), including
+  [how to opt out](#opting-out-of-personalized-ads).
 - Your language and theme choices are stored **only in your browser**.
 - Images and embedded videos are loaded **directly from their original hosts**,
   which can see your IP address.
@@ -86,6 +87,9 @@ Google may receive your IP address, browser and device details, and the page
 URL (including any `?q=` search terms). It may use cookies to measure visits.
 See [how Google uses information from sites and apps](https://policies.google.com/technologies/partner-sites).
 
+To opt out as a visitor, install Google's
+[Analytics opt-out browser add-on](https://tools.google.com/dlpage/gaoptout).
+
 To omit the script, set `site.googleAnalyticsEnabled` to `false`, rebuild and
 redeploy. Turning off AdSense does not turn off Analytics.
 
@@ -102,6 +106,23 @@ cookies or similar technologies for ad delivery, measurement and
 personalization, subject to its settings and applicable consent choices.
 See [Google's advertising privacy information](https://policies.google.com/technologies/ads)
 and [Google's Privacy Policy](https://policies.google.com/privacy).
+
+Third-party vendors, including Google, use cookies to serve ads based on your
+prior visits to this website or other websites. Google's use of advertising
+cookies enables it and its partners to serve ads to you based on your visit to
+this site and/or other sites on the Internet.
+
+### Opting out of personalized ads
+
+- Turn off personalized advertising from Google in
+  [Ads Settings](https://www.google.com/settings/ads).
+- Opt out of some third-party vendors' use of cookies for personalized
+  advertising at [www.aboutads.info](https://www.aboutads.info/choices/) or, in
+  Europe, [www.youronlinechoices.com](https://www.youronlinechoices.com/).
+
+Opting out limits personalization; it does not remove ads.
+
+### For site owners
 
 Site owners are responsible for meeting Google's approval and consent
 requirements, including configuring a consent manager where required. The

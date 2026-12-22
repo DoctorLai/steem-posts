@@ -30,6 +30,8 @@
   "built": "빌드: {date}",
   "version": "버전:",
   "sourceCode": "소스 코드",
+  "docs": "문서",
+  "privacy": "개인정보처리방침",
   "language": "언어",
   "theme": "테마",
   "themeAuto": "자동",
