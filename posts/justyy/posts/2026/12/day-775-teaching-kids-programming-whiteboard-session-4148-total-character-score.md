@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmeYeYJnFrS7i1uuKvDgdK2kDEjobER3zYCFivsSjuwgCf/ca8c550d88f4b609b0082d7cfcafa7ef.jpg
 children: 3
-votes: 121
-payout: 12.894
+votes: 124
+payout: 13.118
 ---
 
 ### Day 775 - Teaching Kids Programming (Whiteboard Session) - 4148. Total Character Score

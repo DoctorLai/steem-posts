@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: imissmyhair-ihsqigp5r6
 root_author: joythewanderer
 root_permlink: imissmyhair-ihsqigp5r6
-root_title: Moving to hive
+root_title: I miss my 🦄 hair
 depth: 1
 category: steempress
 created: '2020-02-05T08:01:45Z'

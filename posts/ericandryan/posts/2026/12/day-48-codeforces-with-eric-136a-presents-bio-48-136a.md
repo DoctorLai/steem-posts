@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmZ7V3aR8wMiQYKuPJ5GSmx2W3x2WnKFFU7G8ZL2q63XZo/587368206315a4fe9779b42e097d12dd.jpg
 children: 0
 votes: 63
-payout: 14.015
+payout: 13.467
 ---
 
 ## Day 48 Codeforces with Eric - 136A. Presents BIO第48天 136A. 礼物

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmRf9hpZw8mPPwWD3crami6ctjMP7XVZR3dZZPGnefvpke/image.png
 children: 0
 votes: 71
-payout: 14.787
+payout: 13.895
 ---
 
 ## Microsoft Certified: Cloud and AI Security Engineer Associate
