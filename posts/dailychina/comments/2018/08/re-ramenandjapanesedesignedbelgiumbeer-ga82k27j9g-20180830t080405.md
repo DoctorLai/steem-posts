@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: ramenandjapanesedesignedbelgiumbeer-ga82k27j9g
 root_author: joythewanderer
 root_permlink: ramenandjapanesedesignedbelgiumbeer-ga82k27j9g
-root_title: Ramen and Japanese designed Belgium beer
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-08-30T08:04:06Z'

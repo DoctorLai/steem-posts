@@ -13,7 +13,7 @@ created: '2018-06-11T08:02:21Z'
 updated: '2018-06-11T08:02:21Z'
 url: /steemhunt/@rosatravels/ampache-an-open-source-server-to-store-audio-and-streaming-videos#@dailychina/re-ampache-an-open-source-server-to-store-audio-and-streaming-videos-20180611t080219
 children: 0
-votes: 0
+votes: 6
 payout: 0.233
 ---
 

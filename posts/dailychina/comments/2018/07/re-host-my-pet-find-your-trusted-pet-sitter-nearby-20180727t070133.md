@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: host-my-pet-find-your-trusted-pet-sitter-nearby
 root_author: joythewanderer
 root_permlink: host-my-pet-find-your-trusted-pet-sitter-nearby
-root_title: Host My Pet - Find your trusted Pet Sitter Nearby via this app
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-27T07:01:33Z'

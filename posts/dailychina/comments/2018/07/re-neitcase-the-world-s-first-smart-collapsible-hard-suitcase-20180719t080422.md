@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: neitcase-the-world-s-first-smart-collapsible-hard-suitcase
 root_author: joythewanderer
 root_permlink: neitcase-the-world-s-first-smart-collapsible-hard-suitcase
-root_title: Neitcase - The World's First Smart Collapsible Hard Suitcase
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-19T08:04:24Z'

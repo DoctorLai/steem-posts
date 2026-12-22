@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: somemysteriousbot-votingaccountsonsteem-twbil9vw1n
 root_author: joythewanderer
 root_permlink: somemysteriousbot-votingaccountsonsteem-twbil9vw1n
-root_title: Some mysterious bot-voting accounts on Steem
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-08-09T08:02:54Z'

@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: airfly-use-wireless-earbuds-or-airpods-with-wired-headphone-jack
 root_author: joythewanderer
 root_permlink: airfly-use-wireless-earbuds-or-airpods-with-wired-headphone-jack
-root_title: AirFly - use wireless earbuds or AirPods with wired headphone jack
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-06-14T08:02:54Z'

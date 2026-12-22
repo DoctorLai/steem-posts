@@ -13,7 +13,7 @@ created: '2018-06-10T08:10:18Z'
 updated: '2018-06-10T08:10:18Z'
 url: /illustration/@nanosesame/draw-on-blockchain-fresh-drink#@dailychina/re-draw-on-blockchain-fresh-drink-20180610t081016
 children: 0
-votes: 0
+votes: 6
 payout: 0.236
 ---
 

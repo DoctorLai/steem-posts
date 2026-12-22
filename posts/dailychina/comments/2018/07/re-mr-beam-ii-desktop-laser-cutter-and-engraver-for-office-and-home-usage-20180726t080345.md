@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: mr-beam-ii-desktop-laser-cutter-and-engraver-for-office-and-home-usage
 root_author: joythewanderer
 root_permlink: mr-beam-ii-desktop-laser-cutter-and-engraver-for-office-and-home-usage
-root_title: Mr Beam II - Desktop Laser cutter and engraver for office and home usage
+root_title: Moving to hive
 depth: 1
 category: steemhunt
 created: '2018-07-26T08:03:45Z'

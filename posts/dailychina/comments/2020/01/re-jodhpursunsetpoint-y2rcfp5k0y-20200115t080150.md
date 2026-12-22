@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: jodhpursunsetpoint-y2rcfp5k0y
 root_author: joythewanderer
 root_permlink: jodhpursunsetpoint-y2rcfp5k0y
-root_title: Jodhpur Sunset Point
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-01-15T08:01:51Z'

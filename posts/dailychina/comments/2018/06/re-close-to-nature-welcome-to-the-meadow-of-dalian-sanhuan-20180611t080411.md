@@ -13,7 +13,7 @@ created: '2018-06-11T08:04:12Z'
 updated: '2018-06-11T08:04:12Z'
 url: /travel/@bxt/close-to-nature-welcome-to-the-meadow-of-dalian-sanhuan#@dailychina/re-close-to-nature-welcome-to-the-meadow-of-dalian-sanhuan-20180611t080411
 children: 0
-votes: 0
+votes: 6
 payout: 0.233
 ---
 

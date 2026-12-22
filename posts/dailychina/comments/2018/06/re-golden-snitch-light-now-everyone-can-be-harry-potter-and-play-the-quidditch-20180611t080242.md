@@ -13,7 +13,7 @@ created: '2018-06-11T08:02:42Z'
 updated: '2018-06-11T08:02:42Z'
 url: /steemhunt/@wilhb81/golden-snitch-light-now-everyone-can-be-harry-potter-and-play-the-quidditch#@dailychina/re-golden-snitch-light-now-everyone-can-be-harry-potter-and-play-the-quidditch-20180611t080242
 children: 1
-votes: 0
+votes: 7
 payout: 0.238
 ---
 

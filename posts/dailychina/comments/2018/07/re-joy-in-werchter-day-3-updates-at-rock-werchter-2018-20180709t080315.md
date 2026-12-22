@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: joy-in-werchter-day-3-updates-at-rock-werchter-2018
 root_author: joythewanderer
 root_permlink: joy-in-werchter-day-3-updates-at-rock-werchter-2018
-root_title: 「Joy in Werchter」Day 3 updates at Rock Werchter 2018
+root_title: Moving to hive
 depth: 1
 category: musicfestival
 created: '2018-07-09T08:03:15Z'

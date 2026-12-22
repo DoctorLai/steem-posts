@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: sayinggoodbyetothedecadeataseaofbluehousesinjodhpur-cjjqqm27o0
 root_author: joythewanderer
 root_permlink: sayinggoodbyetothedecadeataseaofbluehousesinjodhpur-cjjqqm27o0
-root_title: Saying goodbye to the decade at a sea of blue houses in Jodhpur
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-01-02T08:01:33Z'

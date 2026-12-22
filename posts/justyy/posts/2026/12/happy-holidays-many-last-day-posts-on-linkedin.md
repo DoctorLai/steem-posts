@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmX8xGEivChwib8C355NTPHe6SW2cYoXryJDfFwfiG3KSA/58629dc7d6f580dcaaf1b9266dcc9876.jpg
 children: 3
-votes: 111
-payout: 14.898
+votes: 113
+payout: 14.869
 ---
 
 ## Happy Holidays! Many last-day posts on Linkedin

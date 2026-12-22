@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: thingsistarttomisswhenleavingseasia-mnk070z7nt
 root_author: joythewanderer
 root_permlink: thingsistarttomisswhenleavingseasia-mnk070z7nt
-root_title: Things I start to miss when leaving SE Asia
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2019-12-19T08:01:48Z'

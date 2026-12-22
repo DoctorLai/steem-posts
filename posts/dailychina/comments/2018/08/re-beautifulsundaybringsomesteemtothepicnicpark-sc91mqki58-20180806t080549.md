@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: beautifulsundaybringsomesteemtothepicnicpark-sc91mqki58
 root_author: joythewanderer
 root_permlink: beautifulsundaybringsomesteemtothepicnicpark-sc91mqki58
-root_title: 'Beautiful Sunday: Bring some Steem to the picnic park!'
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-08-06T08:05:51Z'

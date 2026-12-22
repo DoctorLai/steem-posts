@@ -13,7 +13,7 @@ created: '2018-06-12T08:03:54Z'
 updated: '2018-06-12T08:03:54Z'
 url: /travel/@travelgirl/kidsuslandplaycentrejapan-orkjpagzp1#@dailychina/re-kidsuslandplaycentrejapan-orkjpagzp1-20180612t080354
 children: 0
-votes: 0
+votes: 7
 payout: 0.233
 ---
 

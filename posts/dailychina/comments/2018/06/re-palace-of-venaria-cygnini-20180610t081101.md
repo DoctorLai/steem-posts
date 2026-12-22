@@ -13,7 +13,7 @@ created: '2018-06-10T08:11:03Z'
 updated: '2018-06-10T08:11:03Z'
 url: /cn/@victory622/palace-of-venaria-cygnini#@dailychina/re-palace-of-venaria-cygnini-20180610t081101
 children: 0
-votes: 0
+votes: 6
 payout: 0.236
 ---
 

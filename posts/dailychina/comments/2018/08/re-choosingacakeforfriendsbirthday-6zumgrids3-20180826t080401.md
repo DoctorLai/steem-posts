@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: choosingacakeforfriendsbirthday-6zumgrids3
 root_author: joythewanderer
 root_permlink: choosingacakeforfriendsbirthday-6zumgrids3
-root_title: Choosing a cake for friend's birthday
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2018-08-26T08:04:03Z'

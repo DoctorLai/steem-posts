@@ -13,7 +13,7 @@ created: '2018-06-09T08:07:42Z'
 updated: '2018-06-09T08:07:42Z'
 url: /laodr-teahouse/@laodr/3y87gc-laodr-tea-house#@dailychina/re-3y87gc-laodr-tea-house-20180609t080740
 children: 0
-votes: 0
+votes: 6
 payout: 0.237
 ---
 

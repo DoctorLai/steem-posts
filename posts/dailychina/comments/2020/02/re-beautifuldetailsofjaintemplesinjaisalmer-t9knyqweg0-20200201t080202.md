@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: beautifuldetailsofjaintemplesinjaisalmer-t9knyqweg0
 root_author: joythewanderer
 root_permlink: beautifuldetailsofjaintemplesinjaisalmer-t9knyqweg0
-root_title: Beautiful details of Jain Temples in Jaisalmer
+root_title: Moving to hive
 depth: 1
 category: steempress
 created: '2020-02-01T08:02:03Z'

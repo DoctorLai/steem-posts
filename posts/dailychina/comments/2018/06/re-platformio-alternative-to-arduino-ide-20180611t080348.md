@@ -13,7 +13,7 @@ created: '2018-06-11T08:03:48Z'
 updated: '2018-06-11T08:03:48Z'
 url: /steemhunt/@superoo7/platformio-alternative-to-arduino-ide#@dailychina/re-platformio-alternative-to-arduino-ide-20180611t080348
 children: 0
-votes: 0
+votes: 6
 payout: 0.233
 ---
 
