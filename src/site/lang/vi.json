@@ -30,6 +30,8 @@
   "built": "Tạo lúc {date}",
   "version": "Phiên bản:",
   "sourceCode": "Mã nguồn",
+  "docs": "Tài liệu",
+  "privacy": "Chính sách quyền riêng tư",
   "language": "Ngôn ngữ",
   "theme": "Giao diện",
   "themeAuto": "Tự động",

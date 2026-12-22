@@ -26,6 +26,9 @@ The project is not published as a package, so versions are dates
 - Every HTML page now includes `description` and `keywords` meta tags.
   Posts and comments without readable body text use the title and author
   for the description.
+- **Documentation and privacy pages:** the build publishes `README.md` as
+  `/docs/` and `PRIVACY.md` as `/privacy/`, links them in every page footer
+  and lists them in `sitemap.xml`.
 
 ### Changed
 
@@ -39,7 +42,9 @@ The project is not published as a package, so versions are dates
   answered account and content lookups but returned errors for listings, so
   they moved to the end of `config.json` and the built-in defaults.
 - Privacy docs now describe AdSense as an optional third-party advertising
-  integration and clarify consent responsibilities for site owners.
+  integration and clarify consent responsibilities for site owners. They
+  also cover advertising cookies and how to opt out of personalized ads.
+- The README folds its activity and language badges by default.
 
 ### Fixed
 

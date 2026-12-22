@@ -1,34 +1,36 @@
 # steem-posts
 
-<!-- Status -->
+<!-- badges:start -->
 
 [![CI](https://github.com/DoctorLai/steem-posts/actions/workflows/ci.yaml/badge.svg)](https://github.com/DoctorLai/steem-posts/actions/workflows/ci.yaml)
 [![Deploy to GitHub Pages](https://github.com/DoctorLai/steem-posts/actions/workflows/deploy.yaml/badge.svg)](https://github.com/DoctorLai/steem-posts/actions/workflows/deploy.yaml)
 [![Sync Steem posts](https://github.com/DoctorLai/steem-posts/actions/workflows/sync.yaml/badge.svg)](https://github.com/DoctorLai/steem-posts/actions/workflows/sync.yaml)
-![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/steem-posts/badges/javascript.json)
-![Top language](https://img.shields.io/github/languages/top/DoctorLai/steem-posts)
 [![Code style: Prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
 [![License: MIT](https://img.shields.io/github/license/DoctorLai/steem-posts)](./LICENSE)
 ![Version](https://img.shields.io/github/package-json/v/DoctorLai/steem-posts)
 ![Node.js](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fsteem-posts%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=node.js&logoColor=white&color=5FA04E)
 [![i18n: 25 languages](https://img.shields.io/badge/i18n-25_languages-blue)](./src/site/lang)
 [![Privacy policy](https://img.shields.io/badge/privacy-policy-blue)](./PRIVACY.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
+[Ask DeepWiki](https://deepwiki.com/DoctorLai/steem-posts)
 
-<!-- Project activity -->
+<details>
+<summary>Repository activity and languages</summary>
 
+![JavaScript](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/DoctorLai/steem-posts/badges/javascript.json)
+![Top language](https://img.shields.io/github/languages/top/DoctorLai/steem-posts)
 ![Last commit](https://img.shields.io/github/last-commit/DoctorLai/steem-posts)
 ![Commit activity](https://img.shields.io/github/commit-activity/m/DoctorLai/steem-posts)
 ![Repo size](https://img.shields.io/github/repo-size/DoctorLai/steem-posts)
 [![Open issues](https://img.shields.io/github/issues/DoctorLai/steem-posts)](https://github.com/DoctorLai/steem-posts/issues)
 [![Open PRs](https://img.shields.io/github/issues-pr/DoctorLai/steem-posts)](https://github.com/DoctorLai/steem-posts/pulls)
-
-<!-- Community -->
-
 [![Stars](https://img.shields.io/github/stars/DoctorLai/steem-posts?style=social)](https://github.com/DoctorLai/steem-posts/stargazers)
 [![Forks](https://img.shields.io/github/forks/DoctorLai/steem-posts?style=social)](https://github.com/DoctorLai/steem-posts/network/members)
 [![Watchers](https://img.shields.io/github/watchers/DoctorLai/steem-posts?style=social)](https://github.com/DoctorLai/steem-posts/watchers)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
-[Ask DeepWiki](https://deepwiki.com/DoctorLai/steem-posts)
+
+</details>
+
+<!-- badges:end -->
 
 Archive the **posts and comments** of any Steem accounts into this repository,
 and publish them as a fast, paginated, multilingual **static website** on
@@ -36,6 +38,8 @@ GitHub Pages — with archive updates proposed automatically every day.
 
 **Live archive:** <https://doctorlai.github.io/steem-posts/@justyy/posts> ·
 <https://doctorlai.github.io/steem-posts/@justyy/comments>
+
+**Documentation:** <https://doctorlai.github.io/steem-posts/docs/>
 
 ## Features
 
@@ -247,6 +251,10 @@ configuration.
 | `/@<account>/comments`   | Comments with their context (reply to whom, on which post)                        |
 | `/@<account>/<permlink>` | A single post or comment, like `https://steemit.com/@<account>/<permlink>`        |
 | `/@<account>/feed.xml`   | Atom feed of the latest 20 posts (when the public URL is known)                   |
+
+`README.md` and `PRIVACY.md` next to the config file are published as `/docs/`
+and `/privacy/` and linked in the footer of every page. If you publish your own
+archive, review `PRIVACY.md` so that it describes your site.
 
 - **Rendering** follows Steemit: Markdown with inline HTML, single line breaks
   kept, `<html>…</html>` bodies as raw HTML, bare image URLs shown as images,

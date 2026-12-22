@@ -137,6 +137,8 @@ export function localizedHead(siteTitle, data = {}, messages, locale) {
   } else if (type === 'notFound') {
     title = messages.notFound;
     description = messages.notFoundText;
+  } else if (type === 'docs' || type === 'privacy') {
+    title = messages[type];
   } else if (account) {
     terms.push(account, messages[type]);
     if (page) {

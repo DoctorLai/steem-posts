@@ -30,6 +30,8 @@
   "built": "{date}-এ তৈরি",
   "version": "সংস্করণ:",
   "sourceCode": "সোর্স কোড",
+  "docs": "ডকুমেন্টেশন",
+  "privacy": "গোপনীয়তা নীতি",
   "language": "ভাষা",
   "theme": "থিম",
   "themeAuto": "স্বয়ংক্রিয়",

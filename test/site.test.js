@@ -297,6 +297,48 @@ test('warns about non-array tags without losing the item or its category', async
   );
 });
 
+test('publishes the README and privacy policy and links them from every footer', async () => {
+  const { config, root } = await fixture({
+    site: { repoUrl: 'https://github.com/o/r' },
+  });
+  await fs.writeFile(
+    path.join(root, 'README.md'),
+    '# Archive\n\n<!-- badges:start -->\n![B](https://img.example/b.svg)\n<!-- badges:end -->\n\nWrapped\nline by @alice.\n\n## Support & Policies\n\n[Top](#support--policies) [privacy](./PRIVACY.md#ads) [license](LICENSE) [web](https://x.example/)\n'
+  );
+  await fs.writeFile(path.join(root, 'PRIVACY.md'), '# Privacy\n\n## Ads\n');
+  const baseUrl = 'https://user.github.io/repo';
+  await buildSite({ config, now: NOW, threads: 1, baseUrl });
+
+  const docs = await read(config, 'docs/index.html');
+  assert.match(docs, /<title>Documentation · Steem Posts Archive<\/title>/);
+  assert.ok(docs.includes(`<link rel="canonical" href="${baseUrl}/docs/">`));
+  assert.doesNotMatch(docs, /img\.example/);
+  assert.match(docs, /<p>Wrapped\nline by @alice\.<\/p>/);
+  assert.match(docs, /<h2 id="support--policies">/);
+  for (const href of [
+    '#support--policies',
+    '../privacy/#ads',
+    'https://github.com/o/r/blob/main/LICENSE',
+    'https://x.example/',
+  ])
+    assert.ok(docs.includes(`<a href="${href}">`), href);
+
+  for (const [file, base] of [
+    ['index.html', './'],
+    ['@alice/p1/index.html', '../../'],
+    ['404.html', '/repo/'],
+  ])
+    assert.ok(
+      (await read(config, file)).includes(
+        `<a href="${base}privacy/"><span data-i18n="privacy">Privacy policy</span></a>`
+      ),
+      file
+    );
+  const sitemap = await read(config, 'sitemap.xml');
+  for (const page of ['docs/', 'privacy/'])
+    assert.ok(sitemap.includes(`<loc>${baseUrl}/${page}</loc>`), page);
+});
+
 test('controls Google Analytics and AdSense independently in every HTML page head', async () => {
   const client = 'ca-pub-1234567890123456';
   const analytics =

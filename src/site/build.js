@@ -15,10 +15,12 @@ import {
   slugFor,
 } from '../store.js';
 import { getVersionInfo } from '../version.js';
+import { DOC_PAGES, renderDoc } from './docs.js';
 import { atomFeed } from './feed.js';
 import { getDirection, LANGUAGES, loadMessages } from './lang/index.js';
 import { defaultThreads, renderBodies } from './render-pool.js';
 import {
+  docPage,
   formatDateTime,
   homePage,
   itemPage,
@@ -251,6 +253,7 @@ async function writeSitemap(writer, baseUrl, paths) {
  *   @<account>/<slug>/                  a single post or comment
  *   @<account>/search.json              post index used by the search box
  *   @<account>/feed.xml                 Atom feed (when a base URL is known)
+ *   docs/, privacy/                     README.md and PRIVACY.md (when present)
  *   404.html, assets/, lang/, sitemap.xml (when a base URL is known)
  *
  * @param {object} params
@@ -343,6 +346,15 @@ export async function buildSite({
     .update(appJs)
     .digest('hex')
     .slice(0, 10);
+  const docPages = [];
+  for (const page of DOC_PAGES) {
+    try {
+      const file = path.join(config.rootDir, page.file);
+      docPages.push({ ...page, markdown: await fs.readFile(file, 'utf8') });
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
   const builtAt = formatDateTime(isoSeconds(now));
   const pageContext = {
     site,
@@ -357,6 +369,7 @@ export async function buildSite({
     // Disqus needs the public URL of each page; without it a preview build
     // would register threads under the preview address.
     disqus: site.baseUrl ? site.disqus : '',
+    docPages,
     localItemPath,
   };
   const ctxFor = (pagePath, root = rootFor(pagePath)) => ({
@@ -379,6 +392,17 @@ export async function buildSite({
   }
   await writer.write('.nojekyll', '');
   await writer.write('index.html', homePage(ctxFor(''), accounts));
+  for (const page of docPages) {
+    const ctx = ctxFor(page.path);
+    const body = renderDoc(page.markdown, {
+      root: ctx.root,
+      pages: docPages,
+      repoUrl: site.repoUrl,
+      branch: site.branch,
+    });
+    await writer.write(`${page.path}index.html`, docPage(ctx, page, body));
+    sitemap.push({ path: page.path });
+  }
   const basePath = site.baseUrl
     ? `${new URL(site.baseUrl).pathname.replace(/\/+$/, '')}/`
     : '/';

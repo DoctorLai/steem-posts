@@ -30,6 +30,8 @@
   "built": "Dibuat {date}",
   "version": "Versi:",
   "sourceCode": "Kode sumber",
+  "docs": "Dokumentasi",
+  "privacy": "Kebijakan privasi",
   "language": "Bahasa",
   "theme": "Tema",
   "themeAuto": "Otomatis",

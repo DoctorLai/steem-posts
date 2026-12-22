@@ -30,6 +30,8 @@
   "built": "Généré le {date}",
   "version": "Version :",
   "sourceCode": "Code source",
+  "docs": "Documentation",
+  "privacy": "Politique de confidentialité",
   "language": "Langue",
   "theme": "Thème",
   "themeAuto": "Automatique",

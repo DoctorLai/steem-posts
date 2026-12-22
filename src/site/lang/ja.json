@@ -30,6 +30,8 @@
   "built": "ビルド日時 {date}",
   "version": "バージョン：",
   "sourceCode": "ソースコード",
+  "docs": "ドキュメント",
+  "privacy": "プライバシーポリシー",
   "language": "言語",
   "theme": "テーマ",
   "themeAuto": "自動",

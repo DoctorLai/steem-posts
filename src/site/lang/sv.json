@@ -30,6 +30,8 @@
   "built": "Byggd {date}",
   "version": "Version:",
   "sourceCode": "Källkod",
+  "docs": "Dokumentation",
+  "privacy": "Integritetspolicy",
   "language": "Språk",
   "theme": "Tema",
   "themeAuto": "Automatiskt",

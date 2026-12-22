@@ -30,6 +30,8 @@
   "built": "נבנה ב-{date}",
   "version": "גרסה:",
   "sourceCode": "קוד מקור",
+  "docs": "תיעוד",
+  "privacy": "מדיניות פרטיות",
   "language": "שפה",
   "theme": "ערכת נושא",
   "themeAuto": "אוטומטי",
