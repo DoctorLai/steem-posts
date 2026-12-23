@@ -51,6 +51,8 @@ The project is not published as a package, so versions are dates
 - The language switcher now updates translated text in the page title, meta
   description, keywords and Open Graph tags as well as the visible UI.
 - Replaced the broken DeepWiki badge in the README with a text link.
+- HTML comments nested inside other comment markers are removed completely
+  instead of showing part of the hidden text (CodeQL alert 1).
 - Sync deduplicates by author and permlink. If a node repeats a full page or
   the sync cannot recover a vanished page anchor, it reports failure instead
   of treating partial history as complete.

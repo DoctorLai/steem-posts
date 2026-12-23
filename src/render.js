@@ -342,9 +342,14 @@ function prepare(body) {
   const trimmed = text.trim();
   const wrapped = /^<html>([\s\S]*)<\/html>$/i.exec(trimmed);
   const isHtml = Boolean(wrapped) || /^<p>[\s\S]*<\/p>/i.test(trimmed);
-  const source = (wrapped ? wrapped[1] : text)
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<!--/g, '&lt;!--');
+  let source = wrapped ? wrapped[1] : text;
+  let previous;
+  // Removing a comment can join the text around it into another comment.
+  do {
+    previous = source;
+    source = source.replace(/<!--[\s\S]*?-->/g, '');
+  } while (source !== previous);
+  source = source.replace(/<!--/g, '&lt;!--');
   return isHtml ? source : markdown.render(source);
 }
 
