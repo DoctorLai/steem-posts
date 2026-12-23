@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmUVo1c33MMneaNBRgNNy9vYGCqmnAPWdwS8gormccMmz8/image.png
 children: 0
 votes: 193
-payout: 14.368
+payout: 13.712
 ---
 
 ## Adsense Approved Less than a Week (5 Days)
