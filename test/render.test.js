@@ -139,6 +139,10 @@ test('drops HTML comments without swallowing the rest of the post', () => {
   assert.doesNotMatch(html, /hidden/);
   assert.match(html, /c &lt;!-- unclosed/);
   assert.match(html, /<p>d<\/p>/);
+  assert.equal(
+    render('a <!<!-- x -->-- hidden --> b').html,
+    render('a <!-- hidden --> b').html
+  );
 });
 
 test('ROOT_TOKEN placeholders are substituted per page', () => {
