@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmVBxTcyRNZcvQuX9F6YmAsFCivn9Didvnx3ugUaSCJknv/8cf0533eb6a7d56a947d6b75c518312e.jpg
 children: 0
-votes: 9
-payout: 1.142
+votes: 21
+payout: 13.698
 ---
 
 - [check string is pangram](https://helloacm.com/golang-check-if-the-sentence-is-pangram/)

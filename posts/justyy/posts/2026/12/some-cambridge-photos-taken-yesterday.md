@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmac5133EWwQhAFHTsHApTRsGi111s37QCuVb2t5ZZ9cUd/37e0029e3f41b56e2250690e4f3e69ae.jpg
 children: 0
 votes: 193
-payout: 14.005
+payout: 13.624
 ---
 
 ## Some Cambridge Photos Taken Yesterday
