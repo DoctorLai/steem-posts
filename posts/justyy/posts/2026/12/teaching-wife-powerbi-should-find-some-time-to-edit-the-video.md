@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmWEwWPCBKPkipvxbcqTTdZLTP1bn8GjA7rhh6dka1p6Em/image.png
 children: 3
-votes: 148
-payout: 13.127
+votes: 149
+payout: 13.32
 ---
 
 ### Teaching Wife PowerBI - should find some time to edit the video

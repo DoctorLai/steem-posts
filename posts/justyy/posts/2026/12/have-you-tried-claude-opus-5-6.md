@@ -11,9 +11,9 @@ url: /blog/@justyy/have-you-tried-claude-opus-5-6
 app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmPAcfd4dokx1RMBJhiJcoKnXiTnzjtrUFQ6f3Xyd1i7kx/f0de4e1573ecb8fbbf744d4b4c456e60.jpg
-children: 0
-votes: 52
-payout: 14.095
+children: 1
+votes: 57
+payout: 14.483
 ---
 
 ## I've started using it in Visual Studio Code.

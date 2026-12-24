@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmfLAKHgz3aPdDnJo5xkj7HDd7Yad8fsXzF6epFKvKnSNU/9b59c39902a74caaa72defcfc1a65cfe.jpg
 children: 0
 votes: 29
-payout: 13.495
+payout: 13.048
 ---
 
 ## Day 50 - Codeforces with Eric - 318A. Even Odds BIO第50天 318A. 奇偶

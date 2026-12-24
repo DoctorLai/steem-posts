@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmRuxv88agfEnEQ5HWR6SWkFxWZH7LjmgvQ1vzVHHxCCvq/add2288f09d3a49c9b78b999d7b58905.jpg
 children: 0
 votes: 35
-payout: 13.861
+payout: 13.48
 ---
 
 ## Day 49 - Codeforces with Eric - 160A. Twins
