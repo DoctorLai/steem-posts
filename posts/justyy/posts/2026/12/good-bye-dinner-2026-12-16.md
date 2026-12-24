@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmeMKCtSdcFAo5iXZqi7cw4CYDkvw5gRfoK6LMiJshNnZT/b49ef5e825447377cf46fcbf93039e53.jpg
 children: 0
 votes: 73
-payout: 14.912
+payout: 14.307
 ---
 
 ## Time to say goodbye!

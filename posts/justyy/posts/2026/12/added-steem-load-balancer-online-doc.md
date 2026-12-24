@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmRE9rHSnkB3meeJx3mEdJxYHupYZMN9XeryEK41t13rXa/image.png
 children: 3
-votes: 133
-payout: 12.974
+votes: 142
+payout: 13.809
 ---
 
 ## Added Steem Load Balancer Online Doc
