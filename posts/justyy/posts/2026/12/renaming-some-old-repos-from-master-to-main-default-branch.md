@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmatsT8YTw3TETkFi7zVGnXRFtyfBXgZK4Ys6ssZWcgFgR/dc950eb0cb22de0fa2a11e7d1e529ab4.png
 children: 3
-votes: 32
-payout: 13.251
+votes: 36
+payout: 13.617
 ---
 
 ## Renaming some old repos from master to main default branch

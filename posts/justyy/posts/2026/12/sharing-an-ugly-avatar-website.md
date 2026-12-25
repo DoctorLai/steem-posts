@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmSARcRgcWHUCXhbzjSMHjMMEeFRXDAigvGzyGGUWwr8z1/98db0fd7937e47ccd87c33cbdf0d537d.png
 children: 0
-votes: 152
-payout: 14.541
+votes: 154
+payout: 14.874
 ---
 
 ## Ugly Avatar

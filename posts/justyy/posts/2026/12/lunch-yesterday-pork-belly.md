@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmNWi3M8m2FCFkpXR97Ca6hdsw67C15yeZAshKrjdy3Gss/47682d3003ecdc1ac4e98d5f36296b39.jpg
 children: 2
 votes: 51
-payout: 14.308
+payout: 13.868
 ---
 
 ## Cost 5.1 GBP
