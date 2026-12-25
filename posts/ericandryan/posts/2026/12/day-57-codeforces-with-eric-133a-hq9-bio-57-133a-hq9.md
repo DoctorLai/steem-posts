@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmfTF6sRJHvopdt9wQdVKJC84PPh66ST8SSMCoXkmauMrY/da24d7c1e2e4c96a17e03d66091e230f.jpg
 children: 0
-votes: 77
-payout: 13.441
+votes: 78
+payout: 13.585
 ---
 
 ## Day 57 - Codeforces with Eric - 133A. HQ9+ BIO第57天 133A. HQ9+

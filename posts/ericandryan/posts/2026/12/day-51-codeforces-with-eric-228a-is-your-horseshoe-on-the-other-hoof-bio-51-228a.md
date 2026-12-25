@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmXq6XucjtBedf33vY2zhPvCMnCrP1mHjDVHwkrxXLaYeC/85cc143427d6481277cac9eeb764072c.jpg
 children: 0
 votes: 150
-payout: 14.162
+payout: 13.617
 ---
 
 ## Day 51 - Codeforces with Eric - 228A - Is your horseshoe on the other hoof?

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmec6C4Etr1us51p23ytCN78jXb3HCsN6DzLTmj78pSv2C/f122156e64eca91f9b5bbae93d872f5d.jpg
 children: 0
 votes: 195
-payout: 14.391
+payout: 13.845
 ---
 
 ## AMD is next to Microsoft in Cambridge

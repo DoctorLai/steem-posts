@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmPAcfd4dokx1RMBJhiJcoKnXiTnzjtrUFQ6f3Xyd1i7kx/f0de4e1573ecb8fbbf744d4b4c456e60.jpg
 children: 1
-votes: 57
-payout: 14.483
+votes: 59
+payout: 14.612
 ---
 
 ## I've started using it in Visual Studio Code.
