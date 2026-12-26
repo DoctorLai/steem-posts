@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmc56PamvhuWv7LhHTFF9PuCHNjaTSqqi35nsgLkHPMnRZ/f10d44b123014e3b108c9bf449f984b3.jpg
 children: 0
-votes: 25
-payout: 1.179
+votes: 114
+payout: 14.372
 ---
 
 ## BIO第58天 469A. I wanner be the guy
