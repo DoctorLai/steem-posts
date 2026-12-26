@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmVv1FC8cDAAvAaoDrXCfUtsmcutLwns37nmE4716vbYNs/image.png
 children: 0
-votes: 158
-payout: 13.723
+votes: 159
+payout: 13.846
 ---
 
 Node is down and I am repairing it. ETR is a few hours.

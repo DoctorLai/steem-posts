@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmbiXRYKwQcKk3uQKhbGk4r83TUSm6zkZNLzYHLG1BKavg/c0c30a6e64f1d6ba9c7bf4c6dd10f1ee.jpg
 children: 0
-votes: 77
-payout: 14.736
+votes: 79
+payout: 14.872
 ---
 
 Last night, Friends gathered at this special time of year to celebrate Christmas and welcome the New Year together. 🎄✨

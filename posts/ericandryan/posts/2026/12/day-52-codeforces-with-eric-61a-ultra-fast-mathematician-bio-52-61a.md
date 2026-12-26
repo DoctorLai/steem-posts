@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmaz17W8eHnXJbD5aaWMJxLrs426uEtTGATeFaHfcE6wFm/c0ca93a7a4ef2bd49785f600e57c6aaf.jpg
 children: 0
 votes: 33
-payout: 13.754
+payout: 13.34
 ---
 
 ## Day 52 - Codeforces with Eric - 61A. Ultra-Fast Mathematician
