@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmTjgbRPNiACdSiyLF5adTw9rsNDBMLf8AXbGtaDNxPpJn/28dc132bf2420b671050c0aa75f33bd3.png
 children: 2
-votes: 55
-payout: 13.915
+votes: 56
+payout: 13.895
 ---
 
 Node api2.justyy.com was down - and I've repaired it. It was the same "Unexpected EOF" error.
