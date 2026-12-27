@@ -29,6 +29,7 @@ The project is not published as a package, so versions are dates
 - **Documentation and privacy pages:** the build publishes `README.md` as
   `/docs/` and `PRIVACY.md` as `/privacy/`, links them in every page footer
   and lists them in `sitemap.xml`.
+- `config.json` now also syncs the `ryan-lai` account.
 
 ### Changed
 
@@ -38,9 +39,9 @@ The project is not published as a package, so versions are dates
   covers the 7-day payout window and one week after it, so later votes and
   replies are also picked up.
 - RPC nodes that serve the post and comment listing APIs are tried first. On
-  2026-12-10, `api.justyy.com`, `api.steemyy.com` and `steemd.steemworld.org`
-  answered account and content lookups but returned errors for listings, so
-  they moved to the end of `config.json` and the built-in defaults.
+  2026-12-10, `api.justyy.com` and `steemd.steemworld.org` answered account
+  and content lookups but returned errors for listings, so they moved to the
+  end of `config.json` and the built-in defaults.
 - Privacy docs now describe AdSense as an optional third-party advertising
   integration and clarify consent responsibilities for site owners. They
   also cover advertising cookies and how to opt out of personalized ads.
@@ -133,6 +134,6 @@ A rewrite of the project as a sync service plus a static site generator.
 - Initial backup script: fetched recent blog posts of configured authors into
   Markdown files with per-author indexes and an SQL import script.
 
-[Unreleased]: https://github.com/DoctorLai/steem-posts/compare/main...HEAD
+[Unreleased]: https://github.com/DoctorLai/steem-posts/compare/861be4d...HEAD
 [2026.12.8]: https://github.com/DoctorLai/steem-posts/pull/2
 [1.0.0]: https://github.com/DoctorLai/steem-posts/pull/1
