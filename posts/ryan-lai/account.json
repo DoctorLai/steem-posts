@@ -1,0 +1,15 @@
+{
+  "account": "ryan-lai",
+  "created": "2025-03-23T13:36:36Z",
+  "profile": {},
+  "sync": {
+    "posts": {
+      "complete": true,
+      "lastFullSync": "2026-12-27"
+    },
+    "comments": {
+      "complete": true,
+      "lastFullSync": "2026-12-27"
+    }
+  }
+}

@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmVVXTrbkWmGJk4jarV3SMwBg42oW7ZWwTgMR3zr8k67m8/5e31e5b137a81f7335e5b33c48c75308.jpg
 children: 0
-votes: 28
-payout: 13.795
+votes: 34
+payout: 13.82
 ---
 
 ## Day 59 - Codeforces with Eric - 144A. Arrival of the General

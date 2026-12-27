@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmX8xGEivChwib8C355NTPHe6SW2cYoXryJDfFwfiG3KSA/58629dc7d6f580dcaaf1b9266dcc9876.jpg
 children: 3
 votes: 113
-payout: 14.869
+payout: 14.63
 ---
 
 ## Happy Holidays! Many last-day posts on Linkedin
