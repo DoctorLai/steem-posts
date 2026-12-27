@@ -29,6 +29,7 @@ The project is not published as a package, so versions are dates
 - **Documentation and privacy pages:** the build publishes `README.md` as
   `/docs/` and `PRIVACY.md` as `/privacy/`, links them in every page footer
   and lists them in `sitemap.xml`.
+- `config.json` now also syncs the `ryan-lai` account.
 
 ### Changed
 
