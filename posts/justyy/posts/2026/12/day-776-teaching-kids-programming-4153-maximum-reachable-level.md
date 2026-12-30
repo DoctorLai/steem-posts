@@ -11,9 +11,9 @@ url: /blog/@justyy/day-776-teaching-kids-programming-4153-maximum-reachable-leve
 app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmU4HPjxiX8r3QtMLx5Q6FBRXmXdypiwNR218ACUENYAqm/343d49fb0c1b183c476d8cf83883996e.jpg
-children: 0
-votes: 120
-payout: 12.677
+children: 3
+votes: 128
+payout: 12.718
 ---
 
 ## 4153. Maximum Reachable Level

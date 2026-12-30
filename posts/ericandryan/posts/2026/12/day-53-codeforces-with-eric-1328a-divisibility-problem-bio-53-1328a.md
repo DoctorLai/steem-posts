@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmU4ptJS5aGVKueeJDWgP6VtLhqitaG5Qj75dB91puV4KN/f2d8582b379977e19ba33873f9c93a0c.jpg
 children: 0
 votes: 60
-payout: 14.138
+payout: 13.638
 ---
 
 ## Day 53 - Codeforces with Eric - 1328A. Divisibility Problem BIO第53天 1328A. 除法问题

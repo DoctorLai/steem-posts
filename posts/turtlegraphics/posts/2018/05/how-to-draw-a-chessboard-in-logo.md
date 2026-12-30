@@ -10,7 +10,7 @@ updated: '2018-05-22T19:44:48Z'
 url: /busy/@turtlegraphics/how-to-draw-a-chessboard-in-logo
 app: busy/2.4.0
 format: markdown
-children: 2
+children: 1
 votes: 50
 payout: 7.665
 ---

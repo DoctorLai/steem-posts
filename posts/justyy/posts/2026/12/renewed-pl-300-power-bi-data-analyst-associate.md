@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmSCW5wMZBYTYDG36sja3uACd8Aree3P5kfT2cZfB7NWM1/4d432c1303aab0a627cbbe1025b38b0c.png
 children: 0
 votes: 163
-payout: 14.199
+payout: 13.826
 ---
 
 ## I've renewed the PL-300 Microsoft Power BI Data Analyst Associate for another year!

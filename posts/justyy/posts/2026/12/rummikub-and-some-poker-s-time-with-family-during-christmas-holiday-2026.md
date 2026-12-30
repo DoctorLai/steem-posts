@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmdxawJiiQ2M1dp53C6FLxc9ZhFsJ8BSXLbPdgkuZVQB2i/7fe75d51cfba02b15c52f1f1150b4818.jpg
 children: 3
-votes: 185
-payout: 15.345
+votes: 188
+payout: 15.177
 ---
 
 ![7fe75d51cfba02b15c52f1f1150b4818.jpg](https://cdn.steemitimages.com/DQmdxawJiiQ2M1dp53C6FLxc9ZhFsJ8BSXLbPdgkuZVQB2i/7fe75d51cfba02b15c52f1f1150b4818.jpg)

@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmahQ9NfTH2DdKdMgXM62TNrvkmFUqLUYnApWPKbasgWKm/e4149bcb5b0e11b197bcb91efd9aaa7f.jpg
 children: 0
-votes: 69
-payout: 12.916
+votes: 70
+payout: 12.97
 ---
 
 ## Day 60 Codeforces with Eric - BIO第60天 996A. Hit the Lottery

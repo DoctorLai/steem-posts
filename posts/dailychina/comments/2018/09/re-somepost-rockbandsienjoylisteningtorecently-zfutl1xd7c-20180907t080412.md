@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: somepost-rockbandsienjoylisteningtorecently-zfutl1xd7c
 root_author: joythewanderer
 root_permlink: somepost-rockbandsienjoylisteningtorecently-zfutl1xd7c
-root_title: Moving to hive
+root_title: Some post-rock bands I enjoy listening to recently
 depth: 1
 category: steempress
 created: '2018-09-07T08:04:15Z'
