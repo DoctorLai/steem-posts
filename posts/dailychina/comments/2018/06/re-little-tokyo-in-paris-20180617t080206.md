@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: little-tokyo-in-paris
 root_author: joythewanderer
 root_permlink: little-tokyo-in-paris
-root_title: Moving to hive
+root_title: Little Tokyo in Paris
 depth: 1
 category: travel
 created: '2018-06-17T08:02:06Z'

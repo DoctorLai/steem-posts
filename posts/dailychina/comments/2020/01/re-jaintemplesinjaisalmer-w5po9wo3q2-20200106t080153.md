@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: jaintemplesinjaisalmer-w5po9wo3q2
 root_author: joythewanderer
 root_permlink: jaintemplesinjaisalmer-w5po9wo3q2
-root_title: Moving to hive
+root_title: Jain temples in Jaisalmer
 depth: 1
 category: steempress
 created: '2020-01-06T08:01:54Z'

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmWEwWPCBKPkipvxbcqTTdZLTP1bn8GjA7rhh6dka1p6Em/image.png
 children: 3
 votes: 149
-payout: 13.32
+payout: 12.811
 ---
 
 ### Teaching Wife PowerBI - should find some time to edit the video

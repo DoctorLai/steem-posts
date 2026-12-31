@@ -6,7 +6,7 @@ parent_author: joythewanderer
 parent_permlink: throwbacktobeautifuldanang-75eg2bbkxh
 root_author: joythewanderer
 root_permlink: throwbacktobeautifuldanang-75eg2bbkxh
-root_title: Moving to hive
+root_title: Throwback to beautiful Da Nang
 depth: 1
 category: steempress
 created: '2020-01-17T08:01:24Z'

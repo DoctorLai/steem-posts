@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmbTMHR6s9GZPusw2Ho8zYzu2XmKFACZDxjvRVAQMq4Bhj/image.png
 children: 0
-votes: 112
-payout: 14.971
+votes: 113
+payout: 14.639
 ---
 
 ## I've repaired the node api3.justyy.com and the node is working fine.

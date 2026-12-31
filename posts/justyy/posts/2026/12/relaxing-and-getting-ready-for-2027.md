@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmP1y34rvVjnUAjor1LNpamwtWAMfZXYWUGXBQ3SLUdEwD/a94029714fe15a46400feac0e7201ab2.jpg
 children: 3
-votes: 162
-payout: 14.202
+votes: 164
+payout: 14.275
 ---
 
 ## Relaxing and Getting Ready for 2027!

@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmYqYepkpXt1j8i3a6toadp2GcZFedzfizeebzMRy4Vbet/354a90f4cbd407c6eea3798695bd155f.jpg
 children: 2
 votes: 150
-payout: 15.063
+payout: 14.413
 ---
 
 Give a picture and here is the [Prompt](https://doctorlai.github.io/prompts):

@@ -6,14 +6,14 @@ parent_author: joythewanderer
 parent_permlink: oyster-breakfast-at-bastille-market-in-paris
 root_author: joythewanderer
 root_permlink: oyster-breakfast-at-bastille-market-in-paris
-root_title: Moving to hive
+root_title: Oyster breakfast at Bastille market in Paris
 depth: 1
 category: food
 created: '2018-06-11T08:03:27Z'
 updated: '2018-06-11T08:03:27Z'
 url: /food/@joythewanderer/oyster-breakfast-at-bastille-market-in-paris#@dailychina/re-oyster-breakfast-at-bastille-market-in-paris-20180611t080326
 children: 1
-votes: 6
+votes: 0
 payout: 0.233
 ---
 
