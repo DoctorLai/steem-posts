@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmRE9rHSnkB3meeJx3mEdJxYHupYZMN9XeryEK41t13rXa/image.png
 children: 3
 votes: 144
-payout: 13.933
+payout: 12.967
 ---
 
 ## Added Steem Load Balancer Online Doc
