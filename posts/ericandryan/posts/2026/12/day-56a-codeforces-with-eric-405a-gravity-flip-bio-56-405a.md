@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmcWV92R3GRN9urxJd9ATa3Bssn1jmfG472p7mFH9QKfXw/9233741ee3b318cb4334a1a136cdcdc3.jpg
 children: 0
 votes: 104
-payout: 12.613
+payout: 12.037
 ---
 
 ## Day 56A - Codeforces with Eric - 405A. Gravity Flip

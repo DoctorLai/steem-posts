@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmPAcfd4dokx1RMBJhiJcoKnXiTnzjtrUFQ6f3Xyd1i7kx/f0de4e1573ecb8fbbf744d4b4c456e60.jpg
 children: 3
 votes: 59
-payout: 14.446
+payout: 13.244
 ---
 
 ## I've started using it in Visual Studio Code.

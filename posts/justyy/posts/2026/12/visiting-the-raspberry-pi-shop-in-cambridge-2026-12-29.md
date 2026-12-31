@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmZx84oz6xBMPCymp5XGjAW44zndxCDqTRCchB3nZo2jm9/f61466e32edde0811d344f75038cd7c9.jpg
 children: 0
-votes: 137
-payout: 14.357
+votes: 141
+payout: 14.388
 ---
 
 [Raspberry Pi in UK](https://helloacm.com/visiting-the-raspberry-shop-in-cambridge-uk/)

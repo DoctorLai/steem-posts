@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmZq8p57azrEmMRyLFsksupVPJJUxRuyp6KBxRyWiZn7Xd/ce9350cdc57c9e2a8ae98dcaf11dff37.jpg
 children: 3
-votes: 154
-payout: 13.541
+votes: 155
+payout: 13.586
 ---
 
 ## Home-made Sushi and Some Card Games
