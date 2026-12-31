@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmfKkLLfGMNwHfkwC7nfJ19JtFghbeuXmX3dFfA7krYb15/image.png
 children: 2
-votes: 145
-payout: 14.28
+votes: 147
+payout: 14.193
 ---
 
 Despite that I had run `./run.sh stop` to stop the steemd before a restart was forced by [Contabo](https://steemyy.com/out/contabo), the steemd was in a broken state, so I had to manually download the latest snapshot and apply to it.

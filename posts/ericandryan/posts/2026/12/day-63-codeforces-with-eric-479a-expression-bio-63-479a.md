@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmRCQvuNHadbjciTh9ZZt8UY9TxF7Wx1oPbdo9VuXkV8LX/37dcf4e4a44653b191bdccbc8db92e3b.jpg
 children: 0
-votes: 64
-payout: 13.334
+votes: 65
+payout: 13.33
 ---
 
 ## Day 63 Codeforces with Eric - 479A. Expression
