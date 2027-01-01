@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmatsT8YTw3TETkFi7zVGnXRFtyfBXgZK4Ys6ssZWcgFgR/dc950eb0cb22de0fa2a11e7d1e529ab4.png
 children: 3
 votes: 36
-payout: 13.617
+payout: 12.765
 ---
 
 ## Renaming some old repos from master to main default branch

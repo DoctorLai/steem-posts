@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmXjbbNDa5eihkJcxobGNetsHyv3d61G8hPCBZ2t9tDP7s/6cf4960e317cdac6bd49576950e87807.jpg
 children: 3
-votes: 126
-payout: 13.444
+votes: 127
+payout: 13.516
 ---
 
 I am repairing https://api.justyy.com as Contabo has restarted the server given a very short notice.
