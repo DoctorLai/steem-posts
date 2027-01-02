@@ -6,14 +6,14 @@ title: Last day at Microsoft!
 category: blog
 tags: [blog, microsoft, lastday, microsoftresearch, gratitude, thankyou]
 created: '2026-12-31T16:11:09Z'
-updated: '2026-12-31T16:11:09Z'
+updated: '2027-01-01T20:54:54Z'
 url: /blog/@justyy/last-day-at-microsoft
 app: steemit/0.2
 format: markdown
 image: https://doctorlai.github.io/_astro/first-day-at-microsoft.D-FopSF9.png
 children: 1
-votes: 136
-payout: 14.361
+votes: 138
+payout: 14.373
 ---
 
 https://doctorlai.github.io/_astro/first-day-at-microsoft.D-FopSF9.png
@@ -31,6 +31,8 @@ To everyone who challenged my thinking, shared their knowledge or took the time 
 Please do stay in touch. The tech world is surprisingly small, and I’m sure our paths will cross again!
 
 Wishing you and your families a very Happy New Year and all the best for 2027 and beyond!
+
+Reposted to [Goodbye, Microsoft](https://doctorlai.github.io/posts/2026/goodbye-microsoft-hello-coreweave)
 
 #Microsoft #MicrosoftResearch #Gratitude #ThankYou
 Microsoft Microsoft Research
