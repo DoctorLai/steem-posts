@@ -13,7 +13,7 @@ format: markdown
 image: https://cdn.steemitimages.com/DQmVv1FC8cDAAvAaoDrXCfUtsmcutLwns37nmE4716vbYNs/image.png
 children: 0
 votes: 159
-payout: 13.846
+payout: 13.247
 ---
 
 Node is down and I am repairing it. ETR is a few hours.

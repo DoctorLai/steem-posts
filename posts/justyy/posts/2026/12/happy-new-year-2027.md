@@ -12,8 +12,8 @@ app: steemit/0.2
 format: markdown
 image: https://cdn.steemitimages.com/DQmeNX1FdSjJHvAGWZhXu5cDDMLr6BMfkawkia9RYx5DkCw/8e961ff6aee493019b1208c31ac6b5cf.jpg
 children: 4
-votes: 124
-payout: 13.23
+votes: 126
+payout: 13.423
 ---
 
 ## China has entered 2027!
